@@ -8,20 +8,23 @@
 <link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="ko" href="./ko/">
 <link rel="stylesheet" href="./assets/site.css">
 <script src="./assets/site.js" defer></script>
-<link rel="stylesheet" href="./assets/neighbors.css">
-<script src="./assets/neighbors.js" defer></script>
+<link rel="stylesheet" href="./assets/design.css">
+<link rel="stylesheet" href="./assets/network.css">
+<link rel="stylesheet" href="./assets/flows.css">
+<script src="./assets/network.js" defer></script>
+<script src="./assets/flows.js" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-head"><div class="wrap header-row">
 <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>STEM structure atlas</a>
-<nav aria-label="Site navigation" class="nav"><a href="#study">Study</a><a href="#results">Results</a><a href="#explorer">Explorer</a></nav>
+<nav aria-label="Site navigation" class="nav"><a href="#study">Study</a><a href="#results">Results</a><a href="#network-map">Network map</a><a href="#flows">Community flows</a></nav>
 <nav aria-label="Language" class="languages"><a href="./" hreflang="en" lang="en" aria-current="page">English</a><a href="./ko/" hreflang="ko" lang="ko">한국어</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-row">
 <div><p class="eyebrow">2025 FOLLOW-UP · SOUTH KOREA</p><h1>Two views of STEM departments</h1><p class="lead">Curricula and research reveal different networks, even when the departments are held fixed.</p>
-<div class="actions"><a class="button" href="#explorer">Explore the networks <span aria-hidden="true">↓</span></a><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6" class="paper">Read the original paper ↗</a></div></div>
+<div class="actions"><a class="button" href="#network-map">Explore the networks <span aria-hidden="true">↓</span></a><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6" class="paper">Read the original paper ↗</a></div></div>
 <div class="diagram" aria-hidden="true">
 <div class="guide g1"></div><div class="guide g2"></div>
 <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
@@ -34,6 +37,51 @@
 <div><strong>0.286</strong><h2>Similarity association</h2><p>Spearman ρ across 340,725 pairs</p></div>
 <div><strong>0.180–0.194</strong><h2>Community agreement</h2><p>Adjusted Rand index across resolutions</p></div>
 </div>
+
+<span id="neighbors" aria-hidden="true"></span>
+<section class="section" id="network-map">
+<h2>Research and curriculum networks</h2>
+<p>Switch layers or select a node. The same department stays selected in both layers. Its curriculum neighbors appear on the left, its research neighbors on the right, and their intersection below.</p>
+<div class="map-controls">
+<label for="map-layer">Network layer <select id="map-layer"><option value="r">Research similarity</option><option value="e">Curriculum similarity</option></select></label>
+<div class="map-view-actions" role="group" aria-label="Map zoom"><button id="map-zoom-out" type="button" aria-label="Zoom out">−</button><button id="map-zoom-in" type="button" aria-label="Zoom in">+</button><button id="map-fit" type="button">Fit map</button></div>
+<div class="map-display-options" role="group" aria-label="Map display">
+<label><input type="checkbox" id="map-edges" checked>Edges</label>
+<label><input type="checkbox" id="map-clusters" checked>Communities</label>
+<label><input type="checkbox" id="map-labels" checked>Labels</label>
+</div>
+</div>
+<p id="map-count" class="interface-note"></p>
+<svg id="map-scene" viewBox="0 0 1040 520" role="img" aria-label="Department network. Use the department selector for keyboard navigation."></svg>
+<p class="interface-note map-layout-hint">The map shows mutual top-10 links. Each layer has its own layout; the position of a node is a display choice, not a measure of change.</p>
+<div class="map-controls map-search-row"><label for="map-search">Search<input type="search" id="map-search" autocomplete="off"></label>
+<label for="map-focus">Selected department<select id="map-focus"></select></label></div>
+<p id="map-status" class="map-status" role="status" aria-live="polite">Loading the network…</p>
+<div class="map-comparisons">
+<section class="map-list-panel education-panel"><h3>Curriculum · top 10</h3><ol id="map-education-list"></ol></section>
+<section class="map-list-panel research-panel"><h3>Research · top 10</h3><ol id="map-research-list"></ol></section>
+</div>
+<section class="map-list-panel common-panel"><h3>Intersection · curriculum + research</h3><p id="map-common-count" role="status" aria-live="polite"></p><ul id="map-common"></ul></section>
+<p class="interface-note">The lists rank positive similarities, excluding the selected department. A ranked neighbor may not have a mutual link on the map. Cosine and Jaccard scores have different meanings.</p>
+<noscript><p>Enable JavaScript to use the map.</p></noscript>
+</section>
+<section class="section" id="flows">
+<h2>Follow the same department across resolutions</h2>
+<p>Research is on top and curriculum below. The highlighted bands contain the selected department. The band width counts all departments that take that path.</p>
+<div class="flow-controls"><label for="flow-search">Search by campus or department<input id="flow-search" type="search" autocomplete="off" disabled></label>
+<label for="flow-focus">Follow a department<select id="flow-focus" disabled></select></label></div>
+<p id="flow-count" class="flow-note"></p>
+<p id="flow-status" class="flow-status" role="status" aria-live="polite">Loading the flows…</p>
+<p class="flow-legend"><span class="flow-legend-chip" aria-hidden="true"></span><span class="flow-legend-chip is-e" aria-hidden="true"></span>● marks the selected department’s research and curriculum groups.</p>
+<div class="flow-scroll" tabindex="0" role="region" aria-label="Stacked alluvial diagrams; scroll horizontally on narrow screens">
+<div class="flow-diagrams">
+<section class="flow-pane"><h3>Research network</h3><figure><svg id="alluvial-r" viewBox="0 0 1110 626" role="img" aria-label="Research community flows at γ 0.56, 1.12 and 1.77"></svg></figure></section>
+<section class="flow-pane"><h3>Curriculum network</h3><figure><svg id="alluvial-e" viewBox="0 0 1110 626" role="img" aria-label="Curriculum community flows at γ 0.56, 1.12 and 1.77"></svg></figure></section>
+</div></div>
+<div class="flow-text"><h3>Research branch details</h3><div id="flow-details-r"></div>
+<h3>Curriculum branch details</h3><div id="flow-details-e"></div></div>
+<p class="flow-note">The start column is a cohort anchor, not a community fitted at γ=0. Grey isolates are grouped only for display. Independently fitted partitions can exchange members, so the ribbons do not impose a hierarchy or indicate temporal change.</p>
+</section>
 <section id="study" class="section"><h2>Original study and follow-up</h2><div class="columns">
 <article class="panel"><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></article>
 <article class="panel"><p class="eyebrow">2025 DATA · MATCHED DEPARTMENT COMPARISON</p><h3>One cohort, two measured networks</h3><p>This follow-up compares 2025 research activity with the published curriculum plans for 2025 entrants. It matches departments first, then estimates the two similarity matrices and partitions separately.</p></article>
@@ -53,22 +101,7 @@
 <section class="section" id="identity"><h2>How different are departmental identities?</h2>
 <p>Network identity here is defined by a department’s neighbors, not its quality or intentions. Among 705 departments connected in both layers, 421 (59.7%) shared no mutual-10 neighbor. Among the 664 departments with ten positive candidates in both layers, the top-ten lists shared an average of 1.44 neighbors, averaging over cutoff ties.</p>
 <p>Among links with known fine fields, 49.4% of research links and 58.8% of curriculum links stayed within the same official fine field. The two networks shared 233 links, compared with a mean of 175 when curriculum department identities were permuted within official fine fields (1,999 draws; unresolved labels kept fixed).</p>
-<p><a href="./data/identity-metrics.json">Download the identity metrics (JSON)</a> · <a href="#neighbors">Open the neighbor explorer</a></p></section>
-<section class="section" id="neighbors"><h2>Explore a department’s neighbors</h2>
-<p>Choose one of the 826 departments to compare both neighborhoods side by side. Shared neighbors are marked. Select a neighbor name to make it the focal department.</p>
-<div class="neighbor-controls">
-<label for="neighbor-search">Search by campus or department<input id="neighbor-search" type="search" autocomplete="off" disabled></label>
-<label for="neighbor-focus">Focal department<select id="neighbor-focus" disabled></select></label>
-<label for="neighbor-mode">Neighbor rule<select id="neighbor-mode" disabled><option value="ranked">Top 10 positive similarities</option><option value="mutual">Mutual top-10 links</option></select></label>
-</div>
-<p id="neighbor-count" class="neighbor-meta"></p>
-<p id="neighbor-summary" class="neighbor-summary" role="status" aria-live="polite">Loading neighborhood data…</p>
-<div class="neighbor-layers"><section class="neighbor-panel"><h3>Research · cosine similarity</h3><ol id="research-neighbors"></ol></section>
-<section class="neighbor-panel"><h3>Curriculum · weighted Jaccard</h3><ol id="education-neighbors"></ol></section></div>
-<p class="neighbor-meta">Ranked lists exclude self and zero similarities. Exact ties are ordered by department ID for display only. Mutual links retain cutoff ties and may show more or fewer than ten neighbors. The two similarity scales are not directly comparable.</p>
-<noscript><p>Enable JavaScript to use this explorer.</p></noscript>
-</section>
-
+<p><a href="./data/identity-metrics.json">Download the identity metrics (JSON)</a> · <a href="#network-map">Explore both networks</a></p></section>
 <section id="explorer" class="section"><h2>Compare the same departments in both matrices</h2><p>Click a cell or select a department pair below. The matrices always share the same department order. Department names are shown as reported.</p>
 <button id="load" type="button" class="button" hidden>Load the matrices</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
