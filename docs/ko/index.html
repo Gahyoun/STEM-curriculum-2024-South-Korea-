@@ -7,14 +7,14 @@
 <title>같은 STEM 학과, 두 가지 구조 | STEM 구조 아틀라스</title>
 <link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="ko" href="./">
 <link rel="stylesheet" href="../assets/site.css?v=20261209-topfilters">
-<script src="../assets/site.js?v=20261209-cohort2024" defer></script>
+<script src="../assets/site.js?v=20261209-names2024" defer></script>
 <link rel="stylesheet" href="../assets/design.css?v=20261209-groups">
 <link rel="stylesheet" href="../assets/network.css?v=20261209-groups">
 <link rel="stylesheet" href="../assets/flows.css?v=20261209-groups">
-<script type="module" src="../assets/network.js?v=20261209-cohort2024"></script>
-<script src="../assets/flows.js?v=20261209-cohort2024" defer></script>
+<script type="module" src="../assets/network.js?v=20261209-names2024"></script>
+<script src="../assets/flows.js?v=20261209-names2024" defer></script>
 <link rel="stylesheet" href="../assets/crossflow.css?v=20261209-groups">
-<script src="../assets/crossflow.js?v=20261209-cohort2024" defer></script>
+<script src="../assets/crossflow.js?v=20261209-names2024" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -145,9 +145,9 @@
 <p id="pair-result" class="callout result" aria-live="polite">두 학과를 선택하면 두 유사도를 확인할 수 있습니다.</p>
 </div><noscript><p>비교 도구에는 자바스크립트가 필요합니다. 요약과 CSV 파일은 계속 이용할 수 있습니다.</p></noscript>
 </section>
-<section class="section" id="methods"><h2>방법과 해석 범위</h2><dl class="methods"><dt>비교 표본</dt><dd>2024년 연구 아틀라스의 연결 학과 가운데 2024년 교육과정 워크북과 캠퍼스 코드·학과명이 정확히 일치한 552개 학과를 비교했습니다. 두 캠퍼스를 통합해 학과 코드를 확정할 수 없는 교육 단위는 제외했습니다.</dd><dt>유사도와 군집</dt><dd>연구는 인용 기반 연구축 편수의 코사인 유사도를 쓰며, 군집은 2024년 아틀라스의 기존 배정을 가져왔습니다. 교육은 표준 교과목 학점의 가중 자카드로 만든 전체 교육망(2,841개 단위)에 논문의 γ 값과 가중 Louvain을 적용해 재구성했습니다. γ마다 100회 반복의 대표 분할을 고른 뒤 552개 학과를 표시합니다. 누락 학점은 공개 코드와 같이 3학점을 사용했습니다.</dd><dt>지도와 해석</dt><dd>시각화를 위한 선과 이웃 지표는 공통 표본 안의 상호 10이웃입니다(10위 동률 포함). 지도 집중 보기의 TOP 10·교집합은 선택 학과 기준 목록이며 상호 연결 여부와는 다릅니다. γ를 바꾼 것은 같은 해의 분할을 바꾼 것이며, 실제 개설·수강 기록이나 시간 변화를 보여주지 않습니다.</dd></dl></section>
+<section class="section" id="methods"><h2>방법과 해석 범위</h2><dl class="methods"><dt>비교 표본</dt><dd>2024년 연구 아틀라스의 연결 학과 가운데 2024년 교육과정 워크북과 캠퍼스 코드·학과명이 정확히 일치한 552개 학과를 비교했습니다. 두 캠퍼스를 통합해 학과 코드를 확정할 수 없는 교육 단위는 제외했습니다.</dd><dt>학과명</dt><dd>지도·군집 흐름·행렬에는 2024년 학과명을 표시합니다. <a href="https://gahyoun.github.io/korea-university-department-evolution/alluvial.html">대학알리미 기반 학과 계보</a>의 2024년 표기를 우선하고, 계보에 상위 학부만 나오는 전공은 2024년 원자료의 세부 전공명을 유지했습니다.</dd><dt>유사도와 군집</dt><dd>연구는 인용 기반 연구축 편수의 코사인 유사도를 쓰며, 군집은 2024년 아틀라스의 기존 배정을 가져왔습니다. 교육은 표준 교과목 학점의 가중 자카드로 만든 전체 교육망(2,841개 단위)에 논문의 γ 값과 가중 Louvain을 적용해 재구성했습니다. γ마다 100회 반복의 대표 분할을 고른 뒤 552개 학과를 표시합니다. 누락 학점은 공개 코드와 같이 3학점을 사용했습니다.</dd><dt>지도와 해석</dt><dd>시각화를 위한 선과 이웃 지표는 공통 표본 안의 상호 10이웃입니다(10위 동률 포함). 지도 집중 보기의 TOP 10·교집합은 선택 학과 기준 목록이며 상호 연결 여부와는 다릅니다. γ를 바꾼 것은 같은 해의 분할을 바꾼 것이며, 실제 개설·수강 기록이나 시간 변화를 보여주지 않습니다.</dd></dl></section>
 <section class="section" id="data"><h2>자료와 출처</h2><ul class="download-list">
-<li><a href="../data/common_departments.csv" download>일치 학과 (CSV)</a></li><li><a href="../data/community_agreement.csv" download>군집 일치도 (CSV)</a></li><li><a href="../data/2024/branching.csv" download>분기 (CSV)</a></li>
+<li><a href="../data/2024/common_departments.csv" download>일치 학과 (CSV)</a></li><li><a href="../data/2024/community_agreement.csv" download>군집 일치도 (CSV)</a></li><li><a href="../data/2024/branching.csv" download>분기 (CSV)</a></li>
 <li><a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/tree/cfd22e9c4553cc873311c39b2d46f39069ed2c3a">연구 아틀라스 스냅숏 ↗</a></li>
 <li><a href="https://github.com/Gahyoun/STEM-curriculum-2024-South-Korea-/blob/4911a563710f16f5fec5aa3dbd218e02f7b59aa2/data/bipartite%20network%20information.xlsx">2024년 논문 공개 교과목 워크북 ↗</a></li>
 <li><a href="https://github.com/Gahyoun/STEM-curriculum-2024-South-Korea-">프로젝트 저장소 ↗</a></li></ul></section>

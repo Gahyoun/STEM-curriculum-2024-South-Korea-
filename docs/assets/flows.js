@@ -167,7 +167,7 @@
     }
     q("flow-details-"+k).replaceChildren(stages,trList);
   }
-  const data=name=>fetch(prefix+"data/2024/"+name).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  const data=name=>fetch(prefix+"data/2024/"+name,name==="atlas.json"?{cache:"reload"}:undefined).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
   Promise.all([data("atlas.json"),data("research-stability.json")]).then(([atlas,stable])=>{
     const n=atlas.nodes.length;
     if(stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||stable.memberships.length!==stable.gamma.length||
@@ -179,11 +179,22 @@
     const label=i=>atlas.nodes[i][0]+" · "+atlas.nodes[i][1];
     const example=atlas.nodes.findIndex(x=>x[0]==="경희대학교"&&x[1]==="응용수학과");
     const url=new URL(location.href);
-    const qsKey=url.searchParams.get("dept");
+    const incoming=url.searchParams.get("dept");
+    const aliases=atlas.legacyDepartmentAliases??{};
+    const qsKey=aliases[incoming]?.[0]??incoming;
     const req=atlas.nodes.findIndex(x=>x[3]===qsKey);
+    const earlierNames=new Map();
+    for(const [oldId,[id,name]] of Object.entries(aliases)){
+      if(!earlierNames.has(id))earlierNames.set(id,[]);
+      earlierNames.get(id).push(name,oldId);
+    }
     let selected=req>=0?req:example>=0?example:0;
     const indices=Array.from({length:n},(_,i)=>i).sort((a,b)=>label(a).localeCompare(label(b),"ko")||a-b);
-    const matches=()=>{const s=normalize(search.value);return indices.filter(i=>!s||normalize(label(i)).includes(s)||atlas.nodes[i][3].includes(s))};
+    const matches=()=>{const s=normalize(search.value);return indices.filter(i=>{
+      const id=atlas.nodes[i][3], school=atlas.nodes[i][0];
+      return !s||normalize(label(i)).includes(s)||id.includes(s)||
+        (earlierNames.get(id)??[]).some(name=>normalize(school+" · "+name).includes(s));
+    })};
     function populate(){
       const m=matches(), options=m.includes(selected)?m:[selected,...m];
       pick.replaceChildren(...options.map(i=>new Option(label(i),String(i))));pick.value=String(selected);
@@ -201,6 +212,7 @@
       if(update)window.dispatchEvent(new CustomEvent("stem:department",{detail:{id:atlas.nodes[selected][3],source:"flows"}}));
     }
     populate();paint();pick.disabled=false;search.disabled=false;
+    if(incoming&&req<0)status.textContent=tr("That link’s department is not in the matched 2024 cohort. Showing an example; choose another department.","링크의 학과가 2024년 공통 표본에 없어 예시를 표시합니다. 다른 학과를 선택할 수 있습니다.");
     window.addEventListener("stem:department",ev=>{
       if(ev.detail?.source==="flows")return;
       const next=atlas.nodes.findIndex(x=>x[3]===ev.detail?.id);

@@ -83,7 +83,7 @@ function updatePair() {
   draw();
 }
 async function fetchData(file) {
-  const response = await fetch(prefix+"data/2024/"+file);
+  const response = await fetch(prefix+"data/2024/"+file,file==="atlas.json"?{cache:"reload"}:undefined);
   if (!response.ok) throw new Error(response.status);
   return response;
 }

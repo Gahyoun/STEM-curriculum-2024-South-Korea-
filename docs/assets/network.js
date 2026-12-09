@@ -20,7 +20,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     return el;
   };
   async function data(name) {
-    const res = await fetch(prefix + "data/2024/" + name + ".json");
+    const res = await fetch(prefix + "data/2024/" + name + ".json", name==="atlas"?{cache:"reload"}:undefined);
     if (!res.ok) throw new Error(name + ": " + res.status);
     return res.json();
   }
@@ -546,7 +546,13 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
           ["r","e"].some(k => layouts.layers[k].xy.length !== atlas.nodes.length)) throw new Error("Network data order does not match");
       indices = new Map(atlas.nodes.map((d,i) => [d[3],i]));
       if(!layouts.search||layouts.search.length!==atlas.nodes.length)throw Error("Search index missing");
-      searchIndex=atlas.nodes.map((d,i)=>normalize([ ...d, ...layouts.search[i],broadName(layouts.search[i][0]),
+      const aliases=atlas.legacyDepartmentAliases??{};
+      const earlierNames=new Map();
+      for(const [oldId,[id,name]] of Object.entries(aliases)){
+        if(!earlierNames.has(id))earlierNames.set(id,[]);
+        earlierNames.get(id).push(name,oldId);
+      }
+      searchIndex=atlas.nodes.map((d,i)=>normalize([ ...d, ...layouts.search[i],...(earlierNames.get(d[3])??[]),broadName(layouts.search[i][0]),
         layouts.search[i][0]==="sci"?"natural sciences 자연과학":"engineering 공학"].join(" ")));
       const url=new URL(location.href);
       controls.search.value=(url.searchParams.get("q")||"").slice(0,100);
@@ -560,9 +566,14 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       fit();
       showOptions();
       render();
-      const requested=indices.get(url.searchParams.get("dept"));
+      const requestId=url.searchParams.get("dept");
+      const requested=indices.get(aliases[requestId]?.[0]??requestId);
       const example=atlas.nodes.findIndex(d=>d[0]==="경희대학교"&&d[1]==="응용수학과");
       if(requested!==undefined)select(requested,false,false);
+      else if(requestId){
+        focusView=false;
+        controls.status.textContent=t("The department in this link is not in the matched 2024 cohort. Choose another department.", "이 링크의 학과는 2024년 공통 표본에 없습니다. 다른 학과를 선택하세요.");
+      }
       else if(example>=0)select(example,false,false);
       else controls.status.textContent=t("Select a node on the map or choose a department.", "지도에서 점을 누르거나 학과를 선택하세요.");
       writeQuery(false);
