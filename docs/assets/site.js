@@ -1,0 +1,129 @@
+"use strict";
+const find = id => document.getElementById(id);
+const ko = document.documentElement.lang === "ko";
+const tr = (en, kr) => ko ? kr : en;
+const prefix = document.body.dataset.prefix;
+const load = find("load");
+const status = find("status");
+const explorer = find("interactive");
+const canvases = {r: find("matrix-r"), e: find("matrix-e")};
+const deptA = find("dept-a");
+const deptB = find("dept-b");
+let order, data, matrices, n;
+const palette = new Uint8ClampedArray(3*256);
+for (let i=0; i<256; i++) {
+  const d = Math.sqrt(i/255);
+  const f = d < 0.48 ? d/0.48 : (d-0.48)/0.52;
+  const colors = d < 0.48 ? [[252,254,255],[143,192,224]] : [[143,192,224],[24,60,119]];
+  for(let c=0;c<3;c++) palette[i*3+c] = Math.round(colors[0][c]*(1-f)+colors[1][c]*f);
+}
+function reorder() {
+  const key = find("order").value;
+  const gamma = Number(find("resolution").value);
+  order = Array.from({length:n}, (_,i)=>i);
+  if (key !== "id") {
+    const layer=data.layers[key];
+    const groups=layer.memberships[gamma];
+    order.sort((a,b) => Number(layer.isolates[a])-Number(layer.isolates[b]) || groups[a]-groups[b] || a-b);
+  } else {
+    order.sort((a,b) => data.nodes[a][3].localeCompare(data.nodes[b][3]));
+  }
+  draw();
+}
+function draw() {
+  const selected = deptA.value && deptB.value ? [order.indexOf(Number(deptA.value)),order.indexOf(Number(deptB.value))] : null;
+  for (const [key, canvas] of Object.entries(canvases)) {
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(n,n);
+    const matrix = matrices[key];
+    for(let y=0; y<n; y++) {
+      const source = order[y]*n;
+      for(let x=0; x<n; x++) {
+        const index=4*(y*n+x);
+        const p=(matrix[source+order[x]]>>8)*3;
+        image.data[index]=palette[p];
+        image.data[index+1]=palette[p+1];
+        image.data[index+2]=palette[p+2];
+        image.data[index+3]=255;
+      }
+    }
+    ctx.putImageData(image,0,0);
+    if (selected) {
+      const [row,col] = selected;
+      ctx.fillStyle = "#9c4300";
+      ctx.fillRect(0,row,n,1); ctx.fillRect(col,0,1,n);
+      ctx.strokeStyle="#9c4300"; ctx.lineWidth=2; ctx.strokeRect(col-4,row-4,9,9);
+    }
+  }
+}
+function updatePair() {
+  if (!deptA.value || !deptB.value) {
+    find("pair-result").textContent=tr("Choose two departments to view their similarities.","두 학과를 선택하면 두 유사도를 확인할 수 있습니다.");
+  } else {
+    const a=Number(deptA.value), b=Number(deptB.value);
+    const r=(matrices.r[a*n+b]/65535).toFixed(3), e=(matrices.e[a*n+b]/65535).toFixed(3);
+    const name=i=>data.nodes[i][0]+" / "+data.nodes[i][1];
+    find("pair-result").textContent=name(a)+" ↔ "+name(b)+" · "+tr("Research","연구망")+" "+r+" · "+tr("Curriculum","교육과정망")+" "+e;
+  }
+  draw();
+}
+async function fetchData(file) {
+  const response = await fetch(prefix+"data/"+file);
+  if (!response.ok) throw new Error(response.status);
+  return response;
+}
+async function readMatrix(key) {
+  const response = await fetchData(key+".bin.gz");
+  const raw = await response.arrayBuffer();
+  // Some hosts transparently decompress; detect gzip by its magic bytes.
+  const compressed = new Uint8Array(raw,0,2);
+  const bytes = compressed[0] === 0x1f && compressed[1] === 0x8b ?
+    await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : raw;
+  const view = new DataView(bytes);
+  const values = new Uint16Array(view.byteLength/2);
+  for(let i=0; i<values.length; i++) values[i]=view.getUint16(i*2,true);
+  return values;
+}
+async function ready() {
+  load.disabled = true;
+  status.textContent = tr("Loading the matrices…","행렬을 불러오는 중…");
+  try {
+    const [atlas,r,e]=await Promise.all([fetchData("atlas.json").then(r=>r.json()),readMatrix("r"),readMatrix("e")]);
+    data=atlas;
+    n=atlas.nodes.length;
+    matrices={r,e};
+    if (r.length !== n*n || e.length !== n*n) throw new Error("Matrix length mismatch");
+    for(const canvas of Object.values(canvases)) {canvas.width=n; canvas.height=n;}
+    const indices=data.nodes.map((_,i)=>i).sort((a,b) => {
+      const key=i=>data.nodes[i][0]+" "+data.nodes[i][1];
+      return key(a).localeCompare(key(b),"ko") || a-b;
+    });
+    for(const select of [deptA,deptB]) {
+      const fragment=document.createDocumentFragment();
+      for(const i of indices) {
+        const [school,dept]=data.nodes[i];
+        fragment.append(new Option(school+" / "+dept,String(i)));
+      }
+      select.append(fragment);
+      select.addEventListener("change",updatePair);
+    }
+    find("order").addEventListener("change",reorder);
+    find("resolution").addEventListener("change",reorder);
+    for(const canvas of Object.values(canvases)) canvas.addEventListener("click",evt=>{
+      const rect=canvas.getBoundingClientRect();
+      const x=Math.max(0,Math.min(n-1,Math.floor((evt.clientX-rect.left)*n/rect.width)));
+      const y=Math.max(0,Math.min(n-1,Math.floor((evt.clientY-rect.top)*n/rect.height)));
+      deptA.value=String(order[y]); deptB.value=String(order[x]); updatePair();
+    });
+    explorer.hidden = false;
+    load.hidden = true;
+    status.textContent = tr("Both matrices show the same 826 departments.","두 행렬에 동일한 826개 학과가 표시됩니다.");
+    reorder();
+  } catch(err) {
+    console.warn("Could not initialize the atlas",err);
+    status.textContent=tr("The matrices could not be loaded. The tables and CSV files remain available.","행렬을 불러오지 못했습니다. 표와 CSV 자료는 계속 볼 수 있습니다.");
+    load.disabled=false;
+  }
+}
+load.hidden=false;
+load.addEventListener("click",ready);
