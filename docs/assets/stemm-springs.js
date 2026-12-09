@@ -88,15 +88,27 @@ export function springLayout(graph, previous, redraw) {
     if(!animation&&!stopped)animation=requestAnimationFrame(frame);
   }
   function release(){if(held){held=null;wake(100);}}
+  function nudge(random) {
+    for(const n of nodes){
+      const angle=random()*Math.PI*2,impulse=6+random()*8;
+      n.vx+=Math.cos(angle)*impulse;n.vy+=Math.sin(angle)*impulse;
+    }
+  }
   return {
     start(){wake(140);},
+    // Allow the static atlas to display a reproducible relaxed pose on its first paint.
+    settle(seed,ticks=140){
+      let state=seed>>>0;
+      const random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};
+      nudge(random);
+      remaining=ticks;
+      while(remaining>0)tick();
+      centers();
+    },
     hold(n,x,y){held=n;n.x=x;n.y=y;n.vx=n.vy=0;wake(48);},
     release,
     perturb(){
-      for(const n of nodes){
-        const angle=Math.random()*Math.PI*2,impulse=6+Math.random()*8;
-        n.vx+=Math.cos(angle)*impulse;n.vy+=Math.sin(angle)*impulse;
-      }
+      nudge(Math.random);
       wake(140);
     },
     stop(){stopped=true;cancelAnimationFrame(animation);held=null;}

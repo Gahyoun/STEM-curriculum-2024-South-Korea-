@@ -6,15 +6,15 @@
 <meta name="description" content="같은 학과를 놓고 비교해도 교육과정과 연구는 서로 다른 연결 구조를 보여줍니다.">
 <title>같은 STEM 학과, 두 가지 구조 | STEM 구조 아틀라스</title>
 <link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="ko" href="./">
-<link rel="stylesheet" href="../assets/site.css?v=20261209-mono">
+<link rel="stylesheet" href="../assets/site.css?v=20261209-topfilters">
 <script src="../assets/site.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="../assets/design.css?v=20261209-mono">
-<link rel="stylesheet" href="../assets/network.css?v=20261209-click">
+<link rel="stylesheet" href="../assets/design.css?v=20261209-topfilters">
+<link rel="stylesheet" href="../assets/network.css?v=20261209-topfilters">
 <link rel="stylesheet" href="../assets/flows.css?v=20261209-mono">
-<script type="module" src="../assets/network.js?v=20261209-mono"></script>
+<script type="module" src="../assets/network.js?v=20261209-topfilters"></script>
 <script src="../assets/flows.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="../assets/crossflow.css?v=20261209-mono">
-<script src="../assets/crossflow.js?v=20261209-mono" defer></script>
+<link rel="stylesheet" href="../assets/crossflow.css?v=20261209-topfilters">
+<script src="../assets/crossflow.js?v=20261209-topfilters" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -37,6 +37,13 @@
 <section class="section" id="network-map">
 <h2>연구·교육 유사 네트워크</h2>
 <p>레이어를 바꾸거나 지도에서 학과를 누르세요. 두 레이어에서 같은 학과 선택이 유지됩니다. 왼쪽은 교육 이웃, 오른쪽은 연구 이웃, 하단은 두 목록의 교집합입니다.</p>
+<div class="map-controls map-search-row"><label for="map-search">학교·학과 검색<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="예: 경희대 수학"></label>
+<label for="map-broad">대계열<select id="map-broad" name="broad"><option value="">전체 STEM</option><option value="sci">자연과학</option><option value="eng">공학</option></select></label>
+<label for="map-fine"><span id="map-fine-label">소계열</span><select id="map-fine" name="fine"></select></label>
+<label for="map-focus">선택 학과<select id="map-focus"></select></label>
+<button id="map-clear" class="map-clear" type="button">필터 초기화</button></div>
+<div class="map-filter-options"><label><input type="checkbox" id="map-peer-filter" checked>아래 이웃 목록과 집중 보기에도 적용</label><p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p></div>
+<p class="interface-note" id="map-filter-help">조건에 맞는 학과를 지도에 강조합니다. 이웃에도 적용하면 전체 표본에서 계산한 TOP 10 중 조건에 맞는 학과만 원래 순위로 표시합니다.</p>
 <div class="map-atlas" id="map-board">
 <div class="map-atlas-bar">
 <p id="map-count" class="map-atlas-meta">2025년 · 공통 학과</p>
@@ -55,22 +62,16 @@
 <div class="map-display-options" role="group" aria-label="표시 레이어">
 <span>표시 레이어</span>
 <label><input type="checkbox" id="map-edges" checked>연결선</label>
-<label><input type="checkbox" id="map-clusters" checked>커뮤니티</label>
+<label><input type="checkbox" id="map-clusters" checked>커뮤니티 이름</label>
 <label><input type="checkbox" id="map-labels" checked>이름</label>
 </div>
 <button id="map-shake" type="button">배치 흔들기</button>
 </div>
-<div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 아래 선택 상자를 사용하세요."></svg></div>
+<div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 위 선택 상자를 사용하세요."></svg></div>
 </div>
-<p class="interface-note map-layout-hint">작은 육각형은 학과, 큰 육각형은 커뮤니티입니다. 선은 상호 10이웃을 나타냅니다. 노드를 끌면 이웃도 움직이고, 큰 육각형을 누르면 그 영역을 확대합니다. 위치와 배치 변경은 분석값을 바꾸지 않습니다. 학과를 누르면 전체 표본의 TOP 10을 중심 주위에 펼칩니다. 집중 보기의 선은 순위 관계이며, 전체 지도의 상호 연결선과는 다릅니다.</p>
-<div class="map-controls map-search-row"><label for="map-search">학교·학과 검색<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="예: 경희대 수학"></label>
-<label for="map-broad">대계열<select id="map-broad" name="broad"><option value="">전체 STEM</option><option value="sci">자연과학</option><option value="eng">공학</option></select></label>
-<label for="map-fine"><span id="map-fine-label">소계열</span><select id="map-fine" name="fine"></select></label>
-<label for="map-focus">선택 학과<select id="map-focus"></select></label>
-<button id="map-clear" class="map-clear" type="button">필터 초기화</button></div>
-<p class="interface-note" id="map-filter-help">필터는 지도에 표시되는 학과와 연결만 바꾸며, TOP 10은 전체 공통 표본 기준을 유지합니다. 학교·학과·계열·학과 ID를 검색할 수 있습니다. 선택 학과와 필터는 주소에 남습니다. 자연과학은 이 비교에서 지정한 물리·수학·천문·통계와 생물·화학 두 묶음만 표시합니다.</p>
-<p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p>
+<p class="interface-note map-layout-hint">육각형은 학과이고, 선은 상호 10이웃을 나타냅니다. 처음부터 스프링으로 이완한 배치로 표시되며, 노드를 끌면 이웃도 움직입니다. 집중 보기의 선은 선택 학과의 TOP 10 순위 관계이며, 전체 지도의 상호 연결선과는 다릅니다.</p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">네트워크를 불러오는 중…</p>
+<p id="map-peer-status" class="interface-note" role="status" aria-live="polite"></p>
 <div class="map-comparisons">
 <section class="map-list-panel education-panel"><h3>교육 유사 · TOP 10</h3><ol id="map-education-list"></ol></section>
 <section class="map-list-panel research-panel"><h3>연구 유사 · TOP 10</h3><ol id="map-research-list"></ol></section>
@@ -105,9 +106,10 @@
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="연구-교육 군집 연결도, 좁은 화면에서는 가로로 스크롤">
 <svg id="cross-svg" role="group" aria-label="왼쪽 연구 군집, 오른쪽 교육 군집의 연결"></svg></div>
-<aside id="cross-members" class="cross-popup" role="region" aria-labelledby="cross-members-title" hidden>
-<div class="cross-popup-head"><h3 id="cross-members-title" tabindex="-1"></h3><button id="cross-members-close" type="button">닫기</button></div>
-<ul id="cross-members-list"></ul>
+<aside id="cross-members" class="cross-popup" role="region" aria-labelledby="cross-members-title">
+<div class="cross-popup-head"><h3 id="cross-members-title" tabindex="-1" aria-live="polite">학교·학과 명단</h3><button id="cross-members-close" type="button" hidden>닫기</button></div>
+<p id="cross-members-empty">군집 블록이나 연결 띠를 선택하면 해당 학교와 학과가 여기에 나와요.</p>
+<ul id="cross-members-list" hidden></ul>
 </aside>
 </div>
 <div id="cross-detail" aria-live="polite"></div>
@@ -121,10 +123,6 @@
 <h2>연구 군집에서 더 많은 학과 쌍이 갈라졌습니다</h2>
 <p>두 망에 모두 연결된 705개 학과에서 해상도 γ를 0.56에서 1.77로 올리면, 처음 같은 군집이었던 학과 쌍 중 연구망은 49.7%, 교육과정망은 37.9%가 갈라졌습니다.</p>
 
-<div class="result-track">
-<div class="comparison panel"><h3>연구망 <strong>49.7%</strong></h3><meter min="0" max="100" value="49.7" aria-label="연구망: 49.7%">49.7%</meter></div>
-<div class="comparison panel curriculum"><h3>교육과정망 <strong>37.9%</strong></h3><meter min="0" max="100" value="37.9" aria-label="교육과정망: 37.9%">37.9%</meter></div>
-</div>
 <div class="table-wrap"><table><caption>기존 같은 군집의 학과 쌍 중 분리 비율</caption><thead><tr><th scope="col">해상도 변화</th><th scope="col">연구망</th><th scope="col">교육과정망</th></tr></thead><tbody><tr><th scope="row">γ 0.56 → 1.12</th><td>39.8%</td><td>26.9%</td></tr><tr><th scope="row">γ 1.12 → 1.77</th><td>22.3%</td><td>17.1%</td></tr><tr><th scope="row">γ 0.56 → 1.77</th><td>49.7%</td><td>37.9%</td></tr></tbody></table></div>
 <div class="callout"><h3>두 망에서 처음부터 함께 묶인 쌍만 비교해도</h3><p>γ = 0.56에서 두 망 모두 같은 군집이었던 4,839쌍 중, γ = 1.77에서 연구망은 38.3%, 교육과정망은 23.5%가 갈라졌습니다. 양쪽 모두에서 갈라진 쌍은 10.1%였습니다. 반대로 도착 해상도에 같은 군집인 쌍 중 새로 함께 묶인 비율은 연구망 10.8%, 교육과정망 4.1%였습니다.</p></div>
 </section>

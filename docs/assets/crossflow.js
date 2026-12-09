@@ -4,14 +4,14 @@
   const root = find("crossflow"), gamma = find("cross-gamma"), scene = find("cross-svg");
   const status = find("cross-status"), detail = find("cross-detail");
   const popup=find("cross-members"), popupTitle=find("cross-members-title");
-  const popupBody=find("cross-members-list"), popupClose=find("cross-members-close");
+  const popupBody=find("cross-members-list"), popupClose=find("cross-members-close"), popupEmpty=find("cross-members-empty");
   if (!root || !gamma || !scene || !status || !detail || !popup) return;
   const ko = document.documentElement.lang.startsWith("ko");
   const t = (en,kr) => ko ? kr : en;
   const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US");
   const count = n => t(`${fmt.format(n)} ${n === 1 ? "department" : "departments"}`,`${fmt.format(n)}개 학과`);
   const ns = "http://www.w3.org/2000/svg";
-  const dim = {w:1040,h:564,top:43,usable:492,bar:15,left:236,right:789};
+  const dim = {w:860,h:564,top:43,usable:492,bar:15,left:125,right:720};
   const cols = [0.56,1.12,1.77];
   const iKey = (a,b) => a + "/" + b;
   let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, pickedGroup, highlight, returnFocus;
@@ -83,11 +83,13 @@
     return `M ${x} ${a} C ${m} ${a} ${m} ${b} ${X} ${b} L ${X} ${b+h} C ${m} ${b+h} ${m} ${a+h} ${x} ${a+h} Z`;
   }
   function closePopup(restore=false) {
-    popup.hidden=true;
+    popupBody.hidden=true;popupClose.hidden=true;popupEmpty.hidden=false;
+    popupTitle.textContent=t("School and department list","학교·학과 명단");
+    popupBody.replaceChildren();
     if(restore)returnFocus?.focus({preventScroll:true});
     returnFocus=null;
   }
-  function openPopup(item,heading,trigger,near) {
+  function openPopup(item,heading,trigger) {
     returnFocus=trigger;
     popupTitle.textContent=heading+" · "+count(item.n);
     const sorted=[...item.members].sort((a,b)=>{
@@ -107,17 +109,16 @@
       });
       li.append(button);return li;
     }));
-    popup.classList.toggle("cross-popup-start",near==="start");
-    popup.hidden=false;
+    popupBody.hidden=false;popupClose.hidden=false;popupEmpty.hidden=true;
     popupBody.scrollTop=0;
-    popupTitle.focus({preventScroll:true});
+    popupTitle.focus({preventScroll:window.matchMedia?.("(min-width: 861px)").matches??true});
   }
   function pickEdge(edge,node){
-    pickedGroup=null;active(edge,true);openPopup(edge,edge.r.label+" → "+edge.e.label,node,"end");
+    pickedGroup=null;active(edge,true);openPopup(edge,edge.r.label+" → "+edge.e.label,node);
   }
   function pickGroup(group,node){
     picked=null;pickedGroup=group;active();
-    openPopup(group,group.label,node,group.side==="e"?"start":"end");
+    openPopup(group,group.label,node);
   }
   function active(edge, announce = false) {
     const exists = edge && graph.links.includes(edge);
@@ -223,7 +224,7 @@
       gamma.addEventListener("change",render);
       popupClose.addEventListener("click",()=>closePopup(true));
       root.addEventListener("keydown",event=>{
-        if(event.key==="Escape"&&!popup.hidden){event.preventDefault();closePopup(true);}
+        if(event.key==="Escape"&&!popupBody.hidden){event.preventDefault();closePopup(true);}
       });
       render();
     } catch (error) {

@@ -1,4 +1,4 @@
-import {springLayout} from "./stemm-springs.js";
+import {springLayout} from "./stemm-springs.js?v=20261209-settle";
 import {enableMapFullscreen} from "./stemm-fullscreen.js";
 
 (() => {
@@ -9,7 +9,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   const ko = document.documentElement.lang.startsWith("ko");
   const t = (en, kr) => ko ? kr : en;
   const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US");
-  const controls = Object.fromEntries(["layer", "zoom-in", "zoom-out", "zoom", "fit", "full", "shake", "size", "edges", "labels", "clusters", "status", "search", "focus", "overview", "count", "education-list", "research-list", "common", "common-count", "broad", "fine", "fine-label", "clear", "filter-status"].map(key => [key, get("map-" + key)]));
+  const controls = Object.fromEntries(["layer", "zoom-in", "zoom-out", "zoom", "fit", "full", "shake", "size", "edges", "labels", "clusters", "status", "search", "focus", "overview", "count", "education-list", "research-list", "common", "common-count", "broad", "fine", "fine-label", "clear", "filter-status", "peer-filter", "peer-status"].map(key => [key, get("map-" + key)]));
   const W = 1040, H = 520;
   const S = "http://www.w3.org/2000/svg";
   const colors = {r:["#80afd3","#679dc9","#9dc5e0","#5e8fb7","#bcdaea"],e:["#e49d9f","#d78589","#edb8b9","#be7177","#f2cccf"]};
@@ -25,7 +25,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     return res.json();
   }
   let atlas, layouts, neighbors, indices, selected = null, frame = [0, 0, W, H], drag = null, dragged = false;
-  let edges, nodes, focusEdges, focusNodes, labels, clusterLayer, searchResults = [], visible = new Set(), searchIndex = [], filterPending = 0;
+  let edges, nodes, focusEdges, focusNodes, labels, clusterLabels, searchResults = [], visible = new Set(), searchIndex = [], filterPending = 0;
   let live = null, springs = null, geometry = null;
   let focusView=false, radial=null;
   const present = index => atlas.nodes[index][0] + " · " + atlas.nodes[index][1];
@@ -98,7 +98,8 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     const u=new URL(location.href);
     for(const [param,val] of [
       ["q",controls.search.value.trim()],["broad",controls.broad.value],["fine",controls.fine.value],
-      ["layer",key()==="e"?"e":""],["dept",selected===null?"":atlas.nodes[selected][3]],["view",focusView?"focus":""]
+      ["layer",key()==="e"?"e":""],["dept",selected===null?"":atlas.nodes[selected][3]],["view",focusView?"focus":""],
+      ["peers",controls["peer-filter"].checked?"":"all"]
     ]){if(val)u.searchParams.set(param,val);else u.searchParams.delete(param)}
     if(anchor)u.hash="network-map";history.replaceState(null,"",u);
     for(const a of document.querySelectorAll(".languages a")){
@@ -170,16 +171,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     for(const [a,b] of seed.edges){degrees[a]++;degrees[b]++}
     live={unit,nodes:visualNodes,groups:byId,degrees};
     springs=springLayout({nodes:visualNodes,groups:visualGroups,edges:seed.edges},null,paintGeometry);
-  }
-  function clusterShape(id) {
-    const g=live.groups.get(id), x=g.x*live.unit, y=g.y*live.unit;
-    // Circumradius of the smallest flat-top hexagon at this center containing the group.
-    let radius=0;
-    for(const n of g.members){
-      const dx=Math.abs(n.x-g.x)*live.unit,dy=Math.abs(n.y-g.y)*live.unit;
-      radius=Math.max(radius,2*dy/Math.sqrt(3),dx+dy/Math.sqrt(3));
-    }
-    return {x,y,r:Math.max(12,radius+8)};
+    springs.settle(key()==="e"?20251210:20251209);
   }
   function placeLabel(el, index) {
     const [x,y]=point(index),anchor=x>W*.69?"end":"start";
@@ -199,30 +191,28 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     for(const el of focusEdges.children){
       el.setAttribute("d",path(Number(el.getAttribute("data-a")),Number(el.getAttribute("data-b"))));
     }
-    for(const {id,halo,caption} of geometry.halos){
-      const {x,y,r}=clusterShape(id);halo.setAttribute("points",hex(x,y,r));
-      if(caption){caption.setAttribute("x",x);caption.setAttribute("y",y-r*.47);}
+    for(const {id,caption} of geometry.captions){
+      const g=live.groups.get(id);
+      caption.setAttribute("x",g.x*live.unit);
+      caption.setAttribute("y",(g.y-g.radius*.4)*live.unit);
     }
     for(const el of labels.children)placeLabel(el,Number(el.getAttribute("data-map-node")));
   }
   function render() {
     const data = loc();
     scene.dataset.layer = key();
+    scene.classList.toggle("map-is-filtered",filtered());
     const use=visible;
     const activeGroups=new Set(searchResults.filter(i=>!atlas.layers[key()].isolates[i]).map(i=>atlas.layers[key()].memberships[1][i]));
-    clusterLayer = focusSet({class:"map-clusters", "aria-hidden":"true"});
-    const clusterLabels=focusSet({class:"map-cluster-labels"});
-    const halos=[];
+    clusterLabels=focusSet({class:"map-cluster-labels","aria-hidden":"true"});
+    const captions=[];
     (data.clusters || []).forEach(({id,label,size}) => {
       if(!live.groups.has(id)||(filtered()&&!activeGroups.has(id)))return;
-      const {x,y,r}=clusterShape(id);
-      const halo = svg("polygon", {points:hex(x,y,r), fill:colors[key()][id%colors[key()].length], class:"map-cluster","data-map-cluster":id});
-      const tip = svg("title");
-      tip.textContent = label + " · " + sample(size);
-      halo.append(tip);clusterLayer.append(halo);
-      const caption=size>=17&&!filtered()?svg("text",{x,y:y-r*.47,class:"map-cluster-caption","text-anchor":"middle","data-map-cluster":id}):null;
-      if(caption){caption.textContent=label;clusterLabels.append(caption);}
-      halos.push({id,halo,caption});
+      const g=live.groups.get(id);
+      if(size>=17&&!filtered()){
+        const caption=svg("text",{x:g.x*live.unit,y:(g.y-g.radius*.4)*live.unit,class:"map-cluster-caption","text-anchor":"middle"});
+        caption.textContent=label;clusterLabels.append(caption);captions.push({id,caption});
+      }
     });
     edges = focusSet({class: "map-edges", "aria-hidden": "true"});
     nodes = focusSet({class: "map-nodes", "aria-hidden": "true"});
@@ -239,12 +229,11 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       degree[b]++;
     });
     paths.forEach((d,i) => edges.append(svg("path", {d, class: "map-edge-" + i})));
-    geometry={links,halos};
+    geometry={links,captions};
     const degreeSize=controls.size.value==="degree";
-    nodes.append(...searchResults.map(i=>nodeAt(i,degreeSize?1.8*Math.sqrt(1+live.degrees[i]*.5):2.7,color(i),"map-node")));
-    scene.replaceChildren(clusterLayer, edges, nodes, focusEdges, focusNodes, labels);
+    nodes.append(...searchResults.map(i=>nodeAt(i,(degreeSize?1.8*Math.sqrt(1+live.degrees[i]*.5):2.7)*(filtered()?1.18:1),color(i),"map-node")));
+    scene.replaceChildren(edges, nodes, focusEdges, focusNodes, labels, clusterLabels);
     radial=null;
-    labels.after(clusterLabels);
     if(!filtered()){
       const anchor=searchResults.find(i=>atlas.layers[key()].isolates[i]);
       if(anchor!==undefined){
@@ -255,18 +244,25 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       }
     }
     controls.count.textContent = t(
-      `2025 · ${sample(searchResults.length)} departments · ${sample(halos.length)} communities · ${sample(edgeCount)} visible links`,
-      `2025년 · 학과 ${sample(searchResults.length)}개 · 커뮤니티 ${sample(halos.length)}개 · 표시 연결 ${sample(edgeCount)}개`
+      `2025 · ${sample(searchResults.length)} departments · ${sample(activeGroups.size)} communities · ${sample(edgeCount)} visible links`,
+      `2025년 · 학과 ${sample(searchResults.length)}개 · 커뮤니티 ${sample(activeGroups.size)}개 · 표시 연결 ${sample(edgeCount)}개`
     );
     renderFocus();
   }
   const ranked = k => neighbors.layers[k].ranked[selected].filter(([, score]) => score > 0).slice(0, 10);
+  const filterPeers = () => filtered() && controls["peer-filter"].checked;
+  const peerRows = k => selected===null?[]:ranked(k).map(([i,s],j)=>[i,s,j+1]).filter(([i])=>!filterPeers()||visible.has(i));
   function renderLists() {
-    const e = selected === null ? [] : ranked("e"), r = selected === null ? [] : ranked("r");
+    const e = peerRows("e"), r = peerRows("r");
+    controls["peer-status"].textContent = selected!==null&&filterPeers()
+      ? t(`Matching original top-ten neighbors: curriculum ${e.length}/${ranked("e").length}, research ${r.length}/${ranked("r").length}.`,
+        `기존 TOP 10 가운데 조건에 맞는 이웃: 교육 ${e.length}/${ranked("e").length} · 연구 ${r.length}/${ranked("r").length}.`)
+      : t("Showing the full top-ten lists for the selected department.","선택 학과의 전체 TOP 10을 표시합니다.");
     const eSet = new Set(e.map(([i]) => i)), rSet = new Set(r.map(([i]) => i));
     const shared = [...eSet].filter(i => rSet.has(i));
-    const row = (index, score, both) => {
+    const row = (index, score, both, rank=null) => {
       const li = document.createElement("li");
+      if(rank!==null)li.value=rank;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "map-neighbor";
@@ -282,8 +278,13 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       }
       return li;
     };
-    controls["education-list"].replaceChildren(...e.map(([i,s]) => row(i, s, rSet.has(i))));
-    controls["research-list"].replaceChildren(...r.map(([i,s]) => row(i, s, eSet.has(i))));
+    const empty=()=>{
+      const li=document.createElement("li");li.className="map-list-empty";
+      li.textContent=t("No top-ten neighbors match these filters.","조건에 맞는 TOP 10 이웃이 없습니다.");
+      return li;
+    };
+    controls["education-list"].replaceChildren(...(e.length||!filterPeers()||selected===null?e.map(([i,s,j])=>row(i,s,rSet.has(i),j)):[empty()]));
+    controls["research-list"].replaceChildren(...(r.length||!filterPeers()||selected===null?r.map(([i,s,j])=>row(i,s,eSet.has(i),j)):[empty()]));
     controls.common.replaceChildren(...shared.map(i => row(i, null, true)));
     controls["common-count"].textContent = selected === null
       ? t("Choose a department to compare its neighborhoods.", "학과를 선택하면 두 네트워크의 이웃 학과를 비교합니다.")
@@ -299,7 +300,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     scene.classList.toggle("map-radial-active",shown);
     controls.overview.toggleAttribute("hidden",!shown);
     if(!shown)return;
-    const e=ranked("e").map(([i])=>i), r=ranked("r").map(([i])=>i);
+    const e=peerRows("e").map(([i])=>i), r=peerRows("r").map(([i])=>i);
     const shared=e.filter(i=>r.includes(i)), ec=e.filter(i=>!shared.includes(i)), rc=r.filter(i=>!shared.includes(i));
     const hub=[W/2,202], stem=svg("g",{class:"map-radial-stems"});
     const glyphs=svg("g",{class:"map-radial-glyphs"});
@@ -349,8 +350,6 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   }
   function renderFocus() {
     if (!edges) return;
-    clusterLayer.toggleAttribute("hidden", !controls.clusters?.checked);
-    const clusterLabels=scene.querySelector?.(".map-cluster-labels");
     clusterLabels?.toggleAttribute("hidden", !controls.labels.checked || !controls.clusters.checked);
     edges.toggleAttribute("hidden", !controls.edges.checked);
     focusEdges.toggleAttribute("hidden", !controls.edges.checked);
@@ -361,7 +360,12 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     scene.classList.toggle("map-has-selection", selected !== null);
     if (selected === null || !visible.has(selected)) {
       const i = loc().edges.filter(([a,b])=>visible.has(a)&&visible.has(b)).sort((a,b)=>b[2]-a[2]).slice(0,8).map(([a])=>a);
-      [...new Set(i)].forEach(j => labels.append(labelAt(j, atlas.nodes[j][1], false)));
+      const names=new Set();
+      const seeds=filtered()&&searchResults.length<=12?searchResults:i.length?i:searchResults.slice(0,8);
+      [...new Set(seeds)].forEach(j=>{
+        const text=filtered()&&searchResults.length<=6?present(j):atlas.nodes[j][1];
+        if(!names.has(text)){labels.append(labelAt(j,text,false));names.add(text);}
+      });
     } else {
       const rs = new Set(ranked("r").map(([i]) => i));
       const es = new Set(ranked("e").map(([i]) => i));
@@ -384,7 +388,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     renderLists();
     renderRadial();
     if(selected!==null){
-      const suffix=!visible.has(selected)?t(" (outside the map filter; lists use full data)"," (지도 필터 밖 · 이웃 목록은 전체 자료 기준)"):"";
+      const suffix=!visible.has(selected)?t(" (outside the map filter)"," (지도 필터 밖)"):"";
       controls.status.textContent=t("Selected: ","선택 학과: ")+present(selected)+suffix;
     }
   }
@@ -413,6 +417,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     controls.shake.addEventListener("click", () => springs?.perturb());
     controls.overview.addEventListener("click",()=>{focusView=false;renderFocus();writeQuery();scene.focus({preventScroll:true});});
     controls.size.addEventListener("change", render);
+    controls["peer-filter"].addEventListener("change",()=>{renderFocus();writeQuery();});
     enableMapFullscreen(get("map-board"),controls.full,t("Department network","학과 네트워크"),ko);
     controls.edges.addEventListener("change", renderFocus);
     controls.labels.addEventListener("change", renderFocus);
@@ -424,7 +429,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     controls.broad.addEventListener("change",()=>{fillFine();refreshFilters()});
     controls.fine.addEventListener("change",()=>refreshFilters());
     controls.clear.addEventListener("click",()=>{
-      controls.search.value="";controls.broad.value="";fillFine("");fit();refreshFilters();controls.search.focus();
+      controls.search.value="";controls.broad.value="";controls["peer-filter"].checked=true;fillFine("");fit();refreshFilters();controls.search.focus();
     });
     controls.focus.addEventListener("change", () => {
       if (controls.focus.value !== "") select(Number(controls.focus.value), true, true);
@@ -439,10 +444,6 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       if (dragged) { dragged = false; return; }
       const node = e.target.closest("[data-map-node]");
       if (node) select(Number(node.dataset.mapNode), true, false);
-      else {
-        const group=e.target.closest("[data-map-cluster]");
-        if(group){const {x,y,r}=clusterShape(Number(group.dataset.mapCluster));const w=Math.min(W,Math.max(W/8,5*r));moveFrame(w,w*H/W,x-w/2,y-w*H/W/2);}
-      }
     });
     scene.addEventListener("pointerdown", e => {
       dragged = false;
@@ -502,6 +503,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       const url=new URL(location.href);
       controls.search.value=(url.searchParams.get("q")||"").slice(0,100);
       controls.layer.value=url.searchParams.get("layer")==="e"?"e":"r";
+      controls["peer-filter"].checked=url.searchParams.get("peers")!=="all";
       controls.broad.value=["eng","sci"].includes(url.searchParams.get("broad"))?url.searchParams.get("broad"):"";
       focusView=url.searchParams.get("view")==="focus";
       fillFine(url.searchParams.get("fine")||"");

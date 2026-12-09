@@ -54,7 +54,7 @@ p{margin:0 0 12px}
 .metrics h2{font-size:1rem;margin:6px 0 0;letter-spacing:normal}
 .metrics p{margin:4px 0 0;font-size:.91rem;color:var(--muted)}
 .section{padding-block:29px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
-.section>p:first-of-type{max-width:84ch}
+
 .columns,.result-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .panel p:last-child,.callout p:last-child{margin:0}
 .result-track{margin:16px 0}
@@ -118,3 +118,5 @@ footer{background:var(--wash);padding-block:22px}
   .hero-row{grid-template-columns:1fr}
 }
 #matrix-legend.legend-binary i{background:linear-gradient(90deg,#fff 49%,#141414 49%)}
+
+:lang(ko) main :is(p,h1,h2,h3,dd) {word-break:keep-all;overflow-wrap:anywhere}
