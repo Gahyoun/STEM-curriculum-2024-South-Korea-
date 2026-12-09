@@ -167,10 +167,10 @@
     }
     q("flow-details-"+k).replaceChildren(stages,trList);
   }
-  const data=name=>fetch(prefix+"data/2024/"+name,name==="atlas.json"?{cache:"reload"}:undefined).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  const data=name=>fetch(prefix+"data/2024/"+name+"?v=20261209-checked2024").then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
   Promise.all([data("atlas.json"),data("research-stability.json")]).then(([atlas,stable])=>{
     const n=atlas.nodes.length;
-    if(stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||stable.memberships.length!==stable.gamma.length||
+    if(!atlas.researchMembershipVersion||atlas.researchMembershipVersion!==stable.membershipVersion||stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||stable.memberships.length!==stable.gamma.length||
       stable.memberships.some(a=>a.length!==n))throw Error("Research memberships do not match");
     const flows={r:groups(atlas,"r",stable),e:groups(atlas,"e",stable)};
     const largest=Math.max(...Object.values(flows).flatMap(f=>f.lists.map(l=>l.length)));

@@ -230,10 +230,10 @@
   });
   (async () => {
     try {
-      const get=async name=>{const res=await fetch(document.body.dataset.prefix+"data/2024/"+name,name==="atlas.json"?{cache:"reload"}:undefined);if(!res.ok)throw Error("HTTP "+res.status);return res.json();};
+      const get=async name=>{const res=await fetch(document.body.dataset.prefix+"data/2024/"+name+"?v=20261209-checked2024");if(!res.ok)throw Error("HTTP "+res.status);return res.json();};
       [atlas,stable]=await Promise.all([get("atlas.json"),get("research-stability.json")]);
       const n=atlas.nodes.length;
-      if(!n||stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||
+      if(!n||!atlas.researchMembershipVersion||atlas.researchMembershipVersion!==stable.membershipVersion||stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||
         stable.memberships.length!==stable.gamma.length||stable.memberships.some(a=>a.length!==n)||
         atlas.layers.e.memberships.length!==educationGamma.length-1||atlas.layers.e.memberships.some(a=>a.length!==n))throw Error("Invalid cross-layer cohort");
       index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));

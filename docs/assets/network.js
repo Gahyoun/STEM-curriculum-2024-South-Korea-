@@ -20,7 +20,8 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     return el;
   };
   async function data(name) {
-    const res = await fetch(prefix + "data/2024/" + name + ".json", name==="atlas"?{cache:"reload"}:undefined);
+    const revised = /^(atlas|network-map|research-stability)$/.test(name) ? "?v=20261209-checked2024" : "";
+    const res = await fetch(prefix + "data/2024/" + name + ".json" + revised);
     if (!res.ok) throw new Error(name + ": " + res.status);
     return res.json();
   }
@@ -542,7 +543,9 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   async function start() {
     try {
       [atlas, layouts, neighbors,stable] = await Promise.all([data("atlas"), data("network-map"), data("neighbors"),data("research-stability")]);
-      if (atlas.nodes.length !== layouts.ids.length || atlas.nodes.length !== neighbors.ids.length ||
+      if (!atlas.researchMembershipVersion||atlas.researchMembershipVersion!==stable.membershipVersion||
+          atlas.researchMembershipVersion!==layouts.researchMembershipVersion||
+          atlas.nodes.length !== layouts.ids.length || atlas.nodes.length !== neighbors.ids.length ||
           stable.ids.length!==atlas.nodes.length||stable.memberships[stable.optimal]?.length!==atlas.nodes.length||
           atlas.nodes.some((d,i) => layouts.ids[i] !== d[3] || neighbors.ids[i] !== d[3] || stable.ids[i]!==d[3]) ||
           ["r","e"].some(k => layouts.layers[k].xy.length !== atlas.nodes.length)) throw new Error("Network data order does not match");

@@ -7,14 +7,14 @@
 <title>같은 STEM 학과, 두 가지 구조 | STEM 구조 아틀라스</title>
 <link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="ko" href="./">
 <link rel="stylesheet" href="../assets/site.css?v=20261209-topfilters">
-<script src="../assets/site.js?v=20261209-en2024" defer></script>
+<script src="../assets/site.js?v=20261209-checked2024" defer></script>
 <link rel="stylesheet" href="../assets/design.css?v=20261209-groups">
 <link rel="stylesheet" href="../assets/network.css?v=20261209-groups">
 <link rel="stylesheet" href="../assets/flows.css?v=20261209-groups">
-<script type="module" src="../assets/network.js?v=20261209-en2024"></script>
-<script src="../assets/flows.js?v=20261209-en2024" defer></script>
+<script type="module" src="../assets/network.js?v=20261209-checked2024"></script>
+<script src="../assets/flows.js?v=20261209-checked2024" defer></script>
 <link rel="stylesheet" href="../assets/crossflow.css?v=20261209-groups">
-<script src="../assets/crossflow.js?v=20261209-en2024" defer></script>
+<script src="../assets/crossflow.js?v=20261209-checked2024" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -115,15 +115,15 @@
 </aside>
 </div>
 <div id="cross-detail" aria-live="polite"></div>
-<p class="interface-note">흐름도는 지도 필터와 무관하게 같은 전체 학과 표본을 사용합니다. 교육 γ=0은 전체 학과를 한 묶음으로 놓은 기준점입니다.</p>
+<p class="interface-note">두 흐름도는 모두 552개 학과를 표시합니다. 회색은 원본에서 군집에 배정되지 않은 학과를 화면에서만 모은 것으로, 실제 한 군집이 아닙니다. 지도 필터는 지도에만 적용됩니다.</p>
 </section>
 <section id="study" class="section"><h2>원 연구와 후속 분석</h2><ul class="study-list">
 <li><p class="eyebrow">2025년 논문 · 2024년 교육과정 자료</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy in higher STEM education</a></h3><p>원 논문은 2024년 국내 학부 STEM 교육과정을 바탕으로 학제 간 관계를 지도화하고 교육과정 시너지 지표를 제안합니다. 원자료와 노트북은 프로젝트 저장소에서 볼 수 있습니다.</p></li>
 <li><p class="eyebrow">2024년 자료 · 동일 학과 비교</p><h3>같은 학과 집단, 두 네트워크</h3><p>2024년의 연구 활동과 교육과정을 같은 학과에서 비교합니다. 캠퍼스 코드와 학과명이 일치한 74개 캠퍼스, 552개 학과를 두 망에 똑같이 사용했습니다.</p></li>
 </ul></section>
-<section id="results" class="section"><h2>군집 안의 학과 쌍은 해상도에 따라 어떻게 갈라지나요?</h2><p>두 망에서 각각 처음 같은 군집이었던 쌍 중 이후 다른 군집으로 갈라진 비율입니다. 연구망과 교육망은 서로 다른 γ 구간을 사용하므로, 아래 수치로 어느 망이 본질적으로 더 잘 갈라진다고 결론 내릴 수는 없습니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">네트워크</th><th scope="col">해상도 변화</th><th scope="col">갈라진 쌍 / 처음 같은 군집의 쌍</th><th scope="col">분리 비율</th></tr></thead><tbody><tr><th scope="row">연구망</th><td>γ 0.04 → 0.20</td><td>44,040 / 58,599</td><td>75.2%</td></tr><tr><th scope="row">연구망</th><td>γ 0.20 → 1.63</td><td>9,518 / 14,804</td><td>64.3%</td></tr><tr><th scope="row">연구망</th><td>γ 1.63 → 4.23</td><td>2,121 / 5,439</td><td>39.0%</td></tr><tr><th scope="row">교육과정망</th><td>γ 0.56 → 1.12</td><td>22,720 / 54,885</td><td>41.4%</td></tr><tr><th scope="row">교육과정망</th><td>γ 1.12 → 1.77</td><td>9,841 / 34,972</td><td>28.1%</td></tr><tr><th scope="row">연구망</th><td>γ 0.04 → 4.23</td><td>55,045 / 58,599</td><td>93.9%</td></tr><tr><th scope="row">교육과정망</th><td>γ 0.56 → 1.77</td><td>30,708 / 54,885</td><td>55.9%</td></tr></tbody></table></div></section>
+<section id="results" class="section"><h2>군집 안의 학과 쌍은 해상도에 따라 어떻게 갈라지나요?</h2><p>처음 같은 군집에 속했다가 다른 군집으로 갈라진 학과 쌍의 비율입니다. 연구망은 원본 미배정 26곳을 뺀 526곳, 교육망은 공통 표본 552곳을 기준으로 계산했습니다. 두 망의 γ 구간이 달라 어느 망이 본질적으로 더 잘 갈라진다고 해석할 수는 없습니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">네트워크</th><th scope="col">해상도 변화</th><th scope="col">갈라진 쌍 / 처음 같은 군집의 쌍</th><th scope="col">분리 비율</th></tr></thead><tbody><tr><th scope="row">연구망</th><td>γ 0.04 → 0.20</td><td>47,417 / 62,175</td><td>76.3%</td></tr><tr><th scope="row">연구망</th><td>γ 0.20 → 1.63</td><td>9,663 / 14,910</td><td>64.8%</td></tr><tr><th scope="row">연구망</th><td>γ 1.63 → 4.23</td><td>2,118 / 5,403</td><td>39.2%</td></tr><tr><th scope="row">교육과정망</th><td>γ 0.56 → 1.12</td><td>22,720 / 54,885</td><td>41.4%</td></tr><tr><th scope="row">교육과정망</th><td>γ 1.12 → 1.77</td><td>9,841 / 34,972</td><td>28.1%</td></tr><tr><th scope="row">연구망</th><td>γ 0.04 → 4.23</td><td>58,642 / 62,175</td><td>94.3%</td></tr><tr><th scope="row">교육과정망</th><td>γ 0.56 → 1.77</td><td>30,708 / 54,885</td><td>55.9%</td></tr></tbody></table></div></section>
 
-<section class="section" id="identity"><h2>같은 학과라도 연구 이웃과 교육 이웃은 달랐습니다</h2><p>2024년 공통 552개 학과의 152,076쌍에서 두 유사도의 스피어만 순위 상관은 0.343였습니다. 두 망 모두에서 상위 이웃 후보가 10곳 이상인 547개 학과는 TOP 10 중 평균 1.98곳이 겹쳤습니다. 두 망에 모두 상호 이웃이 있는 471개 학과 중 232개는 공통 상호 이웃이 없었습니다.</p><p>공시 소계열을 알 수 있는 연결의 같은 소계열 비율은 연구 51.0%, 교육 74.6%였습니다. 각 망의 기본 해상도(연구 1.63, 교육 0.56)에서 분할 일치도는 ARI = -0.003로, 이 조합에서는 무작위 기준에 가까웠습니다.</p><p><a href="../data/2024/identity-metrics.json">정체성 지표 다운로드(JSON)</a></p></section>
+<section class="section" id="identity"><h2>같은 학과라도 연구 이웃과 교육 이웃은 달랐습니다</h2><p>2024년 공통 552개 학과의 152,076쌍에서 두 유사도의 스피어만 순위 상관은 0.343였습니다. 두 망 모두에서 상위 이웃 후보가 10곳 이상인 547개 학과는 TOP 10 중 평균 1.98곳이 겹쳤습니다. 두 망에 모두 상호 이웃이 있는 471개 학과 중 232개는 공통 상호 이웃이 없었습니다.</p><p>공시 소계열을 알 수 있는 연결의 같은 소계열 비율은 연구 51.0%, 교육 74.6%였습니다. 기본 해상도(연구 γ = 1.63, 교육 γ = 0.56)에서 연구 군집에 배정된 526개 학과의 조정 랜드 지수는 ARI = 0.074로, 일치도가 낮았습니다. 미배정 26개 학과를 각각 별도 군집으로 두고 552곳 전체를 비교하면 ARI = 0.067입니다.</p><p><a href="../data/2024/identity-metrics.json">정체성 지표 다운로드(JSON)</a></p></section>
 <section id="explorer" class="section"><h2>같은 학과의 유사도 행렬 비교</h2><p>행렬의 한 칸을 누르거나 아래에서 학과 쌍을 선택하세요. 두 행렬의 학과 순서는 항상 같습니다. 학과명은 공시 원문을 따릅니다.</p>
 <button id="load" type="button" class="button" hidden>행렬 불러오기</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -145,7 +145,7 @@
 <p id="pair-result" class="callout result" aria-live="polite">두 학과를 선택하면 두 유사도를 확인할 수 있습니다.</p>
 </div><noscript><p>비교 도구에는 자바스크립트가 필요합니다. 요약과 CSV 파일은 계속 이용할 수 있습니다.</p></noscript>
 </section>
-<section class="section" id="methods"><h2>방법과 해석 범위</h2><dl class="methods"><dt>비교 표본</dt><dd>2024년 연구 아틀라스의 연결 학과 가운데 2024년 교육과정 워크북과 캠퍼스 코드·학과명이 정확히 일치한 552개 학과를 비교했습니다. 두 캠퍼스를 통합해 학과 코드를 확정할 수 없는 교육 단위는 제외했습니다.</dd><dt>학과명</dt><dd>지도·군집 흐름·행렬에는 2024년 학과명을 표시합니다. <a href="https://gahyoun.github.io/korea-university-department-evolution/alluvial.html">대학알리미 기반 학과 계보</a>의 2024년 표기를 우선하고, 계보에 상위 학부만 나오는 전공은 2024년 원자료의 세부 전공명을 유지했습니다. 영문판은 <a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/blob/cfd22e9c4553cc873311c39b2d46f39069ed2c3a/docs/citation-waves/stemm-data/m1-with_conf-2024.json">2024년 연구 아틀라스의 영문 표기</a>를 사용합니다. 경상국립대 물리학과는 <a href="https://arxiv.org/html/2406.19679v1">2024년 논문의 소속 표기</a>인 Department of Physics로 표시합니다.</dd><dt>유사도와 군집</dt><dd>연구는 인용 기반 연구축 편수의 코사인 유사도를 쓰며, 군집은 2024년 아틀라스의 기존 배정을 가져왔습니다. 교육은 표준 교과목 학점의 가중 자카드로 만든 전체 교육망(2,841개 단위)에 논문의 γ 값과 가중 Louvain을 적용해 재구성했습니다. γ마다 100회 반복의 대표 분할을 고른 뒤 552개 학과를 표시합니다. 누락 학점은 공개 코드와 같이 3학점을 사용했습니다.</dd><dt>지도와 해석</dt><dd>시각화를 위한 선과 이웃 지표는 공통 표본 안의 상호 10이웃입니다(10위 동률 포함). 지도 집중 보기의 TOP 10·교집합은 선택 학과 기준 목록이며 상호 연결 여부와는 다릅니다. γ를 바꾼 것은 같은 해의 분할을 바꾼 것이며, 실제 개설·수강 기록이나 시간 변화를 보여주지 않습니다.</dd></dl></section>
+<section class="section" id="methods"><h2>방법과 해석 범위</h2><p>정정(2026년 12월 9일): 처음 배포할 때 서로 다른 버전의 연구 학과 목록을 섞어 군집 배정이 어긋났습니다. 고정한 2024년 원본에 캠퍼스 코드와 학과명으로 다시 연결해 연구 군집, 흐름, 분기율, 일치도를 바로잡았습니다. 학과 552곳의 명칭, 학과 쌍별 유사도 및 교육망 군집은 바뀌지 않았습니다.</p><dl class="methods"><dt>비교 표본</dt><dd>두 2024년 자료에서 캠퍼스 코드와 학과명이 일치한 552개 학과를 비교했습니다. 띄어쓰기와 가운뎃점 차이만 정규화했습니다. 두 캠퍼스를 통합해 학과 코드를 확정할 수 없는 교육 단위는 제외했습니다.</dd><dt>학과명</dt><dd>지도·군집 흐름·행렬에는 2024년 학과명을 표시합니다. <a href="https://gahyoun.github.io/korea-university-department-evolution/alluvial.html">대학알리미 기반 학과 계보</a>의 2024년 표기를 우선하고, 계보에 상위 학부만 나오는 전공은 2024년 원자료의 세부 전공명을 유지했습니다. 영문판은 <a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/blob/cfd22e9c4553cc873311c39b2d46f39069ed2c3a/docs/citation-waves/stemm-data/m1-with_conf-2024.json">2024년 연구 아틀라스의 영문 표기</a>를 사용합니다. 경상국립대 물리학과는 <a href="https://arxiv.org/html/2406.19679v1">2024년 논문의 소속 표기</a>인 Department of Physics로 표시합니다.</dd><dt>유사도와 군집</dt><dd>연구는 인용 기반 연구축 편수의 코사인 유사도를 쓰며, 군집은 2024년 아틀라스의 기존 배정을 가져왔습니다. 교육은 표준 교과목 학점의 가중 자카드로 만든 전체 교육망(2,841개 단위)에 논문의 γ 값과 가중 Louvain을 적용해 재구성했습니다. γ마다 100회 반복의 대표 분할을 고른 뒤 552개 학과를 표시합니다. 누락 학점은 공개 코드와 같이 3학점을 사용했습니다.</dd><dt>지도와 해석</dt><dd>시각화를 위한 선과 이웃 지표는 공통 표본 안의 상호 10이웃입니다(10위 동률 포함). 지도 집중 보기의 TOP 10·교집합은 선택 학과 기준 목록이며 상호 연결 여부와는 다릅니다. γ를 바꾼 것은 같은 해의 분할을 바꾼 것이며, 실제 개설·수강 기록이나 시간 변화를 보여주지 않습니다.</dd></dl></section>
 <section class="section" id="data"><h2>자료와 출처</h2><ul class="download-list">
 <li><a href="../data/2024/common_departments.csv" download>일치 학과 (CSV)</a></li><li><a href="../data/2024/community_agreement.csv" download>군집 일치도 (CSV)</a></li><li><a href="../data/2024/branching.csv" download>분기 (CSV)</a></li>
 <li><a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/tree/cfd22e9c4553cc873311c39b2d46f39069ed2c3a">연구 아틀라스 스냅숏 ↗</a></li>

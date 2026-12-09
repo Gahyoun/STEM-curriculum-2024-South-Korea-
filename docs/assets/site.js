@@ -86,7 +86,8 @@ function updatePair() {
   draw();
 }
 async function fetchData(file) {
-  const response = await fetch(prefix+"data/2024/"+file,file==="atlas.json"?{cache:"reload"}:undefined);
+  const revised = /^(atlas|network-map|research-stability)\.json$/.test(file) ? "?v=20261209-checked2024" : "";
+  const response = await fetch(prefix+"data/2024/"+file+revised);
   if (!response.ok) throw new Error(response.status);
   return response;
 }
@@ -112,7 +113,8 @@ async function ready() {
     n=atlas.nodes.length;
     matrices={r,e};
     if (r.length !== n*n || e.length !== n*n) throw new Error("Matrix length mismatch");
-    if(edges.ids.length!==n||stable.ids.length!==n||edges.ids.some((id,i)=>id!==atlas.nodes[i][3]||stable.ids[i]!==id))throw new Error("Adjacency order mismatch");
+    if(!atlas.researchMembershipVersion||atlas.researchMembershipVersion!==source.membershipVersion||
+      atlas.researchMembershipVersion!==edges.researchMembershipVersion||edges.ids.length!==n||stable.ids.length!==n||edges.ids.some((id,i)=>id!==atlas.nodes[i][3]||stable.ids[i]!==id))throw new Error("Adjacency order mismatch");
     adjacency=Object.fromEntries(["r","e"].map(k=>{
       const a=new Uint8Array(n*n);
       for(const [i,j] of edges.layers[k].edges){a[i*n+j]=1;a[j*n+i]=1;}
