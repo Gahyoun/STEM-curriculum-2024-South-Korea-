@@ -15,6 +15,7 @@
   const ns = "http://www.w3.org/2000/svg";
   const dim = {w:860,h:564,top:43,usable:492,bar:15,left:125,right:720};
   const cols = [0.56,1.12,1.77];
+  let independentE=gammaE.value;
   const iKey = (a,b) => a + "/" + b;
   let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, pickedGroup, highlight, returnFocus;
   const svg = (tag, attrs={}, text="") => {
@@ -232,8 +233,11 @@
       index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));
       selected = index.get(pending) ?? null;
       gamma.addEventListener("change",render);
-      gammaE.addEventListener("change",render);
-      gammaLock.addEventListener("change",render);
+      gammaE.addEventListener("change",()=>{independentE=gammaE.value;render();});
+      gammaLock.addEventListener("change",()=>{
+        if(!gammaLock.checked)gammaE.value=independentE;
+        render();
+      });
       popupClose.addEventListener("click",()=>closePopup(true));
       root.addEventListener("keydown",event=>{
         if(event.key==="Escape"&&!popupBody.hidden){event.preventDefault();closePopup(true);}

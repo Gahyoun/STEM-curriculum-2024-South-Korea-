@@ -14,7 +14,7 @@
 <script type="module" src="./assets/network.js?v=20261209-groups"></script>
 <script src="./assets/flows.js?v=20261209-groups" defer></script>
 <link rel="stylesheet" href="./assets/crossflow.css?v=20261209-groups">
-<script src="./assets/crossflow.js?v=20261209-groups" defer></script>
+<script src="./assets/crossflow.js?v=20261209-independent" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
@@ -104,10 +104,11 @@
 <h2>Where research groups align with curriculum groups</h2>
 <p>Compare research communities on the left with curriculum communities on the right. Use a shared γ or choose from the three computed values for each network. Click a block for its departments or a band for the departments it connects.</p>
 <div class="cross-controls">
-<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock" checked>Use the same γ</label>
-<label for="cross-gamma"><span id="cross-gamma-label">Shared resolution</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
-<label for="cross-gamma-e" id="cross-gamma-e-wrap" hidden>Curriculum γ<select id="cross-gamma-e" disabled><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock">Use the same γ</label>
+<label for="cross-gamma"><span id="cross-gamma-label">Research γ</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label for="cross-gamma-e" id="cross-gamma-e-wrap">Curriculum γ<select id="cross-gamma-e"><option value="0">γ = 0.56</option><option value="1">γ = 1.12</option><option value="2" selected>γ = 1.77</option></select></label>
 </div>
+<p class="interface-note">Each network starts at its own default. Of the three resolutions evaluated over 200 runs, the most reproducible partition ensemble (lowest Ω) occurs at γ = 1.12 for research and γ = 1.77 for curriculum. Edge weights are cosine similarity for research and credit-weighted Jaccard similarity for curriculum.</p>
 <p id="cross-status" role="status" aria-live="polite">Loading the comparison…</p>
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="Cross-network alluvial diagram, scroll horizontally on a narrow screen">

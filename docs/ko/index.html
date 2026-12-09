@@ -14,7 +14,7 @@
 <script type="module" src="../assets/network.js?v=20261209-groups"></script>
 <script src="../assets/flows.js?v=20261209-groups" defer></script>
 <link rel="stylesheet" href="../assets/crossflow.css?v=20261209-groups">
-<script src="../assets/crossflow.js?v=20261209-groups" defer></script>
+<script src="../assets/crossflow.js?v=20261209-independent" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -103,10 +103,11 @@
 <h2>같은 학과들이 어느 교육 군집으로 이어지나요?</h2>
 <p>왼쪽 연구 군집과 오른쪽 교육 군집을 비교합니다. 계산된 세 해상도에서 같은 γ를 쓰거나 망마다 다르게 고를 수 있습니다. 블록을 누르면 전체 소속 학과가, 띠를 누르면 두 군집의 공통 학과가 표시됩니다.</p>
 <div class="cross-controls">
-<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock" checked>같은 γ 사용</label>
-<label for="cross-gamma"><span id="cross-gamma-label">공통 해상도</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
-<label for="cross-gamma-e" id="cross-gamma-e-wrap" hidden>교육 γ<select id="cross-gamma-e" disabled><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock">같은 γ 사용</label>
+<label for="cross-gamma"><span id="cross-gamma-label">연구 γ</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label for="cross-gamma-e" id="cross-gamma-e-wrap">교육 γ<select id="cross-gamma-e"><option value="0">γ = 0.56</option><option value="1">γ = 1.12</option><option value="2" selected>γ = 1.77</option></select></label>
 </div>
+<p class="interface-note">기본값은 망별로 정했습니다. 200회씩 계산한 세 해상도 중 반복 군집 결과가 가장 일관된 값(Ω가 가장 작은 값)은 연구 γ = 1.12, 교육 γ = 1.77입니다. 연구에는 코사인, 교육에는 학점 가중 자카드 가중치를 사용했습니다.</p>
 <p id="cross-status" role="status" aria-live="polite">군집 연결을 불러오는 중…</p>
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="연구-교육 군집 연결도, 좁은 화면에서는 가로로 스크롤">
