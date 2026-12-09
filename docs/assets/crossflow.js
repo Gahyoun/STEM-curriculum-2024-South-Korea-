@@ -2,8 +2,7 @@
   "use strict";
   const find = id => document.getElementById(id);
   const root = find("crossflow"), gamma = find("cross-gamma"), scene = find("cross-svg");
-  const gammaE=find("cross-gamma-e"), gammaLock=find("cross-gamma-lock");
-  const gammaLabel=find("cross-gamma-label"), gammaEWrap=find("cross-gamma-e-wrap");
+  const gammaE=find("cross-gamma-e");
   const status = find("cross-status"), detail = find("cross-detail");
   const popup=find("cross-members"), popupTitle=find("cross-members-title");
   const popupBody=find("cross-members-list"), popupClose=find("cross-members-close"), popupEmpty=find("cross-members-empty");
@@ -14,10 +13,9 @@
   const count = n => t(`${fmt.format(n)} ${n === 1 ? "department" : "departments"}`,`${fmt.format(n)}개 학과`);
   const ns = "http://www.w3.org/2000/svg";
   const dim = {w:860,h:564,top:43,usable:492,bar:15,left:125,right:720};
-  const cols = [0.56,1.12,1.77];
-  let independentE=gammaE.value;
+  const educationGamma=[0,0.56,1.12,1.77];
   const iKey = (a,b) => a + "/" + b;
-  let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, pickedGroup, highlight, returnFocus;
+  let atlas, stable, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, pickedGroup, highlight, returnFocus;
   const svg = (tag, attrs={}, text="") => {
     const el = document.createElementNS(ns,tag);
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
@@ -35,13 +33,13 @@
   function makeGraph(gR,gE) {
     const groups = {r:new Map(),e:new Map()}, edges = new Map(), member = [];
     for (let i=0; i<atlas.nodes.length; i++) {
-      const r = atlas.layers.r.isolates[i] ? -1 : atlas.layers.r.memberships[gR][i];
-      const e = atlas.layers.e.isolates[i] ? -1 : atlas.layers.e.memberships[gE][i];
+      const r=stable.memberships[gR][i];
+      const e=gE===0?-2:atlas.layers.e.isolates[i]?-1:atlas.layers.e.memberships[gE-1][i];
       const id = iKey(r,e);
       member.push(id);
       for (const [side, id] of [["r",r],["e",e]]) {
         const map = groups[side];
-        if (!map.has(id)) map.set(id, {id,side,n:0,members:[],label:label(side,id)});
+        if (!map.has(id)) map.set(id, {id,side,n:0,members:[],label:id===-2?t("All departments (cohort anchor)","전체 학과 (기준점)"):label(side,id)});
         map.get(id).n++;
         map.get(id).members.push(i);
       }
@@ -150,12 +148,8 @@
     }
   }
   function render() {
-    const ix=el=>Math.max(0,Math.min(cols.length-1,Number(el.value)||0));
-    const gR=ix(gamma),gE=gammaLock.checked?gR:ix(gammaE);
-    gammaLabel.textContent=gammaLock.checked?t("Shared resolution","공통 해상도"):t("Research γ","연구 γ");
-    gammaEWrap.hidden=gammaLock.checked;
-    gammaE.disabled=gammaLock.checked;
-    if(gammaLock.checked)gammaE.value=gamma.value;
+    const ix=(el,list)=>Math.max(0,Math.min(list.length-1,Number(el.value)||0));
+    const gR=ix(gamma,stable.gamma),gE=ix(gammaE,educationGamma);
     graph = makeGraph(gR,gE);
     picked = null;pickedGroup=null;closePopup();
     scene.setAttribute("viewBox", `0 0 ${dim.w} ${dim.h}`);
@@ -192,7 +186,7 @@
       const heading = svg("title",{},t(`${total-Number(separate)} communities`,`군집 ${total-Number(separate)}개`));
       bars.lastChild.append(heading);
       for (const node of graph[side]) {
-        const classes = node.id===-1 ? "cross-bar cross-isolate" : "cross-bar cross-"+side;
+        const classes = node.id<0 ? "cross-bar cross-isolate" : "cross-bar cross-"+side;
         node.block = svg("rect",{x,y:node.y,height:node.h,width:dim.bar,rx:0.8,class:classes,role:"button",tabindex:0,"aria-label":node.label+" · "+count(node.n)});
         node.block.append(svg("title",{},node.label + " · " + count(node.n)));
         node.block.addEventListener("click",()=>pickGroup(node,node.block));
@@ -208,9 +202,14 @@
       }
     }
     scene.replaceChildren(title,ribbons,highlight,bars);
-    const rs=cols[gR].toFixed(2),es=cols[gE].toFixed(2);
-    const desc=gammaLock.checked?"γ = "+rs:t(`Research γ = ${rs} · Curriculum γ = ${es}`,`연구 γ = ${rs} · 교육 γ = ${es}`);
+    const rs=stable.gamma[gR].toFixed(2),es=educationGamma[gE].toFixed(2);
+    const desc=t(`Research γ = ${rs} · Curriculum γ = ${es}`,`연구 γ = ${rs} · 교육 γ = ${es}`);
     const groups=k=>graph[k].filter(g=>g.id!==-1).length;
+    if(gE===0){
+      status.textContent=desc+" · "+t(`${groups("r")} research groups · curriculum cohort anchor · ${count(atlas.nodes.length)}`,
+        `연구 ${groups("r")}개 군집 · 교육 전체 표본 기준점 · ${count(atlas.nodes.length)}`);
+      active();return;
+    }
     status.textContent = desc+" · "+t(`${groups("r")} research / ${groups("e")} curriculum groups · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)} nonempty overlaps`,
       `연구 ${groups("r")}개 / 교육 ${groups("e")}개 군집 · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)}개 군집 간 연결`);
     active();
@@ -226,18 +225,16 @@
   });
   (async () => {
     try {
-      const res = await fetch(document.body.dataset.prefix + "data/atlas.json");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      atlas = await res.json();
-      if (!atlas.nodes.length || !["r","e"].every(k => atlas.layers[k].memberships.length===cols.length && atlas.layers[k].memberships.every(a=>a.length===atlas.nodes.length))) throw new Error("Invalid cross-layer cohort");
+      const get=async name=>{const res=await fetch(document.body.dataset.prefix+"data/2024/"+name);if(!res.ok)throw Error("HTTP "+res.status);return res.json();};
+      [atlas,stable]=await Promise.all([get("atlas.json"),get("research-stability.json")]);
+      const n=atlas.nodes.length;
+      if(!n||stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||
+        stable.memberships.length!==stable.gamma.length||stable.memberships.some(a=>a.length!==n)||
+        atlas.layers.e.memberships.length!==educationGamma.length-1||atlas.layers.e.memberships.some(a=>a.length!==n))throw Error("Invalid cross-layer cohort");
       index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));
       selected = index.get(pending) ?? null;
       gamma.addEventListener("change",render);
-      gammaE.addEventListener("change",()=>{independentE=gammaE.value;render();});
-      gammaLock.addEventListener("change",()=>{
-        if(!gammaLock.checked)gammaE.value=independentE;
-        render();
-      });
+      gammaE.addEventListener("change",render);
       popupClose.addEventListener("click",()=>closePopup(true));
       root.addEventListener("keydown",event=>{
         if(event.key==="Escape"&&!popupBody.hidden){event.preventDefault();closePopup(true);}

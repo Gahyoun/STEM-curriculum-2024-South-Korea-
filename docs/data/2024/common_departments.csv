@@ -1,0 +1,553 @@
+atlas_position,department_id,campus_code,school,department,branch,broad,fine,school_en,department_en,research_papers
+31,0000001:0239198,0000001,국립강릉원주대학교,건설환경공학과,본교,eng,토목공학,Gangneung Wonju National University,DEPARTMENT OF CIVIL AND ENVIRONMENTAL ENGINEERING,10
+36,0000001:0235743,0000001,국립강릉원주대학교,해양생명과학과,본교,sci,생명과학,Gangneung Wonju National University,Marine Bioscience,11
+39,0000002:0230216,0000002,국립강릉원주대학교,기계공학과,제2캠퍼스,eng,기계공학,Gangneung Wonju National University,Department Of Mechanical Engineering,13
+40,0000003:atlas2024-43,0000003,강원대학교,건축공학전공,본교,eng,건축공학,Kangwon National University,Department of Architectural Engineering,38
+46,0000003:0242344,0000003,강원대학교,반도체물리학과,본교,sci,물리학,Kangwon National University,Department of Semiconductor Physics,33
+47,0000003:0239646,0000003,강원대학교,배터리융합공학과,본교,eng,신소재공학,Kangwon National University,Department of Battery Convergence Engineering,18
+51,0000003:0021435,0000003,강원대학교,생명과학과,본교,sci,생명과학,Kangwon National University,Department of Biological Sciences,16
+52,0000003:atlas2024-55,0000003,강원대학교,생화학전공,본교,sci,생명과학,Kangwon National University,Department of Biochemistry,25
+54,0000003:atlas2024-57,0000003,강원대학교,식품생명공학전공,본교,eng,생명공학,Kangwon National University,Department of Food Science and Biotechnology,42
+58,0000003:atlas2024-61,0000003,강원대학교,지구물리학전공,본교,sci,지구・지질학,Kangwon National University,Department of Geophysics,12
+60,0000003:atlas2024-63,0000003,강원대학교,지질학전공,본교,sci,지구・지질학,Kangwon National University,Department of Geology,23
+61,0000003:0228823,0000003,강원대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Kangwon National University,Department of Computer Science and Engineering,18
+64,0000003:atlas2024-67,0000003,강원대학교,화학전공,본교,sci,화학,Kangwon National University,Department of Chemistry,44
+65,0000003:atlas2024-68,0000003,강원대학교,환경공학전공,본교,eng,환경공학,Kangwon National University,Department of Environmental Engineering,29
+68,0000004:0238909,0000004,강원대학교,에너지자원화학공학과,제2캠퍼스,eng,에너지공학,Kangwon National University,Department of Energy Resources and Chemical Engineering,12
+69,0000005:0243440,0000005,경북대학교,금속재료공학과,본교,eng,신소재공학,Kyungpook National University,Department of Materials Science and Metallurgical Engineering,32
+71,0000005:0243439,0000005,경북대학교,나노신소재공학과,본교,eng,신소재공학,Kyungpook National University,Department of Nano & Advanced Materials Science and Engineering,16
+73,0000005:0020299,0000005,경북대학교,물리학과,본교,sci,물리학,Kyungpook National University,Department of Physics,112
+74,0000005:0244984,0000005,경북대학교,생명공학부,본교,sci,생명과학,Kyungpook National University,School of Life Science and Biotechnology,12
+77,0000005:0000200,0000005,경북대학교,섬유시스템공학과,본교,eng,섬유공학,Kyungpook National University,Department of Textile System Engineering,13
+78,0000005:0023436,0000005,경북대학교,수학과,본교,sci,수학,Kyungpook National University,Department of Mathematics,49
+84,0000005:0245899,0000005,경북대학교,융합학부 로봇및스마트시스템공학전공,본교,eng,기계공학,Kyungpook National University,Major in Robot and Smart System Engineering,14
+85,0000005:0245741,0000005,경북대학교,융합학부 수소 및 신재생에너지전공,본교,eng,에너지공학,Kyungpook National University,Major in Hydrogen & Renewable Energy,46
+86,0000005:0245742,0000005,경북대학교,융합학부 의생명융합공학전공,본교,eng,의공학,Kyungpook National University,Major in Biomedical Convergence Science & Technology,16
+87,0000005:0021382,0000005,경북대학교,응용화학과,본교,eng,화학공학,Kyungpook National University,Department of Applied Chemistry,30
+88,0000005:0004782,0000005,경북대학교,전자공학부,본교,eng,전자공학,Kyungpook National University,School of Electronics Engineering,82
+89,0000005:0239901,0000005,경북대학교,전자공학부(인공지능전공),본교,eng,인공지능공학,Kyungpook National University,Department of Artificial Intelligence,47
+93,0000005:0005638,0000005,경북대학교,토목공학과,본교,eng,토목공학,Kyungpook National University,Department of Civil Engineering,12
+94,0000005:0023421,0000005,경북대학교,통계학과,본교,sci,통계학,Kyungpook National University,Department of Statistics,28
+95,0000005:0005461,0000005,경북대학교,화학공학과,본교,eng,화학공학,Kyungpook National University,Department of Chemical Engineering,24
+96,0000005:0023397,0000005,경북대학교,화학과,본교,sci,화학,Kyungpook National University,Department of Chemistry,40
+97,0000005:0005414,0000005,경북대학교,환경공학과,본교,eng,환경공학,Kyungpook National University,Department of Environmental Engineering,117
+99,0000007:0020741,0000007,경상국립대학교,물리학과,본교,sci,물리학,Gyeongsang National University,Physics,27
+100,0000007:0210968,0000007,경상국립대학교,생명과학부,본교,sci,생명과학,Gyeongsang National University,Division of Life Science,48
+106,0000007:0243568,0000007,경상국립대학교,전기공학과,본교,eng,전기공학,Gyeongsang National University,Department of Electrical Engineering,19
+107,0000007:0211076,0000007,경상국립대학교,지질과학과,본교,sci,지구・지질학,Gyeongsang National University,Geology,11
+108,0000007:0244204,0000007,경상국립대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Gyeongsang National University,Department of Computer Science and Engineering,11
+109,0000007:0001846,0000007,경상국립대학교,토목공학과,본교,eng,토목공학,Gyeongsang National University,Civil Engineering,11
+110,0000007:0243357,0000007,경상국립대학교,항공우주공학부,본교,eng,항공・우주공학,Gyeongsang National University,School of Aerospace Engineering,14
+111,0000007:0210980,0000007,경상국립대학교,화학공학과,본교,eng,화학공학,Gyeongsang National University,Chemical Engineering,10
+112,0000007:0021265,0000007,경상국립대학교,화학과,본교,sci,화학,Gyeongsang National University,Chemistry,44
+114,0000008:atlas2024-121,0000008,국립공주대학교,기계공학전공,본교,eng,기계공학,Kongju National University,Major in Mechanical Engineering,27
+115,0000008:0021916,0000008,국립공주대학교,대기과학과,본교,sci,천문・대기과학,Kongju National University,Department of Atmospheric Science,13
+116,0000008:0238340,0000008,국립공주대학교,미래자동차공학과,본교,eng,자동차공학,Kongju National University,Department of Future Automotive Engineering,17
+117,0000008:0238345,0000008,국립공주대학교,소프트웨어학과,본교,eng,응용소프트웨어공학,Kongju National University,Department of Software,10
+120,0000008:0238348,0000008,국립공주대학교,정보통신공학과,본교,eng,정보・통신공학,Kongju National University,Department of information and communication engineering,18
+121,0000008:0238346,0000008,국립공주대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Kongju National University,Department of Computer Science and Engineering,10
+122,0000008:atlas2024-129,0000008,국립공주대학교,화학공학전공,본교,eng,화학공학,Kongju National University,Major in Chemical Engineering,12
+125,0000009:0239054,0000009,국립군산대학교,생명과학과,본교,sci,생명과학,Kunsan National University,Department of Biological Science,24
+127,0000009:0239050,0000009,국립군산대학교,토목공학과,본교,eng,토목공학,Kunsan National University,Civil Engineering,14
+128,0000009:0239221,0000009,국립군산대학교,해양생명과학과,본교,sci,생명과학,Kunsan National University,Department of Aquaculture and Aquatic science,15
+130,0000010:0001838,0000010,국립금오공과대학교,기계공학과,본교,eng,기계공학,Kumoh National Institute Of Technology,Mechanical Engineering,31
+132,0000010:0238776,0000010,국립금오공과대학교,메디컬IT융합공학과,본교,eng,의공학,Kumoh National Institute Of Technology,Department of Medical IT Convergence Engineering,34
+134,0000010:0216647,0000010,국립금오공과대학교,토목공학과,본교,eng,토목공학,Kumoh National Institute Of Technology,Civil Engineering,11
+135,0000010:0238659,0000010,국립금오공과대학교,화학공학과,본교,eng,화학공학,Kumoh National Institute Of Technology,Department of Chemical Engineering,40
+136,0000010:0229696,0000010,국립금오공과대학교,환경공학과,본교,eng,화학공학,Kumoh National Institute Of Technology,Department of Environmental Engineering,10
+139,0000011:0244756,0000011,국립목포대학교,환경공학,본교,eng,환경공학,Mokpo National University,Environmental Engineering,22
+141,0000013:atlas2024-148,0000013,국립부경대학교,고분자공학전공,본교,eng,고분자공학,Pukyong National University,Major in Polymer Engineering,43
+142,0000013:atlas2024-149,0000013,국립부경대학교,공업화학전공,본교,eng,화학공학,Pukyong National University,Department of Industrial Chemistry,33
+143,0000013:0241533,0000013,국립부경대학교,과학컴퓨팅학과,본교,sci,N.C.E.,Pukyong National University,Department of Scientific Computing,14
+144,0000013:atlas2024-151,0000013,국립부경대학교,금속공학전공,본교,eng,금속공학,Pukyong National University,Department of Metallurgical Engineering,15
+145,0000013:0244234,0000013,국립부경대학교,나노융합공학전공,본교,eng,신소재공학,Pukyong National University,Major of Nanotechnology Engineering,41
+146,0000013:0002787,0000013,국립부경대학교,냉동공조공학전공,본교,eng,기계공학,Pukyong National University,Major of Refrigeration and Air-conditioning Engineering,16
+147,0000013:0023003,0000013,국립부경대학교,물리학과,본교,sci,물리학,Pukyong National University,Department of Physics,69
+148,0000013:0023093,0000013,국립부경대학교,미생물학과,본교,sci,생명과학,Pukyong National University,Department of Microbiology,22
+149,0000013:0003889,0000013,국립부경대학교,생물공학과,본교,eng,생명공학,Pukyong National University,Department of Biotechnology,24
+150,0000013:0204561,0000013,국립부경대학교,소방공학과,본교,eng,방재공학,Pukyong National University,Department of Fire Fighting Engineering,13
+156,0000013:atlas2024-163,0000013,국립부경대학교,신소재시스템공학전공,본교,eng,신소재공학,Pukyong National University,Major of Materials System Engineering,30
+157,0000013:0039761,0000013,국립부경대학교,에너지자원공학과,본교,eng,에너지공학,Pukyong National University,Department of Energy Resources Engineering,17
+158,0000013:0245495,0000013,국립부경대학교,위성정보융합공학전공,본교,eng,N.C.E.,Pukyong National University,Major of Geomatics Engineering,12
+159,0000013:0021311,0000013,국립부경대학교,응용수학과,본교,sci,수학,Pukyong National University,Department of Applied Mathematics,18
+160,0000013:atlas2024-167,0000013,국립부경대학교,의공학전공,본교,eng,의공학,Pukyong National University,Major of Biomedical Engineering,64
+162,0000013:atlas2024-170,0000013,국립부경대학교,전자공학전공,본교,eng,전자공학,Pukyong National University,Department of Electronic Engineering,19
+163,0000013:atlas2024-171,0000013,국립부경대학교,제어계측공학전공,본교,eng,제어계측공학,Pukyong National University,Major of Control and Instrumentation Engineering,15
+165,0000013:0243047,0000013,국립부경대학교,차세대반도체공학전공,본교,eng,반도체공학,Pukyong National University,Major of Semiconductor Engineering,14
+166,0000013:0236971,0000013,국립부경대학교,토목공학전공,본교,eng,토목공학,Pukyong National University,Major of Civil Engineering,26
+168,0000013:0002501,0000013,국립부경대학교,화학공학과,본교,eng,화학공학,Pukyong National University,Department of Chemical Engineering,44
+169,0000013:0023580,0000013,국립부경대학교,화학과,본교,sci,화학,Pukyong National University,Department of Chemistry,50
+170,0000013:atlas2024-178,0000013,국립부경대학교,환경공학전공,본교,eng,환경공학,Pukyong National University,Environmental Engineering Major,14
+171,0000013:atlas2024-179,0000013,국립부경대학교,환경대기과학전공,본교,sci,천문・대기과학,Pukyong National University,Environmental Atmospheric Sciences Major,15
+172,0000013:atlas2024-180,0000013,국립부경대학교,휴먼바이오융합전공,본교,eng,의공학,Pukyong National University,Major of Human Bioconvergence,15
+173,0000014:0004814,0000014,부산대학교,건축공학과,본교,eng,건축공학,Pusan National University,Dept. of Architectural Engineering,21
+174,0000014:0003313,0000014,부산대학교,고분자공학과,본교,eng,고분자공학,Pusan National University,Dept. of Polymer Science and Engineering,37
+175,0000014:0212377,0000014,부산대학교,광메카트로닉스공학과,본교,eng,메카트로닉스공학,Pusan National University,Dept. of Optics and Mechatronics Engineering,19
+176,0000014:0004284,0000014,부산대학교,기계공학부,본교,eng,기계공학,Pusan National University,School of Mechanical Engineering,232
+177,0000014:0211989,0000014,부산대학교,나노에너지공학과,본교,eng,에너지공학,Pusan National University,Dept. of Nanoenergy Engineering,40
+178,0000014:0021436,0000014,부산대학교,대기환경과학과,본교,sci,천문・대기과학,Pusan National University,Dept. of Atmospheric Sciences,23
+181,0000014:0023325,0000014,부산대학교,물리학과,본교,sci,물리학,Pusan National University,Dept. of Physics,96
+182,0000014:0023379,0000014,부산대학교,미생물학과,본교,sci,생명과학,Pusan National University,Dept. of Microbiology,15
+183,0000014:0020689,0000014,부산대학교,분자생물학과,본교,sci,생명과학,Pusan National University,Dept. of Molecular Biology,31
+184,0000014:0245396,0000014,부산대학교,사회기반시스템공학과,본교,eng,토목공학,Pusan National University,Civil Engineering,16
+185,0000014:0004923,0000014,부산대학교,산업공학과,본교,eng,산업공학,Pusan National University,Dept. of Industrial Engineering,26
+186,0000014:0023116,0000014,부산대학교,생명과학과,본교,sci,생명과학,Pusan National University,Dept. of Biological Sciences,33
+187,0000014:0022147,0000014,부산대학교,생명환경화학과,본교,sci,화학,Pusan National University,Dept. of Life Science & Environmental Biochemistry,10
+188,0000014:0021698,0000014,부산대학교,수학과,본교,sci,수학,Pusan National University,Dept. of Mathematics,40
+191,0000014:0003017,0000014,부산대학교,유기소재시스템공학과,본교,eng,섬유공학,Pusan National University,Dept. of Organic Material Science & Engineering,28
+192,0000014:0229731,0000014,부산대학교,의생명융합공학부,본교,eng,의공학,Pusan National University,School of BioMedical Convergence Engineering,71
+193,0000014:0002987,0000014,부산대학교,재료공학부,본교,eng,재료공학,Pusan National University,School of Materials Science and Engineering,172
+197,0000014:0022045,0000014,부산대학교,지질환경과학과,본교,sci,지구・지질학,Pusan National University,Dept. of Geological Sciences,27
+198,0000014:0022430,0000014,부산대학교,통계학과,본교,sci,통계학,Pusan National University,Dept. of Statistics,10
+199,0000014:0003159,0000014,부산대학교,항공우주공학과,본교,eng,항공・우주공학,Pusan National University,Dept. of Aerospace Engineering,34
+200,0000014:0022774,0000014,부산대학교,해양학과,본교,sci,해양학,Pusan National University,Dept. of Oceanography,13
+201,0000014:atlas2024-209,0000014,부산대학교,화공생명.환경공학부 화공생명공학전공,본교,eng,화학공학,Pusan National University,Chemical and Biomolecular Engineering,12
+202,0000014:atlas2024-210,0000014,부산대학교,화공생명.환경공학부 환경공학전공,본교,eng,환경공학,Pusan National University,Environmental Engineering,17
+203,0000014:0022614,0000014,부산대학교,화학과,본교,sci,화학,Pusan National University,Dept. of Chemistry,38
+205,0000019:0003265,0000019,서울대학교,건설환경공학부,본교,eng,토목공학,Seoul National University,Department of Civil and Environmental Engineering,174
+206,0000019:0000035,0000019,서울대학교,건축학과,본교,eng,건축학,Seoul National University,Department of Architecture and Architectural Engineering,47
+207,0000019:0232355,0000019,서울대학교,기계공학부,본교,eng,기계공학,Seoul National University,Department of Mechanical Engineering,209
+210,0000019:0000221,0000019,서울대학교,산업공학과,본교,eng,산업공학,Seoul National University,Department of Industrial Engineering,48
+211,0000019:0021099,0000019,서울대학교,생명과학부,본교,sci,생명과학,Seoul National University,School of Biological Sciences,177
+213,0000019:0020797,0000019,서울대학교,수리과학부,본교,sci,수학,Seoul National University,Department of Mathematical Sciences,68
+216,0000019:0004925,0000019,서울대학교,에너지자원공학과,본교,eng,에너지공학,Seoul National University,Department of Energy Resources Engineering,15
+217,0000019:0004130,0000019,서울대학교,원자핵공학과,본교,eng,에너지공학,Seoul National University,Department of Nuclear Engineering,88
+218,0000019:0003139,0000019,서울대학교,재료공학부,본교,eng,재료공학,Seoul National University,Department of Materials Science and Engineering,425
+219,0000019:0004837,0000019,서울대학교,전기・정보공학부,본교,eng,전기공학,Seoul National University,Department of Electrical and Computer Engineering,419
+220,0000019:0005863,0000019,서울대학교,조선해양공학과,본교,eng,조선・해양공학,Seoul National University,Department of Naval Architecture and Ocean Engineering,73
+222,0000019:0021937,0000019,서울대학교,지구환경과학부,본교,sci,환경학,Seoul National University,Dept. of Earth and Environmental Sciences,197
+223,0000019:0001867,0000019,서울대학교,컴퓨터공학부,본교,eng,전산학・컴퓨터공학,Seoul National University,Department of Computer Science and Engineering,57
+224,0000019:0020514,0000019,서울대학교,통계학과,본교,sci,통계학,Seoul National University,Dept. of Statistics,78
+225,0000019:0232354,0000019,서울대학교,항공우주공학과,본교,eng,항공・우주공학,Seoul National University,Department of Aerospace Engineering,87
+226,0000019:0023213,0000019,서울대학교,화학부,본교,sci,화학,Seoul National University,Dept. of Chemistry,161
+227,0000019:0003337,0000019,서울대학교,화학생물공학부,본교,eng,생명공학,Seoul National University,Department of Chemical & Biological Engineering,353
+235,0000021:0005672,0000021,국립안동대학교,기계공학과,본교,eng,기계공학,Andong National University,Mechanical Engineering,19
+236,0000021:0243171,0000021,국립안동대학교,반도체・신소재공학과,본교,eng,재료공학,Andong National University,Department of Materials Science and Engineering,13
+241,0000021:0243138,0000021,국립안동대학교,화학생명공학과,본교,eng,화학공학,Andong National University,Department of Chemical and Biological Engineering,10
+244,0000023:0209031,0000023,전남대학교,고분자융합소재공학부,본교,eng,고분자공학,Chonnam National University,School of Polymer Science and Engineering,72
+245,0000023:0115142,0000023,전남대학교,기계공학부,본교,eng,기계공학,Chonnam National University,School of mechanical engineering,96
+248,0000023:0021424,0000023,전남대학교,물리학과,본교,sci,물리학,Chonnam National University,Physics,40
+251,0000023:0000181,0000023,전남대학교,생물공학과,본교,eng,생명공학,Chonnam National University,Department of Biotechnology & Bioengineering,21
+252,0000023:0020715,0000023,전남대학교,생물학과,본교,sci,생명과학,Chonnam National University,Department of Biological Sciences,37
+253,0000023:0022730,0000023,전남대학교,수학과,본교,sci,수학,Chonnam National University,Mathematics,10
+256,0000023:0004685,0000023,전남대학교,신소재공학부,본교,eng,신소재공학,Chonnam National University,School of Materials Science and Engineering,137
+258,0000023:0237715,0000023,전남대학교,융합바이오시스템기계공학과,본교,eng,기계공학,Chonnam National University,Department of Convergence Biosystems Engineering,38
+259,0000023:0227643,0000023,전남대학교,응용생물학과,본교,sci,생명과학,Chonnam National University,Department of Applied Biology,43
+260,0000023:0227641,0000023,전남대학교,응용식물학과,본교,sci,생명과학,Chonnam National University,Department of Applied Plant Science,21
+262,0000023:0000336,0000023,전남대학교,전기공학과,본교,eng,전기공학,Chonnam National University,Electrical Engineering,40
+263,0000023:0023463,0000023,전남대학교,지구환경과학부,본교,sci,환경학,Chonnam National University,School of Earth and Environmental Sciences,12
+265,0000023:0005689,0000023,전남대학교,토목공학과,본교,eng,토목공학,Chonnam National University,Civil Engineering,11
+266,0000023:0023394,0000023,전남대학교,화학과,본교,sci,화학,Chonnam National University,Chemistry,53
+267,0000024:0239037,0000024,전남대학교,기계설계공학과,제2캠퍼스,eng,기계공학,Chonnam National University,Department of Mechanical Design Engineering,10
+269,0000024:0239040,0000024,전남대학교,전기컴퓨터공학부,제2캠퍼스,eng,N.C.E.,Chonnam National University,Electrical and Computer Engineering,26
+270,0000024:0230299,0000024,전남대학교,해양융합과학과,제2캠퍼스,sci,해양학,Chonnam National University,Department of Ocean Integrated Science,25
+271,0000025:0000821,0000025,전북대학교,고분자나노공학과,본교,eng,고분자공학,Jeonbuk National University,Department of Polymer-Nano Science & Technology,66
+278,0000025:0020745,0000025,전북대학교,물리학과,본교,sci,물리학,Jeonbuk National University,Department of Physics,52
+279,0000025:0021519,0000025,전북대학교,분자생물학과,본교,sci,생명과학,Jeonbuk National University,Department of Molecular Biology,11
+281,0000025:0023190,0000025,전북대학교,생명과학과,본교,sci,생명과학,Jeonbuk National University,Department of Life Sciences,13
+282,0000025:0005488,0000025,전북대학교,소프트웨어공학과,본교,eng,응용소프트웨어공학,Jeonbuk National University,Department of Software Engineering,19
+286,0000025:0208632,0000025,전북대학교,양자시스템공학과,본교,eng,에너지공학,Jeonbuk National University,Department of Quantum System Engineering,19
+287,0000025:0239144,0000025,전북대학교,유기소재섬유공학과,본교,eng,섬유공학,Jeonbuk National University,Department of Organic Materials and Textile Engineering,16
+288,0000025:0022235,0000025,전북대학교,작물생명과학과,본교,sci,생명과학,Jeonbuk National University,Department of Crop Science and Biotechnology,14
+289,0000025:0004424,0000025,전북대학교,전기공학과,본교,eng,전기공학,Jeonbuk National University,Department of Electrical Engineering,11
+290,0000025:0003675,0000025,전북대학교,전자공학부,본교,eng,전자공학,Jeonbuk National University,Division of Electronic Engineering,57
+292,0000025:0022539,0000025,전북대학교,지구환경과학과,본교,sci,환경학,Jeonbuk National University,Department of Earth and Environmental Sciences,28
+293,0000025:0003085,0000025,전북대학교,지역건설공학과,본교,eng,토목공학,Jeonbuk National University,Department of Rural Construction Engineering,11
+296,0000025:0022650,0000025,전북대학교,화학과,본교,sci,화학,Jeonbuk National University,Department of Chemistry,35
+299,0000027:0235508,0000027,제주대학교,기계시스템공학과,본교,eng,기계공학,Jeju National University,Department of Mechanical System Engineering,37
+302,0000027:0021450,0000027,제주대학교,생물학과,본교,sci,생명과학,Jeju National University,Biology,13
+306,0000027:0001997,0000027,제주대학교,전자공학과,본교,eng,전자공학,Jeju National University,Electronic Engineering,45
+308,0000027:0001330,0000027,제주대학교,토목공학과,본교,eng,토목공학,Jeju National University,Civil Engineering,17
+309,0000027:0229476,0000027,제주대학교,해양생명과학과,본교,sci,생명과학,Jeju National University,Marine Life Sciences,48
+310,0000027:0003561,0000027,제주대학교,해양시스템공학과,본교,eng,조선・해양공학,Jeju National University,Ocean System Engineering,29
+311,0000027:0235509,0000027,제주대학교,화학공학과,본교,eng,화학공학,Jeju National University,Chemical Engineering,19
+314,0000028:0185826,0000028,국립창원대학교,신소재공학부,본교,eng,신소재공학,Changwon National University,Materials Science and Engineering,41
+315,0000028:0005793,0000028,국립창원대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Changwon National University,Dept. of Computer Engineering,11
+318,0000029:0000244,0000029,충남대학교,메카트로닉스공학과,본교,eng,메카트로닉스공학,Chungnam National University,Department of Mechatronics Engineering,12
+319,0000029:0021617,0000029,충남대학교,물리학과,본교,sci,물리학,Chungnam National University,Department of Physics,60
+320,0000029:0226643,0000029,충남대학교,미생물・분자생명과학과,본교,sci,생명과학,Chungnam National University,Department of Microbiology and Molecular Biology,20
+322,0000029:0233307,0000029,충남대학교,생명정보융합학과,본교,sci,생명과학,Chungnam National University,Department of Convergent Bioscience and Informatics,11
+323,0000029:0021690,0000029,충남대학교,생물과학과,본교,sci,생명과학,Chungnam National University,Department of Biological Sciences,23
+325,0000029:0020753,0000029,충남대학교,생화학과,본교,sci,생명과학,Chungnam National University,Department of Biochemistry,25
+329,0000029:0213570,0000029,충남대학교,신소재공학과,본교,eng,신소재공학,Chungnam National University,Department of Materials Science and Engineering,119
+331,0000029:0225195,0000029,충남대학교,유기재료공학과,본교,eng,화학공학,Chungnam National University,Department of Organic Materials Engineering,39
+333,0000029:0213569,0000029,충남대학교,응용화학공학과,본교,eng,화학공학,Chungnam National University,Department of Chemical Engineering and Applied Chemistry,114
+335,0000029:0241947,0000029,충남대학교,자율운항시스템공학과,본교,eng,조선・해양공학,Chungnam National University,Department of Autonomous Vehicle System Engineering,22
+336,0000029:0002801,0000029,충남대학교,전기공학과,본교,eng,전기공학,Chungnam National University,Department of Electrical Engineering,71
+337,0000029:0002498,0000029,충남대학교,전자공학과,본교,eng,전자공학,Chungnam National University,Department of Electronics Engineering,53
+339,0000029:0020603,0000029,충남대학교,지질환경과학과,본교,sci,지구・지질학,Chungnam National University,Department of Geological Sciences,12
+340,0000029:0023408,0000029,충남대학교,천문우주과학과,본교,sci,천문・대기과학,Chungnam National University,Department of Astronomy and Space Science,40
+341,0000029:0005445,0000029,충남대학교,토목공학과,본교,eng,토목공학,Chungnam National University,Department of Civil Engineering,12
+342,0000029:0005879,0000029,충남대학교,항공우주공학과,본교,eng,항공・우주공학,Chungnam National University,Department of Aerospace Engineering,17
+343,0000029:0021733,0000029,충남대학교,해양환경과학과,본교,sci,해양학,Chungnam National University,Department of Marine Environmental Sciences,13
+344,0000029:0021443,0000029,충남대학교,화학과,본교,sci,화학,Chungnam National University,Department of Chemistry,52
+345,0000029:0004367,0000029,충남대학교,환경공학과,본교,eng,환경공학,Chungnam National University,Department of Environmental Engineering,20
+347,0000030:0003361,0000030,충북대학교,건축공학과,본교,eng,건축공학,Chungbuk National University,Architectural Engineering,14
+348,0000030:0005786,0000030,충북대학교,공업화학과,본교,eng,화학공학,Chungbuk National University,Department of Engineering Chemistry,38
+349,0000030:0001901,0000030,충북대학교,기계공학부,본교,eng,기계공학,Chungbuk National University,School of Mechanical Engineering,34
+351,0000030:0020338,0000030,충북대학교,미생물학과,본교,sci,생명과학,Chungbuk National University,Department of Microbiology,12
+353,0000030:0243156,0000030,충북대학교,반도체공학부,본교,eng,전자공학,Chungbuk National University,School of Semiconductor Engineering,14
+354,0000030:0022438,0000030,충북대학교,생물학과,본교,sci,생명과학,Chungbuk National University,Department of Biology,12
+355,0000030:0022626,0000030,충북대학교,생화학과,본교,sci,생명과학,Chungbuk National University,Department of Biochemistry,20
+357,0000030:0021227,0000030,충북대학교,수학과,본교,sci,수학,Chungbuk National University,Department of Mathematics,17
+361,0000030:0005807,0000030,충북대학교,신소재공학과,본교,eng,신소재공학,Chungbuk National University,Advanced Materials Engineering,29
+363,0000030:0001612,0000030,충북대학교,전기공학부,본교,eng,전기공학,Chungbuk National University,Division of Electrical Engineering,44
+364,0000030:0243155,0000030,충북대학교,전자공학과,본교,eng,전자공학,Chungbuk National University,Department of Electronics Engineering,25
+365,0000030:0000308,0000030,충북대학교,정보통신공학부,본교,eng,정보・통신공학,Chungbuk National University,Division of Information & Communication Engineering,66
+366,0000030:0021968,0000030,충북대학교,지구환경과학과,본교,sci,환경학,Chungbuk National University,Department of Earth and Environmental Sciences,11
+367,0000030:0231908,0000030,충북대학교,지능로봇공학과,본교,eng,제어계측공학,Chungbuk National University,Department of Intelligent Systems and Robotics,21
+368,0000030:0023159,0000030,충북대학교,천문우주학과,본교,sci,천문・대기과학,Chungbuk National University,Department of Astronomy and Space Science,20
+370,0000030:0003113,0000030,충북대학교,토목공학부,본교,eng,토목공학,Chungbuk National University,School of Civil Engineering,43
+372,0000030:0004856,0000030,충북대학교,화학공학과,본교,eng,화학공학,Chungbuk National University,Department of Chemical Engineering,64
+373,0000030:0021643,0000030,충북대학교,화학과,본교,sci,화학,Chungbuk National University,Department of Chemistry,47
+377,0000033:0003414,0000033,국립한국해양대학교,기관시스템공학부,본교,eng,조선・해양공학,Korea Maritime & Ocean University,Division of Marine System Engineering,45
+378,0000033:0238990,0000033,국립한국해양대학교,토목공학과,본교,eng,토목공학,Korea Maritime & Ocean University,Department of Civil Engineering,11
+379,0000033:0233605,0000033,국립한국해양대학교,항해융합학부,본교,eng,조선・해양공학,Korea Maritime & Ocean University,Division of Navigation Convergence Studies,11
+380,0000033:0236999,0000033,국립한국해양대학교,해사인공지능・보안학부,본교,eng,조선・해양공학,Korea Maritime & Ocean University,Division of Maritime AI & Cyber Security,14
+381,0000033:0233613,0000033,국립한국해양대학교,해양신소재융합공학과,본교,eng,신소재공학,Korea Maritime & Ocean University,Department of Ocean Advanced Materials Convergence Engineering,18
+382,0000033:0238992,0000033,국립한국해양대학교,환경공학과,본교,eng,환경공학,Korea Maritime & Ocean University,Environmental Engineering,40
+383,0000034:0211752,0000034,국립한국교통대학교,나노화학소재공학과,본교,eng,고분자공학,Korea National University Of Transportation,Department of Polymer Science and Engineering,35
+384,0000034:0222409,0000034,국립한국교통대학교,전자공학과,본교,eng,전자공학,Korea National University Of Transportation,Electronic Engineering,20
+385,0000034:0243220,0000034,국립한국교통대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Korea National University Of Transportation,Computer Engineering,10
+386,0000034:0040502,0000034,국립한국교통대학교,화공생물공학과,본교,eng,화학공학,Korea National University Of Transportation,Department of Chemical and Biological Engineering,30
+387,0000036:0213312,0000036,서울과학기술대학교,건설시스템공학과,본교,eng,토목공학,Seoul National University Of Science And Technology,Department of Civil Engineering,71
+388,0000036:0001401,0000036,서울과학기술대학교,기계시스템디자인공학과,본교,eng,기계공학,Seoul National University Of Science And Technology,Department of Mechanical System Design Engineering,47
+389,0000036:0237591,0000036,서울과학기술대학교,미래에너지융합학과,본교,eng,에너지공학,Seoul National University Of Science And Technology,Department of Future Energy Convergence,42
+390,0000036:0245532,0000036,서울과학기술대학교,스마트ICT융합공학과,본교,eng,전자공학,Seoul National University Of Science And Technology,Smart ICT Convergence Engineering,15
+392,0000036:0004260,0000036,서울과학기술대학교,신소재공학과,본교,eng,신소재공학,Seoul National University Of Science And Technology,Department of Materials Science and Engineering,72
+393,0000036:0001568,0000036,서울과학기술대학교,안전공학과,본교,eng,안전공학,Seoul National University Of Science And Technology,Department of Safety Engineering,30
+394,0000036:0235716,0000036,서울과학기술대학교,인공지능응용학과,본교,eng,인공지능공학,Seoul National University Of Science And Technology,Dept. of Applied Artificial Intelligence,30
+395,0000036:0117924,0000036,서울과학기술대학교,전기정보공학과,본교,eng,전기공학,Seoul National University Of Science And Technology,Department of Electrical and Information Engineering,96
+396,0000036:0240860,0000036,서울과학기술대학교,전자공학과,본교,eng,전자공학,Seoul National University Of Science And Technology,Department of Electronic Engineering,25
+397,0000036:0005198,0000036,서울과학기술대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Seoul National University Of Science And Technology,Department of Computer Science and Engineering,53
+398,0000036:0003756,0000036,서울과학기술대학교,화공생명공학과,본교,eng,화학공학,Seoul National University Of Science And Technology,Department of Chemical and Biomolecular Engineering,60
+399,0000036:0005913,0000036,서울과학기술대학교,환경공학과,본교,eng,환경공학,Seoul National University Of Science And Technology,Department of Environmental Engineering,44
+403,0000039:0000720,0000039,국립한밭대학교,설비공학과,본교,eng,N.C.E.,Hanbat National University,Building and Plant Engineering,10
+405,0000039:0232125,0000039,국립한밭대학교,전자공학과,본교,eng,전자공학,Hanbat National University,Electronic Engineering,23
+406,0000039:0001222,0000039,국립한밭대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Hanbat National University,Computer Engineering,17
+407,0000039:0205631,0000039,국립한밭대학교,화학생명공학과,본교,eng,화학공학,Hanbat National University,Department of Chemical & Biological Engineering,49
+408,0000040:0000078,0000040,서울시립대학교,기계정보공학과,본교,eng,기계공학,University Of Seoul,Department of Mechanical and Information Engineering,17
+409,0000040:0003365,0000040,서울시립대학교,도시공학과,본교,eng,도시공학,University Of Seoul,Department of Urban Planning and Design,13
+410,0000040:0020739,0000040,서울시립대학교,물리학과,본교,sci,물리학,University Of Seoul,Department of Physics,34
+411,0000040:0023549,0000040,서울시립대학교,생명과학과,본교,sci,생명과학,University Of Seoul,Department of Life Science,19
+412,0000040:0002634,0000040,서울시립대학교,신소재공학과,본교,eng,신소재공학,University Of Seoul,Department of Materials Science and Engineering,55
+413,0000040:0232935,0000040,서울시립대학교,융합응용화학과,본교,sci,화학,University Of Seoul,Department of Applied Chemistry,16
+414,0000040:0232932,0000040,서울시립대학교,인공지능학과,본교,eng,전산학・컴퓨터공학,University Of Seoul,Department of Artificial Intelligence,23
+415,0000040:0003247,0000040,서울시립대학교,전자전기컴퓨터공학부,본교,eng,N.C.E.,University Of Seoul,School of Electrical and Computer Engineering,46
+417,0000040:0002122,0000040,서울시립대학교,환경공학부,본교,eng,환경공학,University Of Seoul,School of Environmental Engineering,92
+418,0000046:0238467,0000046,가톨릭대학교,바이오메디컬소프트웨어학과,본교,eng,N.C.E.,The Catholic University Of Korea,Department of Biomedical software Engineering,13
+419,0000046:0228249,0000046,가톨릭대학교,바이오메디컬화학공학과,본교,eng,생명공학,The Catholic University Of Korea,Biomedical Chemical Engineering,25
+420,0000046:0229526,0000046,가톨릭대학교,생명공학과,본교,eng,생명공학,The Catholic University Of Korea,Biotechnology,47
+421,0000046:0231531,0000046,가톨릭대학교,에너지환경공학과,본교,eng,환경공학,The Catholic University Of Korea,Energy & Environmental Engineering,14
+422,0000046:0231427,0000046,가톨릭대학교,의생명과학과,본교,sci,생명과학,The Catholic University Of Korea,Department of Medical and Biological Sciences,22
+423,0000046:0237513,0000046,가톨릭대학교,인공지능학과,본교,eng,인공지능공학,The Catholic University Of Korea,Department of Artificial Intelligence,17
+424,0000046:0229534,0000046,가톨릭대학교,화학과,본교,sci,화학,The Catholic University Of Korea,Chemistry,11
+426,0000055:0238786,0000055,건양대학교,의료신소재학과,제2캠퍼스,eng,N.C.E.,Konyang University,Department of Biomedical Materials,10
+428,0000056:atlas2024-444,0000056,경기대학교,건축공학전공,본교,eng,건축공학,Kyonggi University,Major in Architectural Engineering,15
+430,0000056:atlas2024-446,0000056,경기대학교,생명과학전공,본교,sci,생명과학,Kyonggi University,Major in Life Science,17
+431,0000056:atlas2024-447,0000056,경기대학교,식품생물공학전공,본교,eng,생명공학,Kyonggi University,Major in Food Science ＆ Biotechnology,40
+434,0000062:0233798,0000062,경성대학교,식품생명공학과,본교,eng,생명공학,Kyungsung University,Department of Food Science & Biotechnology,15
+435,0000063:0235475,0000063,가천대학교,기계・스마트・산업공학부(기계공학전공),본교,eng,기계공학,Gachon University,Major in Mechanical Engineering,131
+437,0000063:0119762,0000063,가천대학교,물리학과,본교,sci,물리학,Gachon University,Physics,57
+438,0000063:0204992,0000063,가천대학교,바이오나노학과,본교,eng,생명공학,Gachon University,DEPARTMENT OF BIONANOTECHNOLOGY,13
+439,0000063:atlas2024-456,0000063,가천대학교,반도체・전자공학부(반도체공학전공),본교,eng,전자공학,Gachon University,Major in Semiconductor Engineering,46
+441,0000063:0022514,0000063,가천대학교,생명과학과,본교,sci,생명과학,Gachon University,Life Science,34
+442,0000063:0235479,0000063,가천대학교,식품생명공학과,본교,eng,생명공학,Gachon University,Food Science and Biotechnology,52
+443,0000063:0227409,0000063,가천대학교,신소재공학과,본교,eng,신소재공학,Gachon University,Materials Science & Engineering,43
+445,0000063:0235477,0000063,가천대학교,의공학과,본교,eng,의공학,Gachon University,Department of Biomedical Engineering,47
+446,0000063:0227405,0000063,가천대학교,전기공학과,본교,eng,전기공학,Gachon University,Electrical Engineering,31
+448,0000063:0235473,0000063,가천대학교,컴퓨터공학부(컴퓨터공학전공),본교,eng,전산학・컴퓨터공학,Gachon University,Major of Computer Engineering,149
+449,0000063:atlas2024-469,0000063,가천대학교,화공생명배터리공학부(배터리공학전공),본교,eng,에너지공학,Gachon University,major in Battery Engineering,11
+450,0000063:atlas2024-470,0000063,가천대학교,화공생명배터리공학부(화공생명공학전공),본교,eng,화학공학,Gachon University,Major in Chemical & biological Engineering,135
+451,0000063:0120248,0000063,가천대학교,화학과,본교,sci,화학,Gachon University,Chemistry,32
+452,0000066:0004462,0000066,경희대학교,건축공학과,본교,eng,건축공학,Kyung Hee University,Department of Architectural Engineering,29
+453,0000066:0002375,0000066,경희대학교,기계공학과,본교,eng,기계공학,Kyung Hee University,Department of Mechanical Engineering,80
+454,0000066:0021328,0000066,경희대학교,물리학과,본교,sci,물리학,Kyung Hee University,Department of Physics,78
+455,0000066:0116146,0000066,경희대학교,사회기반시스템공학과,본교,eng,N.C.E.,Kyung Hee University,Department of Civil Engineering,63
+456,0000066:0005681,0000066,경희대학교,산업경영공학과,본교,eng,산업공학,Kyung Hee University,Department of Industrial & Management Systems Engineering,19
+457,0000066:0023434,0000066,경희대학교,생물학과,본교,sci,생명과학,Kyung Hee University,Department of Biology,54
+458,0000066:0002959,0000066,경희대학교,생체의공학과,본교,eng,의공학,Kyung Hee University,Department of Biomedical Engineering,53
+459,0000066:0223553,0000066,경희대학교,소프트웨어융합학과,본교,eng,응용소프트웨어공학,Kyung Hee University,Department of Software Convergence,13
+460,0000066:0020380,0000066,경희대학교,수학과,본교,sci,수학,Kyung Hee University,Department of Mathematics,83
+462,0000066:0002182,0000066,경희대학교,식물・환경신소재공학과,본교,eng,신소재공학,Kyung Hee University,Department of Plant and Environmental New Resources,47
+465,0000066:0021622,0000066,경희대학교,우주과학과,본교,sci,천문・대기과학,Kyung Hee University,Department of Astronomy and Space Science,14
+466,0000066:0001099,0000066,경희대학교,원자력공학과,본교,eng,에너지공학,Kyung Hee University,Department of Nuclear Engineering,31
+467,0000066:0231879,0000066,경희대학교,유전생명공학과,본교,sci,생명과학,Kyung Hee University,Department of Genetics and Biotechnology,19
+468,0000066:0021152,0000066,경희대학교,응용물리학과,본교,sci,물리학,Kyung Hee University,Department of Applied Physics,71
+469,0000066:0022057,0000066,경희대학교,응용수학과,본교,sci,수학,Kyung Hee University,Department of Applied Mathematics,37
+470,0000066:0020874,0000066,경희대학교,응용화학과,본교,sci,화학,Kyung Hee University,Department of Applied Chemistry,42
+472,0000066:0235395,0000066,경희대학교,인공지능학과,본교,eng,인공지능공학,Kyung Hee University,Department of Artificial Intelligence,26
+473,0000066:0001458,0000066,경희대학교,정보디스플레이학과,본교,eng,정보・통신공학,Kyung Hee University,Department of Information Display,86
+474,0000066:0003667,0000066,경희대학교,정보전자신소재공학과,본교,eng,신소재공학,Kyung Hee University,Department of Advanced Materials Engineering for Information & Electronics,88
+476,0000066:0231878,0000066,경희대학교,한방생명공학과,본교,sci,생명과학,Kyung Hee University,Department of Oriental Medicine Biotechnology,17
+478,0000066:0001188,0000066,경희대학교,화학공학과,본교,eng,화학공학,Kyung Hee University,Department of Chemical Engineering,75
+480,0000066:0021889,0000066,경희대학교,환경학및환경공학과,본교,sci,환경학,Kyung Hee University,Department of Environmental Science and Engineering,46
+481,0000068:0242373,0000068,계명대학교,건축공학과,본교,eng,건축공학,Keimyung University,Department of Architectural Engineering,15
+482,0000068:0243082,0000068,계명대학교,기계공학과,본교,eng,N.C.E.,Keimyung University,Department of Mechanical Engineering,53
+484,0000068:0003623,0000068,계명대학교,신소재공학과,본교,eng,신소재공학,Keimyung University,Advanced Materials Engineering,11
+485,0000068:0238830,0000068,계명대학교,의용공학과,본교,eng,의공학,Keimyung University,Biomedical Engineering,15
+486,0000068:0242372,0000068,계명대학교,전기에너지공학과,본교,eng,전기공학,Keimyung University,Department of Electrical Energy Engineering,11
+487,0000068:0003515,0000068,계명대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Keimyung University,Department of Computer Engineering,19
+488,0000068:0001328,0000068,계명대학교,토목공학과,본교,eng,토목공학,Keimyung University,Department of Civil Engineering,10
+489,0000068:0020513,0000068,계명대학교,통계학과,본교,sci,통계학,Keimyung University,Department of Statistics,12
+490,0000069:0003209,0000069,고려대학교,건축학과,본교,eng,건축학,Korea University,Department of Architecture,29
+491,0000069:0003311,0000069,고려대학교,기계공학부,본교,eng,기계공학,Korea University,Department of Mechanical Engineering,203
+492,0000069:0020743,0000069,고려대학교,물리학과,본교,sci,물리학,Korea University,Department of Physics,94
+494,0000069:0238475,0000069,고려대학교,바이오의공학부,본교,eng,의공학,Korea University,School of Biomedical Engineering,53
+498,0000069:0021735,0000069,고려대학교,수학과,본교,sci,수학,Korea University,Department of Mathematics,105
+500,0000069:0231582,0000069,고려대학교,융합에너지공학과,본교,eng,에너지공학,Korea University,Department of Integrative Energy Engineering,65
+501,0000069:0209338,0000069,고려대학교,전기전자공학부,본교,eng,전자공학,Korea University,School of Electrical Engineering,460
+502,0000069:0204360,0000069,고려대학교,지구환경과학과,본교,sci,지구・지질학,Korea University,Department of Earth and Environmental Sciences,37
+503,0000069:0222320,0000069,고려대학교,컴퓨터학과,본교,eng,전산학・컴퓨터공학,Korea University,Department of Computer Science and Engineering,198
+505,0000069:0005915,0000069,고려대학교,화공생명공학과,본교,eng,화학공학,Korea University,Department of Chemical and Biological Engineering,291
+506,0000069:0023110,0000069,고려대학교,화학과,본교,sci,화학,Korea University,Department of Chemistry,236
+507,0000069:0023391,0000069,고려대학교,환경생태공학부,본교,sci,환경학,Korea University,Division of Environmental Science and Ecological Engineering,160
+508,0000074:0244292,0000074,광운대학교,소프트웨어학부,본교,eng,응용소프트웨어공학,Kwangwoon University,Department of Software,18
+509,0000074:0021770,0000074,광운대학교,수학과,본교,sci,수학,Kwangwoon University,Department of Mathematics,24
+510,0000074:0002453,0000074,광운대학교,전기공학과,본교,eng,전기공학,Kwangwoon University,Department of Electrical Engineering,16
+511,0000074:0005366,0000074,광운대학교,전자공학과,본교,eng,전자공학,Kwangwoon University,Department of Electronic Engineering,62
+512,0000074:0117970,0000074,광운대학교,전자바이오물리학과,본교,sci,물리학,Kwangwoon University,Department of Electrical & Biological Physics,102
+513,0000074:0205241,0000074,광운대학교,전자융합공학과,본교,eng,정보・통신공학,Kwangwoon University,Department of Electronic Convergence Engineering,23
+514,0000074:0230162,0000074,광운대학교,전자재료공학과,본교,eng,전자공학,Kwangwoon University,Department of Electronic Materials Engineering,63
+515,0000074:0001117,0000074,광운대학교,전자통신공학과,본교,eng,정보・통신공학,Kwangwoon University,Department of Electronics & Communications Engineering,20
+516,0000074:0244290,0000074,광운대학교,정보융합학부,본교,eng,전산학・컴퓨터공학,Kwangwoon University,School of Information Convergence,21
+517,0000074:0244293,0000074,광운대학교,컴퓨터정보공학부,본교,eng,전산학・컴퓨터공학,Kwangwoon University,School of Computer and Information Engineering,10
+518,0000074:0000505,0000074,광운대학교,화학공학과,본교,eng,화학공학,Kwangwoon University,Department of Chemical Engineering,56
+519,0000074:0021686,0000074,광운대학교,화학과,본교,sci,화학,Kwangwoon University,Department of Chemistry,26
+520,0000074:0000564,0000074,광운대학교,환경공학과,본교,eng,환경공학,Kwangwoon University,Department of Environmental Engineering,45
+521,0000078:0218851,0000078,국민대학교,바이오발효융합학과,본교,sci,N.C.E.,Kookmin University,Bio and Fermentation Convergence Technology,25
+524,0000082:0228892,0000082,단국대학교,건축학부 건축공학전공,본교,eng,건축공학,Dankook University,Architectural Engineering,14
+525,0000082:0229753,0000082,단국대학교,고분자시스템공학부 파이버융합소재공학전공,본교,eng,섬유공학,Dankook University,Fiber System Engineering,11
+526,0000082:0224749,0000082,단국대학교,소프트웨어학과,본교,eng,응용소프트웨어공학,Dankook University,Department of Software Science,12
+527,0000082:0003770,0000082,단국대학교,화학공학과,본교,eng,화학공학,Dankook University,Department of Chemical Engineering,45
+534,0000102:0238603,0000102,동덕여자대학교,자연과학부 응용화학전공,본교,sci,화학,Dongduk Women's University,Applied Chemistry,14
+535,0000105:0231601,0000105,동아대학교,건설시스템공학과,본교,eng,토목공학,Dong-A University,Dept. of Civil Engineering,16
+536,0000105:0004254,0000105,동아대학교,기계공학과,본교,eng,기계공학,Dong-A University,Mechanical Engineering,21
+537,0000105:0231726,0000105,동아대학교,바이오메디컬학과,본교,sci,생명과학,Dong-A University,Department of Biomedical Sciences,17
+540,0000105:0004080,0000105,동아대학교,신소재공학과,본교,eng,신소재공학,Dong-A University,New Materials Engineering,19
+541,0000105:0213052,0000105,동아대학교,의약생명공학과,본교,sci,생명과학,Dong-A University,Medicinal Biotechnology,10
+542,0000105:0001962,0000105,동아대학교,전기공학과,본교,eng,전기공학,Dong-A University,Electrical Engineering,19
+544,0000105:0003861,0000105,동아대학교,화학공학과,본교,eng,화학공학,Dong-A University,Chemical Engineering,15
+545,0000105:0022237,0000105,동아대학교,화학과,본교,sci,화학,Dong-A University,Chemistry,14
+546,0000107:0243572,0000107,동의대학교,응용화학과,본교,eng,화학공학,Dong-Eui University,Department of Applied Chemistry,15
+547,0000109:0004206,0000109,명지대학교,기계공학과,본교,eng,기계공학,Myongji University Natural Science Campus,Department of Mechanical Engineering,31
+548,0000109:0240761,0000109,명지대학교,반도체공학과,본교,eng,반도체공학,Myongji University Natural Science Campus,Department of Semiconductor Engineering,18
+550,0000109:0001923,0000109,명지대학교,전기공학과,본교,eng,전기공학,Myongji University Natural Science Campus,Department of Electrical Engineering,11
+551,0000109:0224128,0000109,명지대학교,정보통신공학과,본교,eng,정보・통신공학,Myongji University Natural Science Campus,Department of Information & Communication Engineering,11
+552,0000109:0004316,0000109,명지대학교,화학공학과,본교,eng,화학공학,Myongji University Natural Science Campus,Department of Chemical Engineering,20
+558,0000120:0239851,0000120,서강대학교,기계공학과,본교,eng,기계공학,Sogang University,Mechanical Engineering,59
+559,0000120:0239345,0000120,서강대학교,물리학과,본교,sci,물리학,Sogang University,Physics,56
+560,0000120:0239349,0000120,서강대학교,생명과학과,본교,sci,생명과학,Sogang University,Life Science,20
+561,0000120:0239344,0000120,서강대학교,수학과,본교,sci,수학,Sogang University,Mathematics,30
+562,0000120:0239379,0000120,서강대학교,전자공학과,본교,eng,전자공학,Sogang University,Electronic Engineering,70
+563,0000120:0239853,0000120,서강대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Sogang University,Computer Science and Engineering,34
+564,0000120:0239852,0000120,서강대학교,화공생명공학과,본교,eng,화학공학,Sogang University,Chemical and Biomolecular Engineering,117
+565,0000120:0239347,0000120,서강대학교,화학과,본교,sci,화학,Sogang University,Chemistry,59
+566,0000126:0244792,0000126,서울여자대학교,생명환경공학과,본교,sci,생명과학,Seoul Women's University,Department of Bio & Environmental Technology,26
+569,0000126:0244800,0000126,서울여자대학교,화학과,본교,sci,화학,Seoul Women's University,Department of Chemistry,10
+570,0000129:0225406,0000129,선문대학교,제약생명공학과,본교,eng,N.C.E.,Sun Moon University,Department Of Pharmaceutical Engineering & Biotechnology,12
+571,0000133:0000019,0000133,성균관대학교,기계공학부,본교,eng,기계공학,Sungkyunkwan University,Division of Mechanical Engineering,258
+573,0000133:0003921,0000133,성균관대학교,바이오메카트로닉스학과,본교,eng,메카트로닉스공학,Sungkyunkwan University,Biomechatronic Engineering,13
+574,0000133:0001405,0000133,성균관대학교,반도체시스템공학과,본교,eng,반도체공학,Sungkyunkwan University,Semiconductor Systems Engineering,15
+575,0000133:0242248,0000133,성균관대학교,반도체융합공학과,본교,eng,반도체공학,Sungkyunkwan University,Department of Semiconductor Convergence Engineering,72
+576,0000133:0234535,0000133,성균관대학교,소프트웨어학과,본교,eng,응용소프트웨어공학,Sungkyunkwan University,Department of Computer Science & Engineering / Software Science,72
+577,0000133:0021415,0000133,성균관대학교,수학과,본교,sci,수학,Sungkyunkwan University,Mathematics,90
+579,0000133:0000177,0000133,성균관대학교,시스템경영공학과,본교,eng,산업공학,Sungkyunkwan University,Systems Management Engineering,12
+580,0000133:0224426,0000133,성균관대학교,융합생명공학과,본교,sci,생명과학,Sungkyunkwan University,Integrative Biotechnology,88
+582,0000133:0002942,0000133,성균관대학교,전자전기공학부,본교,eng,전자공학,Sungkyunkwan University,Division of Electronic & Electrical Engineering,31
+583,0000133:0213962,0000133,성균관대학교,화학공학/고분자공학부,본교,eng,화학공학,Sungkyunkwan University,Chemical Engineering,381
+584,0000133:0022873,0000133,성균관대학교,화학과,본교,sci,화학,Sungkyunkwan University,Chemistry,217
+585,0000136:0235301,0000136,성신여자대학교,AI융합학부,본교,eng,인공지능공학,Sungshin Women's University,School of AI Convergence,12
+586,0000136:0222314,0000136,성신여자대학교,바이오식품공학과,본교,eng,N.C.E.,Sungshin Women's University,Department of Food Science and Biotechnology,18
+588,0000138:0243652,0000138,세종대학교,AI로봇학과,본교,eng,인공지능공학,Sejong University,Department of Artificial Intelligence and Robotics,71
+589,0000138:0002555,0000138,세종대학교,건설환경공학과,본교,eng,토목공학,Sejong University,Department of Civil and Environmental Engineering,48
+590,0000138:0236900,0000138,세종대학교,건축공학과,본교,eng,건축공학,Sejong University,Department Of Architectural Engineering,49
+591,0000138:0239912,0000138,세종대학교,기계공학과,본교,eng,기계공학,Sejong University,Department of Mechanical Engineering,86
+592,0000138:0211984,0000138,세종대학교,물리천문학과,본교,sci,N.C.E.,Sejong University,Department of Physics and Astronomy,102
+593,0000138:atlas2024-619,0000138,세종대학교,바이오융합공학전공/생명시스템학부,본교,eng,생명공학,Sejong University,Integrative Bioscience and Biotechnology Major,30
+594,0000138:0242489,0000138,세종대학교,반도체시스템공학과,본교,eng,전자공학,Sejong University,Department of Semiconductor Systems Engineering,56
+595,0000138:0242486,0000138,세종대학교,소프트웨어학과,본교,eng,응용소프트웨어공학,Sejong University,Department of Software,20
+596,0000138:0236880,0000138,세종대학교,수학통계학과,본교,sci,통계학,Sejong University,Dept. of Mathematics & Statistics,17
+597,0000138:0232545,0000138,세종대학교,스마트생명산업융합학과,본교,sci,생명과학,Sejong University,Department of Integrative Biological Sciences and Industry,21
+598,0000138:0230497,0000138,세종대학교,양자원자력공학과,본교,eng,N.C.E.,Sejong University,Department of Quantum and Nuclear Engineering,14
+599,0000138:0242487,0000138,세종대학교,정보보호학과,본교,eng,정보・통신공학,Sejong University,Department of Computer and Information Security,29
+600,0000138:0242488,0000138,세종대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Sejong University,Department of Computer Science and Engineering,73
+601,0000138:0022208,0000138,세종대학교,화학과,본교,sci,화학,Sejong University,Department of Chemistry,30
+602,0000140:atlas2024-628,0000140,수원대학교,신소재공학,본교,eng,신소재공학,The University Of Suwon,Major in Polymer Engineering,12
+603,0000141:0221250,0000141,숙명여자대학교,기계시스템학부,본교,eng,기계공학,Sookmyung Women's University,Division of Mechanical Systems Engineering,16
+605,0000141:0240071,0000141,숙명여자대학교,인공지능공학부,본교,eng,인공지능공학,Sookmyung Women's University,Division of Artificial Intelligence Engineering,21
+606,0000141:0240070,0000141,숙명여자대학교,지능형전자시스템전공,본교,eng,전자공학,Sookmyung Women's University,Department of Electrical Engineering,17
+607,0000141:0222561,0000141,숙명여자대학교,컴퓨터과학전공,본교,eng,전산학・컴퓨터공학,Sookmyung Women's University,Computer Science,24
+608,0000141:0020943,0000141,숙명여자대학교,통계학과,본교,sci,통계학,Sookmyung Women's University,Statistics,11
+609,0000141:0020530,0000141,숙명여자대학교,화학과,본교,sci,화학,Sookmyung Women's University,Chemistry,21
+610,0000142:0002364,0000142,순천향대학교,기계공학과,본교,eng,기계공학,Soonchunhyang University,Department of Mechanical Engineering,13
+611,0000142:0000796,0000142,순천향대학교,디스플레이신소재공학과,본교,eng,신소재공학,Soonchunhyang University,Department of Display Materials Engineering,14
+612,0000142:0021343,0000142,순천향대학교,생명과학과,본교,sci,생명과학,Soonchunhyang University,Department of Biology,19
+613,0000142:0239976,0000142,순천향대학교,에너지공학과,본교,eng,에너지공학,Soonchunhyang University,Department of Energy Engineering,20
+614,0000142:0001417,0000142,순천향대학교,의약공학과,본교,sci,생명과학,Soonchunhyang University,Department of Pharmaceutical Engineering,16
+616,0000142:0234717,0000142,순천향대학교,컴퓨터소프트웨어공학과,본교,eng,응용소프트웨어공학,Soonchunhyang University,Department of Computer Software Engineering,22
+617,0000142:0020531,0000142,순천향대학교,화학과,본교,sci,화학,Soonchunhyang University,Department of Chemistry,23
+618,0000143:0231510,0000143,숭실대학교,AI융합학부,본교,eng,전산학・컴퓨터공학,Soongsil University,School of AI Convergence,12
+621,0000143:0022410,0000143,숭실대학교,물리학과,본교,sci,물리학,Soongsil University,Department of Physics,19
+622,0000143:0211882,0000143,숭실대학교,소프트웨어학부,본교,eng,전산학・컴퓨터공학,Soongsil University,School of Software,22
+623,0000143:0239146,0000143,숭실대학교,신소재공학과,본교,eng,신소재공학,Soongsil University,Department of Materials Science and Engineering,36
+624,0000143:0022855,0000143,숭실대학교,의생명시스템학부,본교,sci,생명과학,Soongsil University,School of Systems Biomedical Science,15
+625,0000143:0002960,0000143,숭실대학교,전기공학부,본교,eng,전기공학,Soongsil University,School of Electrical Engineering,18
+626,0000143:0049079,0000143,숭실대학교,정보통계・보험수리학과,본교,sci,통계학,Soongsil University,Department of Statistics and Actuarial Science,177
+627,0000143:0002428,0000143,숭실대학교,컴퓨터학부,본교,eng,전산학・컴퓨터공학,Soongsil University,School of Computer Science and Engineering,25
+628,0000143:0003754,0000143,숭실대학교,화학공학과,본교,eng,화학공학,Soongsil University,Department of Chemical Engineering,46
+629,0000143:0020965,0000143,숭실대학교,화학과,본교,sci,화학,Soongsil University,Department of Chemistry,31
+630,0000146:0239665,0000146,아주대학교,교통시스템공학과,본교,eng,교통시스템공학,Ajou University,Department of Transportation System Engineering,11
+632,0000146:0115133,0000146,아주대학교,기계공학과,본교,eng,기계공학,Ajou University,Department of Mechanical Engineering,75
+633,0000146:0115686,0000146,아주대학교,물리학과,본교,sci,물리학,Ajou University,Department of Physics,36
+634,0000146:0116357,0000146,아주대학교,산업공학과,본교,eng,산업공학,Ajou University,Department of Industrial Engineering,22
+635,0000146:0237635,0000146,아주대학교,소프트웨어학과,본교,eng,전산학・컴퓨터공학,Ajou University,Department of Software and Computer Engineering,23
+636,0000146:0116673,0000146,아주대학교,수학과,본교,sci,수학,Ajou University,Department of Mathematics,13
+638,0000146:0117955,0000146,아주대학교,전자공학과,본교,eng,전자공학,Ajou University,Department of Electrical and Computer Engineering,89
+640,0000146:0239642,0000146,아주대학교,첨단신소재공학과,본교,eng,신소재공학,Ajou University,Department of Materials Science and Engineering,97
+641,0000146:0119231,0000146,아주대학교,화학공학과,본교,eng,화학공학,Ajou University,Department of Chemical Engineering,43
+642,0000146:0119242,0000146,아주대학교,화학과,본교,sci,화학,Ajou University,Department of Chemistry,23
+643,0000146:0215937,0000146,아주대학교,환경안전공학과,본교,eng,환경공학,Ajou University,Department of Environmental and Safety Engineering,49
+644,0000149:0240704,0000149,연세대학교,IT융합공학과,본교,eng,정보・통신공학,Yonsei University,Integrated Technology,64
+645,0000149:0002095,0000149,연세대학교,도시공학과,본교,eng,도시공학,Yonsei University,Urban Planning and Engineering,20
+646,0000149:0020302,0000149,연세대학교,물리학과,본교,sci,물리학,Yonsei University,Physics,98
+647,0000149:0219461,0000149,연세대학교,산업공학과,본교,eng,산업공학,Yonsei University,Industrial Engineering,81
+648,0000149:0022044,0000149,연세대학교,수학과,본교,sci,수학,Yonsei University,Mathematics,41
+649,0000149:0021394,0000149,연세대학교,시스템생물학과,본교,sci,생명과학,Yonsei University,Systems Biology,29
+652,0000149:0221267,0000149,연세대학교,융합과학공학부,본교,eng,N.C.E.,Yonsei University,Integrated Science and Engineering Division,30
+655,0000149:0235859,0000149,연세대학교,인공지능학과,본교,eng,인공지능공학,Yonsei University,Artificial Intelligence,30
+656,0000149:0021014,0000149,연세대학교,지구시스템과학과,본교,sci,지구・지질학,Yonsei University,Earth System Sciences,35
+657,0000149:0213208,0000149,연세대학교,천문우주학과,본교,sci,천문・대기과학,Yonsei University,Astronomy,46
+658,0000151:0005833,0000151,영남대학교,건설시스템공학과,본교,eng,토목공학,Yeungnam University,DEPARTMENT OF CIVIL ENGINEERING,32
+660,0000151:0220390,0000151,영남대학교,물리학과,본교,sci,물리학,Yeungnam University,DEPARTMENT OF PHYSICS,84
+661,0000151:0243208,0000151,영남대학교,미래자동차공학과,본교,eng,자동차공학,Yeungnam University,Department of Automotive Engineering,18
+662,0000151:0215597,0000151,영남대학교,생명공학과,본교,sci,생명과학,Yeungnam University,DEPARTMENT OF BIOTECHNOLOGY,156
+663,0000151:0220376,0000151,영남대학교,생명과학과,본교,sci,생명과학,Yeungnam University,DEPARTMENT OF LIFE SCIENCES,56
+664,0000151:0220382,0000151,영남대학교,수학과,본교,sci,수학,Yeungnam University,DEPARTMENT OF MATHEMATICS,10
+667,0000151:0003158,0000151,영남대학교,전기공학과,본교,eng,전기공학,Yeungnam University,DEPARTMENT OF ELECTRICAL ENGINEERING,144
+668,0000151:0243209,0000151,영남대학교,전자공학과,본교,eng,전자공학,Yeungnam University,DEPARTMENT OF ELECTRONIC ENGINEERING,46
+670,0000151:0220383,0000151,영남대학교,파이버시스템공학과,본교,eng,섬유공학,Yeungnam University,DEPARTMENT OF FIBER SYSTEM ENGINEERING,41
+672,0000151:0220384,0000151,영남대학교,화학과,본교,sci,화학,Yeungnam University,DEPARTMENT OF CHEMISTRY,76
+673,0000158:0002972,0000158,울산대학교,건설환경공학전공,본교,eng,토목공학,University Of Ulsan,Civil & Environmental Engineering,22
+676,0000158:0003082,0000158,울산대학교,화학공학전공,본교,eng,화학공학,University Of Ulsan,Chemical Engineering,55
+681,0000163:0243340,0000163,이화여자대학교,건축도시시스템공학과,본교,eng,건축공학,Ewha Womans University,Department of Architectural and Urban Systems Engineering,18
+683,0000163:0244784,0000163,이화여자대학교,기후에너지시스템공학과,본교,eng,에너지공학,Ewha Womans University,Department of Climate and Energy Systems Engineering,37
+684,0000163:0219140,0000163,이화여자대학교,물리학과,본교,sci,물리학,Ewha Womans University,Physics,69
+685,0000163:0021780,0000163,이화여자대학교,생명과학전공,본교,sci,생명과학,Ewha Womans University,Life Sciences,19
+686,0000163:0219142,0000163,이화여자대학교,수학과,본교,sci,수학,Ewha Womans University,Mathematics,21
+687,0000163:0243344,0000163,이화여자대학교,식품생명공학과,본교,eng,생명공학,Ewha Womans University,Department of Food Science & Biotechnology,36
+690,0000163:0243710,0000163,이화여자대학교,융합전자반도체공학부,본교,eng,전자공학,Ewha Womans University,Division of Electronic and Semiconductor Engineering,17
+692,0000163:0243343,0000163,이화여자대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Ewha Womans University,Department of Computer Science and Engineering,24
+693,0000163:0219141,0000163,이화여자대학교,통계학과,본교,sci,통계학,Ewha Womans University,Statistics,32
+694,0000163:0243345,0000163,이화여자대학교,화공신소재공학과,본교,eng,화학공학,Ewha Womans University,Department of Chemical Engineering and Materials Science,43
+695,0000163:0039481,0000163,이화여자대학교,화학・나노과학전공,본교,sci,화학,Ewha Womans University,Chemistry & Nanoscience,133
+696,0000163:0243341,0000163,이화여자대학교,환경공학과,본교,eng,환경공학,Ewha Womans University,Department of Environmental Science and Engineering,80
+697,0000163:0244047,0000163,이화여자대학교,휴먼기계바이오공학과,본교,eng,기계공학,Ewha Womans University,Department of Mechanical and Biomedical Engineering,18
+698,0000164:0219950,0000164,인제대학교,나노융합공학부,본교,eng,신소재공학,Inje University,Department of Nanoscience & Engineering,24
+700,0000169:atlas2024-734,0000169,인하대학교,건축공학전공,본교,eng,건축공학,Inha University,Architectural Engineering,11
+701,0000169:0205888,0000169,인하대학교,기계공학과,본교,eng,기계공학,Inha University,Mechanical Engineering,105
+702,0000169:0234817,0000169,인하대학교,데이터사이언스학과,본교,eng,응용소프트웨어공학,Inha University,Data Science,21
+703,0000169:0205847,0000169,인하대학교,물리학과,본교,sci,물리학,Inha University,Physics,42
+704,0000169:0245372,0000169,인하대학교,반도체산업융합학과,본교,eng,전자공학,Inha University,Department of Semiconductor Convergence,19
+705,0000169:0205873,0000169,인하대학교,사회인프라공학과,본교,eng,토목공학,Inha University,Civil Engineering,30
+706,0000169:0205852,0000169,인하대학교,수학과,본교,sci,수학,Inha University,Mathematics,13
+707,0000169:0003060,0000169,인하대학교,에너지자원공학과,본교,eng,에너지공학,Inha University,Energy Resources Engineering,16
+708,0000169:0220285,0000169,인하대학교,전기공학과,본교,eng,전기공학,Inha University,Electrical Engineering,17
+709,0000169:0220284,0000169,인하대학교,전자공학과,본교,eng,전자공학,Inha University,Electronic Engineering,18
+710,0000169:0220283,0000169,인하대학교,정보통신공학과,본교,eng,정보・통신공학,Inha University,Information & Communication Engineering,15
+711,0000169:0234813,0000169,인하대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Inha University,Computer Engineering,21
+713,0000169:0205872,0000169,인하대학교,환경공학과,본교,eng,환경공학,Inha University,Environmental Engineering,46
+716,0000172:0229624,0000172,조선대학교,건축공학과,본교,eng,건축공학,Chosun University,Architectural Engineering,14
+717,0000172:0000001,0000172,조선대학교,기계공학과,본교,eng,기계공학,Chosun University,Dept. of Mechanical Engineering,53
+718,0000172:0229613,0000172,조선대학교,생명과학과,본교,sci,생명과학,Chosun University,Biology,12
+720,0000172:0001035,0000172,조선대학교,신소재공학과,본교,eng,신소재공학,Chosun University,Materials Science and Engineering,10
+721,0000172:0229610,0000172,조선대학교,의생명과학과,본교,sci,생명과학,Chosun University,Biomedical Science,30
+722,0000172:0002298,0000172,조선대학교,전기공학과,본교,eng,전기공학,Chosun University,Electrical Engineering,11
+723,0000172:0232945,0000172,조선대학교,첨단에너지공학과,본교,eng,에너지공학,Chosun University,Dept. of Advanced energy engineering,11
+724,0000172:0222675,0000172,조선대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Chosun University,Dept of Computer Engineering,41
+725,0000172:0003260,0000172,조선대학교,토목공학과,본교,eng,토목공학,Chosun University,Department of Civil Engineering,13
+726,0000172:0229608,0000172,조선대학교,화학과,본교,sci,화학,Chosun University,Chemistry,13
+727,0000172:0004325,0000172,조선대학교,환경공학과,본교,eng,환경공학,Chosun University,Environmental Engineering,15
+730,0000174:0232213,0000174,중앙대학교,첨단소재공학과,제2캠퍼스,eng,신소재공학,Chung-Ang University,Department of Advanced Materials Engineering,68
+733,0000175:0000743,0000175,중앙대학교,기계공학부,본교,eng,기계공학,Chung-Ang University,School of Mechanical Engineering,84
+734,0000175:0021202,0000175,중앙대학교,물리학과,본교,sci,물리학,Chung-Ang University,Department of Physics,61
+735,0000175:0042704,0000175,중앙대학교,생명과학과,본교,sci,생명과학,Chung-Ang University,Department of Life Science,73
+736,0000175:0227278,0000175,중앙대학교,소프트웨어학부,본교,eng,전산학・컴퓨터공학,Chung-Ang University,School of Computer Science and Engineering,100
+737,0000175:0022577,0000175,중앙대학교,수학과,본교,sci,수학,Chung-Ang University,Department of Mathematics,24
+738,0000175:0207363,0000175,중앙대학교,에너지시스템공학부,본교,eng,에너지공학,Chung-Ang University,School of Energy Systems Engineering,63
+740,0000175:0212912,0000175,중앙대학교,전자전기공학부,본교,eng,N.C.E.,Chung-Ang University,School of Electrical and Electronics Engineering,138
+741,0000175:0242317,0000175,중앙대학교,화학공학과,본교,eng,화학공학,Chung-Ang University,Department of Chemical Engineering,46
+742,0000175:0023476,0000175,중앙대학교,화학과,본교,sci,화학,Chung-Ang University,Department of Chemistry,108
+745,0000188:0232955,0000188,포항공과대학교,IT융합공학과,본교,eng,N.C.E.,Pohang University of Science and Technology (POSTECH),Convergence IT Engineering,69
+746,0000188:0005100,0000188,포항공과대학교,기계공학과,본교,eng,기계공학,Pohang University of Science and Technology (POSTECH),Mechanical Engineering,214
+747,0000188:0021317,0000188,포항공과대학교,물리학과,본교,sci,물리학,Pohang University of Science and Technology (POSTECH),Physics,157
+748,0000188:0240621,0000188,포항공과대학교,반도체공학과,본교,eng,반도체공학,Pohang University of Science and Technology (POSTECH),Semiconductor Engineering,26
+749,0000188:0000912,0000188,포항공과대학교,산업경영공학과,본교,eng,산업공학,Pohang University of Science and Technology (POSTECH),Industrial & Management Engineering,39
+750,0000188:0020400,0000188,포항공과대학교,생명과학과,본교,sci,생명과학,Pohang University of Science and Technology (POSTECH),Life Sciences,83
+751,0000188:0022419,0000188,포항공과대학교,수학과,본교,sci,수학,Pohang University of Science and Technology (POSTECH),Mathematics,35
+752,0000188:0002728,0000188,포항공과대학교,신소재공학과,본교,eng,신소재공학,Pohang University of Science and Technology (POSTECH),Materials Science and Engineering,229
+753,0000188:0003582,0000188,포항공과대학교,전자전기공학과,본교,eng,전자공학,Pohang University of Science and Technology (POSTECH),Electrical Engineering,281
+754,0000188:0001212,0000188,포항공과대학교,컴퓨터공학과,본교,eng,전산학・컴퓨터공학,Pohang University of Science and Technology (POSTECH),Computer Science and Engineering,62
+755,0000188:0005645,0000188,포항공과대학교,화학공학과,본교,eng,화학공학,Pohang University of Science and Technology (POSTECH),Chemical Engineering,293
+756,0000188:0020528,0000188,포항공과대학교,화학과,본교,sci,화학,Pohang University of Science and Technology (POSTECH),Chemistry,143
+757,0000189:0051318,0000189,한국기술교육대학교,기계공학부,본교,eng,기계공학,Korea University of Technology and Education,School of Mechanical Engineering,35
+758,0000189:0002527,0000189,한국기술교육대학교,메카트로닉스공학부,본교,eng,메카트로닉스공학,Korea University of Technology and Education,School of Mechatronics Engineering,31
+759,0000192:0208187,0000192,한국외국어대학교,생명공학과,본교,sci,생명과학,Hankuk University of Foreign Studies,Biotechnology,11
+760,0000192:0208196,0000192,한국외국어대학교,수학과,본교,sci,수학,Hankuk University of Foreign Studies,Mathematics,10
+761,0000192:0208231,0000192,한국외국어대학교,화학과,본교,sci,화학,Hankuk University of Foreign Studies,Chemistry,10
+762,0000192:0208234,0000192,한국외국어대학교,환경학과,본교,sci,환경학,Hankuk University of Foreign Studies,Environmental Science,17
+763,0000194:0234491,0000194,한국항공대학교,스마트드론공학과,본교,eng,항공・우주공학,Korea Aerospace University,Department of Smart Drone Engineering,10
+764,0000194:0232806,0000194,한국항공대학교,신소재공학과,본교,eng,신소재공학,Korea Aerospace University,Department of Materials Science and Engineering,16
+765,0000194:0243240,0000194,한국항공대학교,항공우주공학과,본교,eng,항공・우주공학,Korea Aerospace University,Department of Aeronautical and Astronautical Engineering,11
+767,0000196:0020833,0000196,한동대학교,생명과학부,본교,sci,생명과학,Handong Global University,Division of Life Science,10
+768,0000198:0022332,0000198,한림대학교,바이오메디컬학과,본교,sci,생명과학,Hallym University,Department of Biomedical Science,16
+769,0000198:0238036,0000198,한림대학교,소프트웨어학부,본교,eng,N.C.E.,Hallym University,Division of Software,24
+772,0000198:0023145,0000198,한림대학교,화학과,본교,sci,화학,Hallym University,Department of Chemistry,11
+773,0000203:0001957,0000203,한양대학교,건설환경공학과,본교,eng,토목공학,Hanyang University,Department of Civil and Environmental Engineering,159
+774,0000203:0002851,0000203,한양대학교,건축공학부,본교,eng,건축공학,Hanyang University,Department of Architectural Engineering,108
+775,0000203:0001970,0000203,한양대학교,기계공학부,본교,eng,기계공학,Hanyang University,Division of Mechanical Engineering,245
+776,0000203:0002203,0000203,한양대학교,도시공학과,본교,eng,도시공학,Hanyang University,Department of Urban Planning and Engineering,21
+777,0000203:0115687,0000203,한양대학교,물리학과,본교,sci,물리학,Hanyang University,Department of Physics,80
+778,0000203:atlas2024-816,0000203,한양대학교,바이오메디컬공학전공,본교,eng,의공학,Hanyang University,Major in Biomedical Engineering,44
+779,0000203:0241222,0000203,한양대학교,반도체공학과,본교,eng,전자공학,Hanyang University,Department of Semiconductor Engineering,14
+780,0000203:0000927,0000203,한양대학교,산업공학과,본교,eng,산업공학,Hanyang University,Department of Industrial Engineering,21
+781,0000203:0211182,0000203,한양대학교,생명공학과,본교,eng,생명공학,Hanyang University,Department of Bioengineering,49
+782,0000203:0116449,0000203,한양대학교,생명과학과,본교,sci,생명과학,Hanyang University,Department of Life Science,42
+783,0000203:0116674,0000203,한양대학교,수학과,본교,sci,수학,Hanyang University,Department of Mathematics,44
+785,0000203:0003655,0000203,한양대학교,신소재공학부,본교,eng,신소재공학,Hanyang University,Division of Materials Science and Engineering,190
+786,0000203:0001465,0000203,한양대학교,에너지공학과,본교,eng,에너지공학,Hanyang University,Department of Energy Engineering,117
+787,0000203:0005612,0000203,한양대학교,원자력공학과,본교,eng,에너지공학,Hanyang University,Department of Nuclear Engineering,48
+788,0000203:0001374,0000203,한양대학교,유기나노공학과,본교,eng,화학공학,Hanyang University,Department of Organic and Nano Engineering,45
+789,0000203:0002334,0000203,한양대학교,융합전자공학부,본교,eng,N.C.E.,Hanyang University,Department of Electronic Engineering,204
+791,0000203:0216084,0000203,한양대학교,자원환경공학과,본교,eng,환경공학,Hanyang University,Department of Earth Resources and Environmental Engineering,164
+793,0000203:0002082,0000203,한양대학교,전기공학전공,본교,eng,전기공학,Hanyang University,Major in Electrical Engineering,109
+794,0000203:0220718,0000203,한양대학교,컴퓨터소프트웨어학부,본교,eng,전산학・컴퓨터공학,Hanyang University,DEPARTMENT OF COMPUTER SCIENCE,72
+795,0000203:0211184,0000203,한양대학교,화학공학과,본교,eng,화학공학,Hanyang University,Department of Chemical Engineering,141
+796,0000203:0119243,0000203,한양대학교,화학과,본교,sci,화학,Hanyang University,Department of Chemistry,91
+797,0000204:0000721,0000204,한양대학교(ERICA),교통물류공학과,분교,eng,토목공학,Hanyang University Erica Campus,DEPARTMENT OF TRANSPORTATION AND LOGISTICS ENGINEERING,10
+799,0000211:0232138,0000211,호서대학교,컴퓨터공학부,본교,eng,전산학・컴퓨터공학,Hoseo University,Division Of Computer Engineering,16
+801,0000240:0245131,0000240,우송대학교,AI・빅데이터학과,본교,eng,인공지능공학,Woosong University,Department of Artificial Intelligence and Big Data,10
+802,0000247:0000357,0000247,한국공학대학교,신소재공학과,본교,eng,신소재공학,Tech University of Korea,Advanced Materials Engineering,19
+804,0000250:0231154,0000250,울산과학기술원,기계공학과,본교,eng,기계공학,Ulsan National Institute of Science and Technology,Department of Mechanical Engineering,114
+805,0000250:0231145,0000250,울산과학기술원,물리학과,본교,sci,물리학,Ulsan National Institute of Science and Technology,Department of Physics,57
+806,0000250:0231141,0000250,울산과학기술원,바이오메디컬공학과,본교,eng,생명공학,Ulsan National Institute of Science and Technology,Department of Biomedical Engineering,104
+807,0000250:0231157,0000250,울산과학기술원,산업공학과,본교,eng,산업공학,Ulsan National Institute of Science and Technology,Department of Industrial Engineering,25
+808,0000250:0231150,0000250,울산과학기술원,생명과학과,본교,sci,생명과학,Ulsan National Institute of Science and Technology,Department of Biological Sciences,46
+809,0000250:0231146,0000250,울산과학기술원,수리과학과,본교,sci,수학,Ulsan National Institute of Science and Technology,Department of Mathematical Sciences,35
+810,0000250:0231149,0000250,울산과학기술원,신소재공학과,본교,eng,신소재공학,Ulsan National Institute of Science and Technology,Department of Materials Science and Engineering,125
+811,0000250:0231148,0000250,울산과학기술원,에너지화학공학과,본교,eng,에너지공학,Ulsan National Institute of Science and Technology,School of Energy and Chemical Engineering,272
+812,0000250:0231155,0000250,울산과학기술원,원자력공학과,본교,eng,에너지공학,Ulsan National Institute of Science and Technology,Department of Nuclear Engineering,41
+813,0000250:0231143,0000250,울산과학기술원,전기전자공학과,본교,eng,전자공학,Ulsan National Institute of Science and Technology,Department of Electrical Engineering,68
+814,0000250:0241916,0000250,울산과학기술원,지구환경도시건설공학과,본교,eng,도시공학,Ulsan National Institute of Science and Technology,"Department of Civil, Urban, Earth, and Environmental Engineering",19
+815,0000250:0231147,0000250,울산과학기술원,화학과,본교,sci,화학,Ulsan National Institute of Science and Technology,Department of Chemistry,150
+816,0000374:0001701,0000374,한국과학기술원,건설및환경공학과,본교,eng,토목공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Civil and Environmental Engineering,136
+817,0000374:0214077,0000374,한국과학기술원,기계공학과,본교,eng,기계공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Mechanical Engineering,388
+818,0000374:0240881,0000374,한국과학기술원,뇌인지과학과,본교,sci,생명과학,Korea Advanced Institute of Science and Technology(KAIST),Department of Brain and Cognitive Sciences,17
+819,0000374:0020742,0000374,한국과학기술원,물리학과,본교,sci,물리학,Korea Advanced Institute of Science and Technology(KAIST),Department of Physics,194
+820,0000374:0214075,0000374,한국과학기술원,바이오및뇌공학과,본교,eng,생명공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Bio and Brain Engineering,104
+821,0000374:0214074,0000374,한국과학기술원,산업디자인학과,본교,eng,N.C.E.,Korea Advanced Institute of Science and Technology(KAIST),Department of Industrial Design,20
+822,0000374:0214073,0000374,한국과학기술원,산업및시스템공학과,본교,eng,산업공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Industrial & Systems Engineering,69
+823,0000374:0022998,0000374,한국과학기술원,생명과학과,본교,sci,생명과학,Korea Advanced Institute of Science and Technology(KAIST),Department of Biological Sciences,143
+824,0000374:0002447,0000374,한국과학기술원,생명화학공학과,본교,eng,화학공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Chemical and Biomolecular Engineering,317
+825,0000374:0020595,0000374,한국과학기술원,수리과학과,본교,sci,수학,Korea Advanced Institute of Science and Technology(KAIST),Department of Mathematical Sciences,93
+827,0000374:0003330,0000374,한국과학기술원,원자력및양자공학과,본교,eng,에너지공학,Korea Advanced Institute of Science and Technology(KAIST),Department of Nuclear and Quantum Engineering,99

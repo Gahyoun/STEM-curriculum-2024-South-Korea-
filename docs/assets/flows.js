@@ -5,8 +5,8 @@
   const ko=document.documentElement.lang==="ko", tr=(en,kr)=>ko?kr:en;
   const q=id=>document.getElementById(id), prefix=document.body.dataset.prefix;
   const search=q("flow-search"), pick=q("flow-focus"), status=q("flow-status");
-  const columns=["0.00","0.56","1.12","1.77"];
-  const XS=[30,292,555,818], W=1110, H=626, gap=2.8, bw=14, NS="http://www.w3.org/2000/svg";
+  const eduColumns=["0.00","0.56","1.12","1.77"];
+  const X=(j,n)=>30+788*j/(n-1), W=1110, H=626, gap=2.8, bw=14, NS="http://www.w3.org/2000/svg";
   const focus={r:{ink:"#164c83",fill:"#9ec7f1",sibling:"#c7def6"},e:{ink:"#7e3240",fill:"#f1aebb",sibling:"#f7d5da"}};
   const tones={r:["#a3c5e9","#92b9e3","#a9c8ed","#b6d1ef","#9ebfe7","#c2d9f3"],
                 e:["#ecc2cb","#e9aebb","#f2c5ce","#e9b1bd","#f1d0d7","#e6a6b4"]};
@@ -27,9 +27,10 @@
     return e;
   };
   const withTitle=(x,str)=>{x.append(glyph("title",{},str));return x};
-  function groups(atlas,k){
+  function groups(atlas,k,stable){
     const layer=atlas.layers[k],n=atlas.nodes.length;
-    const values=[Array(n).fill(-2),...layer.memberships.map(v=>v.map((c,i)=>layer.isolates[i]?-1:c))];
+    const values=k==="r"?stable.memberships:[Array(n).fill(-2),...layer.memberships.map(v=>v.map((c,i)=>layer.isolates[i]?-1:c))];
+    const columns=k==="r"?stable.gamma.map(x=>x.toFixed(2)):eduColumns;
     const maps=values.map(v=>{
       const m=new Map();
       v.forEach((code,i)=>{
@@ -58,26 +59,26 @@
     const lists=maps.map(m=>[...m.values()].sort((a,b)=>(a.code===-1)-(b.code===-1)||b.n-a.n||a.code-b.code));
     // Two barycentric passes reduce crossings without changing memberships or counts.
     for(let it=0;it<2;it++){
-      for(let j=1;j<4;j++){
+      for(let j=1;j<lists.length;j++){
         const rank=new Map(lists[j-1].map((g,i)=>[g.code,i]));
         const average=new Map();
         for(const z of edges[j-1].values())average.set(z.b,(average.get(z.b)||0)+z.n*rank.get(z.a));
         lists[j].sort((a,b)=>(a.code===-1)-(b.code===-1)||average.get(a.code)/a.n-average.get(b.code)/b.n||a.code-b.code);
       }
-      for(let j=2;j>0;j--){
+      for(let j=lists.length-2;j>0;j--){
         const rank=new Map(lists[j+1].map((g,i)=>[g.code,i]));
         const average=new Map();
         for(const z of edges[j].values())average.set(z.a,(average.get(z.a)||0)+z.n*rank.get(z.b));
         lists[j].sort((a,b)=>(a.code===-1)-(b.code===-1)||average.get(a.code)/a.n-average.get(b.code)/b.n||a.code-b.code);
       }
     }
-    return {values,maps,edges,lists};
+    return {values,maps,edges,lists,columns};
   }
   // The same unit width/height per department is used in both layers and at every resolution.
   function layout(flow,unit){
     for(const [j,list] of flow.lists.entries()){
       let y=43;
-      for(const g of list){g.x=XS[j];g.y=y;g.h=unit*g.n;y+=g.h+gap}
+      for(const g of list){g.x=X(j,flow.lists.length);g.y=y;g.h=unit*g.n;y+=g.h+gap}
     }
     for(const [j,links] of flow.edges.entries()){
       const left=flow.maps[j],right=flow.maps[j+1];
@@ -101,6 +102,7 @@
     return `${g.label} · ${plural(g.n)}`;
   }
   function draw(svg,k,flow,selected,name){
+    const columns=flow.columns;
     svg.replaceChildren();
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     const chain=flow.values.map(v=>v[selected]), links=[], chosen=[];
@@ -117,8 +119,8 @@
     }
     svg.append(...links,...chosen);
     for(const [j,m] of flow.maps.entries()){
-      svg.append(glyph("text",{x:XS[j],y:26,class:"flow-axis"},
-        j===0?tr("Start · cohort anchor","시작 · 전체 표본"):`γ = ${columns[j]}`));
+      svg.append(glyph("text",{x:X(j,flow.lists.length),y:26,class:"flow-axis"},
+        j===0&&k==="e"?tr("γ = 0 · cohort anchor","γ = 0 · 전체 표본"):`γ = ${columns[j]}`));
       for(const g of m.values()){
         const h=g.code===chain[j];
         const title=`${fmtGroup(g)}${h?' · '+name:""}`;
@@ -135,16 +137,17 @@
     }
   }
   function summary(flow,i,k){
+    const columns=flow.columns;
     const chain=flow.values.map(v=>v[i]);
     const stages=el("ul",undefined,"flow-stage-list");
-    for(let j=1;j<4;j++){
+    for(let j=1;j<chain.length;j++){
       const g=flow.maps[j].get(chain[j]), c=el("li",undefined,"flow-stage");
       c.append(el("strong",`γ = ${columns[j]} · ${g.label}`),el("span",plural(g.n)));
       if(g.top)c.append(el("small",`${tr("Leading official field","가장 많은 공시 소계열")}: ${g.top} (${g.topN}/${g.n})`));
       stages.append(c);
     }
     const trList=el("ul",undefined,"flow-step-list");
-    for(let j=1;j<3;j++){
+    for(let j=1;j<chain.length-1;j++){
       const a=flow.maps[j].get(chain[j]), b=flow.maps[j+1].get(chain[j+1]), seg=flow.edges[j];
       const c=seg.get(a.code+":"+b.code).n;
       const branches=[...seg.values()].filter(e=>e.a===a.code).sort((x,y)=>y.n-x.n||x.b-y.b);
@@ -164,8 +167,12 @@
     }
     q("flow-details-"+k).replaceChildren(stages,trList);
   }
-  fetch(prefix+"data/atlas.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(atlas=>{
-    const n=atlas.nodes.length, flows={r:groups(atlas,"r"),e:groups(atlas,"e")};
+  const data=name=>fetch(prefix+"data/2024/"+name).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  Promise.all([data("atlas.json"),data("research-stability.json")]).then(([atlas,stable])=>{
+    const n=atlas.nodes.length;
+    if(stable.ids.length!==n||stable.ids.some((id,i)=>id!==atlas.nodes[i][3])||stable.memberships.length!==stable.gamma.length||
+      stable.memberships.some(a=>a.length!==n))throw Error("Research memberships do not match");
+    const flows={r:groups(atlas,"r",stable),e:groups(atlas,"e",stable)};
     const largest=Math.max(...Object.values(flows).flatMap(f=>f.lists.map(l=>l.length)));
     const unit=(H-69-gap*(largest-1))/n;
     Object.values(flows).forEach(f=>layout(f,unit));

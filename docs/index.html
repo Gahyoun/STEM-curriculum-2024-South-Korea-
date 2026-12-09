@@ -7,14 +7,14 @@
 <title>Two views of STEM departments | STEM structure atlas</title>
 <link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="ko" href="./ko/">
 <link rel="stylesheet" href="./assets/site.css?v=20261209-topfilters">
-<script src="./assets/site.js?v=20261209-mono" defer></script>
+<script src="./assets/site.js?v=20261209-cohort2024" defer></script>
 <link rel="stylesheet" href="./assets/design.css?v=20261209-groups">
 <link rel="stylesheet" href="./assets/network.css?v=20261209-groups">
 <link rel="stylesheet" href="./assets/flows.css?v=20261209-groups">
-<script type="module" src="./assets/network.js?v=20261209-groups"></script>
-<script src="./assets/flows.js?v=20261209-groups" defer></script>
+<script type="module" src="./assets/network.js?v=20261209-cohort2024"></script>
+<script src="./assets/flows.js?v=20261209-cohort2024" defer></script>
 <link rel="stylesheet" href="./assets/crossflow.css?v=20261209-groups">
-<script src="./assets/crossflow.js?v=20261209-independent" defer></script>
+<script src="./assets/crossflow.js?v=20261209-cohort2024" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
@@ -47,7 +47,7 @@
 <p class="interface-note" id="map-filter-help">Matching departments are highlighted on the map. When filtering the neighbors too, only matches from the original full-cohort top ten are shown, with their original ranks.</p>
 <div class="map-atlas" id="map-board">
 <div class="map-atlas-bar">
-<p id="map-count" class="map-atlas-meta">2025 · matched departments</p>
+<p id="map-count" class="map-atlas-meta">2024 · matched departments</p>
 <div class="map-view-actions map-atlas-tools" role="group" aria-label="Network zoom and view">
 <button id="map-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
 <output id="map-zoom" aria-label="Zoom level">100%</output>
@@ -71,7 +71,7 @@
 <div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="Department network. Use the department selector above for keyboard navigation."></svg></div>
 </div>
 <p class="interface-note map-layout-hint">Hexagons are departments; lines are mutual top-ten links. The map opens in a relaxed spring layout. Dragging a department moves its neighbors. The focused view shows the selected department’s top-ten relationships, not necessarily mutual links. Press Esc or click the center department again to return to the overview.</p>
-<p class="interface-note map-hatch-guide">One white line per repeat marks natural sciences; two mark engineering. Angle and spacing distinguish communities within each field.</p>
+<p class="interface-note map-hatch-guide">One white line per repeat marks natural sciences; two mark engineering. Angle and spacing distinguish communities within each field. Research node communities use atlas γ = 1.63. The curriculum map shows the γ = 1.12 paper reference. Displayed links are the mutual top-ten edges of the matched cohort.</p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">Loading the network…</p>
 <p id="map-peer-status" class="interface-note" role="status" aria-live="polite"></p>
 <div class="map-comparisons">
@@ -92,23 +92,19 @@
 <p class="flow-legend"><span class="flow-legend-chip" aria-hidden="true"></span><span class="flow-legend-chip is-e" aria-hidden="true"></span>● marks the selected department’s research and curriculum groups.</p>
 <div class="flow-scroll" tabindex="0" role="region" aria-label="Stacked alluvial diagrams; scroll horizontally on narrow screens">
 <div class="flow-diagrams">
-<section class="flow-pane"><h3>Research network</h3><figure><svg id="alluvial-r" viewBox="0 0 1110 626" role="img" aria-label="Research community flows at γ 0.56, 1.12 and 1.77"></svg></figure></section>
+<section class="flow-pane"><h3>Research network</h3><figure><svg id="alluvial-r" viewBox="0 0 1110 626" role="img" aria-label="2024 research atlas community flows at γ 0.04, 0.20, 1.63 and 4.23"></svg></figure></section>
 <section class="flow-pane"><h3>Curriculum network</h3><figure><svg id="alluvial-e" viewBox="0 0 1110 626" role="img" aria-label="Curriculum community flows at γ 0.56, 1.12 and 1.77"></svg></figure></section>
 </div></div>
 <div class="flow-text"><h3>Research branch details</h3><div id="flow-details-r"></div>
 <h3>Curriculum branch details</h3><div id="flow-details-e"></div></div>
-<p class="flow-note">The start column is a cohort anchor, not a community fitted at γ=0. Grey isolates are grouped only for display. Independently fitted partitions can exchange members, so the ribbons do not impose a hierarchy or indicate temporal change.</p>
+<p class="flow-note">Research shows the 2024 atlas components at γ = 0, stability candidates γ = 0.04, 0.20 and 4.23, and the selected point γ = 1.63. Curriculum follows Fig. 3: the cohort anchor at γ = 0, then 0.56, 1.12 and 1.77. Neither diagram represents change over time.</p>
 </section>
 
 <section class="section" id="crossflow">
 <h2>Where research groups align with curriculum groups</h2>
-<p>Compare research communities on the left with curriculum communities on the right. Use a shared γ or choose from the three computed values for each network. Click a block for its departments or a band for the departments it connects.</p>
-<div class="cross-controls">
-<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock">Use the same γ</label>
-<label for="cross-gamma"><span id="cross-gamma-label">Research γ</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
-<label for="cross-gamma-e" id="cross-gamma-e-wrap">Curriculum γ<select id="cross-gamma-e"><option value="0">γ = 0.56</option><option value="1">γ = 1.12</option><option value="2" selected>γ = 1.77</option></select></label>
-</div>
-<p class="interface-note">Each network starts at its own default. Of the three resolutions evaluated over 200 runs, the most reproducible partition ensemble (lowest Ω) occurs at γ = 1.12 for research and γ = 1.77 for curriculum. Edge weights are cosine similarity for research and credit-weighted Jaccard similarity for curriculum.</p>
+<p>Compare the research atlas communities on the left and the curriculum communities on the right at their own resolutions. Click a block for its departments or a band for the departments shared by both communities.</p>
+<div class="cross-controls"><label for="cross-gamma">Research γ · atlas<select id="cross-gamma"><option value="0">γ = 0.00</option><option value="1">γ = 0.04</option><option value="2">γ = 0.20</option><option value="3" selected>γ = 1.63 · selected stability point</option><option value="4">γ = 4.23</option></select></label><label for="cross-gamma-e">Curriculum γ · paper Fig. 3<select id="cross-gamma-e"><option value="0">γ = 0.00 · cohort anchor</option><option value="1" selected>γ = 0.56</option><option value="2">γ = 1.12</option><option value="3">γ = 1.77</option></select></label></div>
+<p class="interface-note">The <a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/blob/cfd22e9c4553cc873311c39b2d46f39069ed2c3a/docs/citation-waves/stemm-data/landscapes/stem-m1-with_conf-2024.json">2024 research atlas</a> supplies the selected stability point γ = 1.63 (Ω ≈ 1.098) and its original memberships, restricted to 552 exact matches. Curriculum keeps the γ values in Fig. 3 of the <a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">paper</a> and reconstructs partitions from the public 2024 course data and their full weighted graph. The default is γ = 0.56.</p>
 <p id="cross-status" role="status" aria-live="polite">Loading the comparison…</p>
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="Cross-network alluvial diagram, scroll horizontally on a narrow screen">
@@ -123,22 +119,12 @@
 <p class="interface-note">Both diagrams use the same full cohort. Map filters only affect map visibility. Isolated departments are grouped for display only.</p>
 </section>
 <section id="study" class="section"><h2>Original study and follow-up</h2><ul class="study-list">
-<li><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></li>
-<li><p class="eyebrow">2025 DATA · MATCHED DEPARTMENT COMPARISON</p><h3>One cohort, two measured networks</h3><p>This follow-up compares 2025 research activity with the published curriculum plans for 2025 entrants. It matches departments first, then estimates the two similarity matrices and partitions separately.</p></li>
+<li><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy in higher STEM education</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></li>
+<li><p class="eyebrow">2024 DATA · MATCHED DEPARTMENT COMPARISON</p><h3>One cohort, two measured networks</h3><p>This comparison holds the year and departments fixed: both networks use the same 552 departments from 74 campuses in 2024, matched by campus code and department name.</p></li>
 </ul></section>
-<section id="results" class="section">
-<h2>Research groups split more often</h2>
-<p>Among the same 705 departments connected in both networks, increasing γ from 0.56 to 1.77 separated 49.7% of pairs initially grouped together in the research network and 37.9% in the curriculum network.</p>
+<section id="results" class="section"><h2>How do within-community pairs split across resolutions?</h2><p>The table reports how often initially co-clustered pairs separate. The two networks span different γ intervals, so these rates are not a controlled comparison of how readily the networks split.</p><div class="table-wrap"><table><thead><tr><th scope="col">Network</th><th scope="col">Resolution change</th><th scope="col">Separated / initially grouped pairs</th><th scope="col">Split rate</th></tr></thead><tbody><tr><th scope="row">Research</th><td>γ 0.04 → 0.20</td><td>44,040 / 58,599</td><td>75.2%</td></tr><tr><th scope="row">Research</th><td>γ 0.20 → 1.63</td><td>9,518 / 14,804</td><td>64.3%</td></tr><tr><th scope="row">Research</th><td>γ 1.63 → 4.23</td><td>2,121 / 5,439</td><td>39.0%</td></tr><tr><th scope="row">Curriculum</th><td>γ 0.56 → 1.12</td><td>22,720 / 54,885</td><td>41.4%</td></tr><tr><th scope="row">Curriculum</th><td>γ 1.12 → 1.77</td><td>9,841 / 34,972</td><td>28.1%</td></tr><tr><th scope="row">Research</th><td>γ 0.04 → 4.23</td><td>55,045 / 58,599</td><td>93.9%</td></tr><tr><th scope="row">Curriculum</th><td>γ 0.56 → 1.77</td><td>30,708 / 54,885</td><td>55.9%</td></tr></tbody></table></div></section>
 
-<div class="table-wrap"><table><caption>Pair-split rate</caption><thead><tr><th scope="col">Resolution change</th><th scope="col">Research</th><th scope="col">Curriculum</th></tr></thead><tbody><tr><th scope="row">γ 0.56 → 1.12</th><td>39.8%</td><td>26.9%</td></tr><tr><th scope="row">γ 1.12 → 1.77</th><td>22.3%</td><td>17.1%</td></tr><tr><th scope="row">γ 0.56 → 1.77</th><td>49.7%</td><td>37.9%</td></tr></tbody></table></div>
-<h3>When both networks start with the same pairs</h3>
-<p>Of the 4,839 pairs grouped together in both networks at γ = 0.56, 38.3% separated in research and 23.5% in curriculum by γ = 1.77. Just 10.1% separated in both. At the final resolution, 10.8% of research co-members and 4.1% of curriculum co-members were newly grouped pairs.</p>
-</section>
-
-<section class="section" id="identity"><h2>How different are departmental identities?</h2>
-<p>Network identity here is defined by a department’s neighbors, not its quality or intentions. Among 705 departments connected in both layers, 421 (59.7%) shared no mutual-10 neighbor. Among the 664 departments with ten positive candidates in both layers, the top-ten lists shared an average of 1.44 neighbors, averaging over cutoff ties.</p>
-<p>Among links with known fine fields, 49.4% of research links and 58.8% of curriculum links stayed within the same official fine field. The two networks shared 233 links, compared with a mean of 175 when curriculum department identities were permuted within official fine fields (1,999 draws; unresolved labels kept fixed).</p>
-<p><a href="./data/identity-metrics.json">Download the identity metrics (JSON)</a> · <a href="#network-map">Explore both networks</a></p></section>
+<section class="section" id="identity"><h2>The same departments have different research and curriculum neighbors</h2><p>Across 152,076 pairs of the same 552 departments in 2024, Spearman’s rank correlation between the two similarities was 0.343. The 547 departments with ten candidates in both layers shared 1.98 of their ten ranked neighbors on average. Of 471 departments with mutual neighbors in both networks, 232 had no shared mutual neighbor.</p><p>Among edges with known official fine fields, 51.0% in research and 74.6% in curriculum were within the same field. At the respective defaults (research 1.63, curriculum 0.56), ARI was -0.003, close to its chance baseline for that pair of partitions.</p><p><a href="./data/2024/identity-metrics.json">Download the identity metrics (JSON)</a></p></section>
 <section id="explorer" class="section"><h2>Compare the same departments in both matrices</h2><p>Click a cell or select a department pair below. The matrices always share the same department order. Department names are shown as reported.</p>
 <button id="load" type="button" class="button" hidden>Load the matrices</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -160,13 +146,11 @@
 <p id="pair-result" class="callout result" aria-live="polite">Choose two departments to view their similarities.</p>
 </div><noscript><p>The explorer needs JavaScript. The summary and CSV files remain available.</p></noscript>
 </section>
-<section class="section" id="methods"><h2>Methods and interpretation</h2><dl class="methods">
-<dt>Matched cohort</dt><dd>We retained 826 of 848 research departments across 83 campuses. Research similarity uses cosine similarity of 2025 citation-based topic profiles; each retained department has at least 10 topic-assigned works. Curriculum similarity is a credit-weighted Jaccard index over normalized course titles. Education data come from AcademyInfo’s October 20, 2025 release.</dd><dt>Community analysis</dt><dd>Both layers use mutual 10-nearest-neighbor networks for partition comparison. Even when both networks have 29 groups on the same 705 non-isolated departments, agreement is limited (ARI = 0.214). The two layers represent different activities.</dd><dt>Scope of interpretation</dt><dd>The curriculum data are degree plans for 2025 entrants, not records of teaching or enrollment. Increasing resolution changes how one 2025 snapshot is partitioned, not what changed over time. The estimates are not assumed to form a hierarchy.</dd>
-</dl></section>
+<section class="section" id="methods"><h2>Methods and scope</h2><dl class="methods"><dt>Matched cohort</dt><dd>We matched 552 departments observed in both sources in 2024, using exact campus codes and department names among connected research-atlas units. Curriculum units pooled across campuses were excluded.</dd><dt>Similarities and communities</dt><dd>Research uses cosine similarity of citation-based topic counts and the existing 2024 atlas memberships. The curriculum partition is reconstructed using credit-weighted Jaccard and the paper’s γ values on the full weighted curriculum network of 2,841 units. For each γ we use the representative of 100 weighted Louvain runs, then display the 552 matches. Missing credits are set to three, following the public implementation.</dd><dt>Map and interpretation</dt><dd>The displayed links and neighborhood metrics use mutual top-ten edges within the matched cohort, including cutoff ties. The focused top-ten lists and their intersection are the selected department’s own rankings, not a reciprocity test. Resolution changes a partition within one year, not the timing of events, teaching or enrollment.</dd></dl></section>
 <section class="section" id="data"><h2>Data and sources</h2><ul class="download-list">
-<li><a href="./data/common_departments.csv" download>Matched departments (CSV)</a></li><li><a href="./data/community_agreement.csv" download>Community agreement (CSV)</a></li><li><a href="./data/branching.csv" download>Branching (CSV)</a></li>
+<li><a href="./data/common_departments.csv" download>Matched departments (CSV)</a></li><li><a href="./data/community_agreement.csv" download>Community agreement (CSV)</a></li><li><a href="./data/2024/branching.csv" download>Branching (CSV)</a></li>
 <li><a href="https://github.com/Gahyoun/korea-stemm-topic-atlas/tree/cfd22e9c4553cc873311c39b2d46f39069ed2c3a">Research atlas snapshot ↗</a></li>
-<li><a href="https://www.academyinfo.go.kr/brd/brd0520/selectDetail.do?bbs_gubun=rfbr&amp;no=173&amp;ntce_sntc_sno=178">2025 AcademyInfo release ↗</a></li>
+<li><a href="https://github.com/Gahyoun/STEM-curriculum-2024-South-Korea-/blob/4911a563710f16f5fec5aa3dbd218e02f7b59aa2/data/bipartite%20network%20information.xlsx">Public 2024 curriculum workbook ↗</a></li>
 <li><a href="https://github.com/Gahyoun/STEM-curriculum-2024-South-Korea-">Project repository ↗</a></li></ul></section>
 </div></main>
 <footer><div class="wrap"><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Original study DOI: 10.1140/epjds/s13688-025-00566-6</a></div></footer>

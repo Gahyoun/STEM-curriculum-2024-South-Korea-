@@ -11,7 +11,7 @@ const deptA = find("dept-a");
 const deptB = find("dept-b");
 const matrixMode = find("matrix-mode");
 const matrixLegend = find("matrix-legend");
-let order, data, matrices, adjacency, n;
+let order, data, stable, matrices, adjacency, n;
 const palette = new Uint8ClampedArray(3*256);
 for (let i=0; i<256; i++) {
   const d = Math.sqrt(i/255);
@@ -25,12 +25,20 @@ function reorder() {
   order = Array.from({length:n}, (_,i)=>i);
   if (key !== "id") {
     const layer=data.layers[key];
-    const groups=layer.memberships[gamma];
+    const groups=key==="r"?stable.memberships[gamma]:layer.memberships[gamma];
     order.sort((a,b) => Number(layer.isolates[a])-Number(layer.isolates[b]) || groups[a]-groups[b] || a-b);
   } else {
     order.sort((a,b) => data.nodes[a][3].localeCompare(data.nodes[b][3]));
   }
   draw();
+}
+function updateResolutionOptions() {
+  const key=find("order").value, menu=find("resolution");
+  const choices=key==="r"?stable.gamma:[0.56,1.12,1.77];
+  menu.replaceChildren(...choices.map((g,i)=>new Option("γ "+g.toFixed(2),String(i))));
+  menu.disabled=key==="id";
+  menu.value=key==="r"?String(stable.optimal):"0";
+  reorder();
 }
 function draw() {
   const selected = deptA.value && deptB.value ? [order.indexOf(Number(deptA.value)),order.indexOf(Number(deptB.value))] : null;
@@ -75,7 +83,7 @@ function updatePair() {
   draw();
 }
 async function fetchData(file) {
-  const response = await fetch(prefix+"data/"+file);
+  const response = await fetch(prefix+"data/2024/"+file);
   if (!response.ok) throw new Error(response.status);
   return response;
 }
@@ -95,12 +103,13 @@ async function ready() {
   load.disabled = true;
   status.textContent = tr("Loading the matrices…","행렬을 불러오는 중…");
   try {
-    const [atlas,r,e,edges]=await Promise.all([fetchData("atlas.json").then(r=>r.json()),readMatrix("r"),readMatrix("e"),fetchData("network-map.json").then(r=>r.json())]);
+    const [atlas,r,e,edges,source]=await Promise.all([fetchData("atlas.json").then(r=>r.json()),readMatrix("r"),readMatrix("e"),fetchData("network-map.json").then(r=>r.json()),fetchData("research-stability.json").then(r=>r.json())]);
     data=atlas;
+    stable=source;
     n=atlas.nodes.length;
     matrices={r,e};
     if (r.length !== n*n || e.length !== n*n) throw new Error("Matrix length mismatch");
-    if(edges.ids.length!==n||edges.ids.some((id,i)=>id!==atlas.nodes[i][3]))throw new Error("Adjacency order mismatch");
+    if(edges.ids.length!==n||stable.ids.length!==n||edges.ids.some((id,i)=>id!==atlas.nodes[i][3]||stable.ids[i]!==id))throw new Error("Adjacency order mismatch");
     adjacency=Object.fromEntries(["r","e"].map(k=>{
       const a=new Uint8Array(n*n);
       for(const [i,j] of edges.layers[k].edges){a[i*n+j]=1;a[j*n+i]=1;}
@@ -120,7 +129,7 @@ async function ready() {
       select.append(fragment);
       select.addEventListener("change",updatePair);
     }
-    find("order").addEventListener("change",reorder);
+    find("order").addEventListener("change",updateResolutionOptions);
     matrixMode.addEventListener("change",draw);
     find("resolution").addEventListener("change",reorder);
     for(const canvas of Object.values(canvases)) canvas.addEventListener("click",evt=>{
@@ -131,8 +140,8 @@ async function ready() {
     });
     explorer.hidden = false;
     load.hidden = true;
-    status.textContent = tr("Both matrices show the same 826 departments.","두 행렬에 동일한 826개 학과가 표시됩니다.");
-    reorder();
+    status.textContent = tr(`Both matrices show the same ${n} departments in 2024.`,`두 행렬 모두 동일한 2024년 학과 ${n}개를 표시합니다.`);
+    updateResolutionOptions();
   } catch(err) {
     console.warn("Could not initialize the atlas",err);
     status.textContent=tr("The matrices could not be loaded. The tables and CSV files remain available.","행렬을 불러오지 못했습니다. 표와 CSV 자료는 계속 볼 수 있습니다.");

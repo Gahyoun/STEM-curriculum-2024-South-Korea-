@@ -20,11 +20,11 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     return el;
   };
   async function data(name) {
-    const res = await fetch(prefix + "data/" + name + ".json");
+    const res = await fetch(prefix + "data/2024/" + name + ".json");
     if (!res.ok) throw new Error(name + ": " + res.status);
     return res.json();
   }
-  let atlas, layouts, neighbors, indices, selected = null, frame = [0, 0, W, H], drag = null, dragged = false;
+  let atlas, layouts, neighbors, stable, indices, selected = null, frame = [0, 0, W, H], drag = null, dragged = false;
   let edges, nodes, focusEdges, focusNodes, labels, clusterLabels, searchResults = [], visible = new Set(), searchIndex = [], filterPending = 0;
   let live = null, springs = null, geometry = null;
   let hatchDefs=null;
@@ -34,7 +34,9 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   const key = () => controls.layer.value === "e" ? "e" : "r";
   const loc = () => layouts.layers[key()];
   const sample = number => fmt.format(number);
-  const color = i => atlas.layers[key()].isolates[i] ? "#838383" : colors[key()][atlas.layers[key()].memberships[1][i] % colors[key()].length];
+  const community = i => key()==="r"?stable.memberships[stable.optimal][i]:
+    atlas.layers.e.isolates[i]?-1:atlas.layers.e.memberships[1][i];
+  const color = i => community(i)<0?"#838383":colors[key()][community(i)%colors[key()].length];
   const focusSet = attrs => svg("g", attrs);
   const point = i => {
     const n = live?.nodes[i];
@@ -142,13 +144,13 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     showOptions();render();writeQuery(anchor);
   }
   function hatchFill(i,fill,scale=1) {
-    const group=atlas.layers[key()].isolates[i]?-1:atlas.layers[key()].memberships[1][i];
+    const group=community(i);
     const broad=layouts.search[i][0];
     const cache=[broad,group,fill,scale].join(":");
     if(hatchIds.has(cache))return hatchIds.get(cache);
     const id="map-hatch-"+hatchIds.size;
-    const angle=group<0?45:30*(group%6);
-    const pitch=(group<0?3.3:2.5+.47*(Math.floor(group/6)%6))*scale;
+    const angle=group<0?45:22.5*(group%8);
+    const pitch=(group<0?3.3:2.35+.37*(Math.floor(group/8)%8))*scale;
     const p=svg("pattern",{id,patternUnits:"userSpaceOnUse",width:pitch,height:pitch,patternTransform:"rotate("+angle+")","data-field":broad,"data-community":group});
     p.append(svg("rect",{x:0,y:0,width:pitch+.04,height:pitch+.04,fill}));
     for(const offset of broad==="eng"?[.29,.65]:[.50]){
@@ -158,8 +160,8 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     const url="url(#"+id+")";hatchIds.set(cache,url);return url;
   }
   function departmentTip(i) {
-    const [b,f]=layouts.search[i], group=atlas.layers[key()].memberships[1][i];
-    const affiliation=atlas.layers[key()].isolates[i]?t("Isolate","고립 학과"):t("Community "+(group+1),"커뮤니티 "+(group+1));
+    const [b,f]=layouts.search[i], group=community(i);
+    const affiliation=group<0?(key()==="r"?t("Isolate in the source atlas","원 아틀라스에서 고립"):t("Isolate","고립 학과")):t("Community "+(group+1),"커뮤니티 "+(group+1));
     return [present(i),[broadName(b),f].filter(Boolean).join(" / "),affiliation].filter(Boolean).join(" · ");
   }
   function nodeAt(i, r, fill, css) {
@@ -183,11 +185,18 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   }
   function setVisualLayout() {
     springs?.stop();
-    const seed=loc(), layer=atlas.layers[key()], unit=.75;
-    const visualNodes=seed.xy.map(([x,y],id)=>({id,x:x/unit,y:y/unit,community:layer.isolates[id]?-1:layer.memberships[1][id]}));
-    const visualGroups=seed.clusters.map(({id,xy:[x,y],radius})=>{
+    const seed=loc(), unit=.75;
+    const visualNodes=seed.xy.map(([x,y],id)=>({id,x:x/unit,y:y/unit,community:community(id)}));
+    const visualGroups=key()==="r"?[...new Set(visualNodes.map(n=>n.community).filter(g=>g>=0))].map(id=>{
+      const members=visualNodes.filter(n=>n.community===id),n=members.length;
+      const x=members.reduce((sum,m)=>sum+m.x,0)/n,y=members.reduce((sum,m)=>sum+m.y,0)/n;
+      const counts=new Map();
+      for(const m of members){const f=atlas.nodes[m.id][2];if(f)counts.set(f,(counts.get(f)||0)+1);}
+      const top=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko"))[0]?.[0];
+      return {id,x,y,radius:Math.max(9,Math.sqrt(n)*3),n,members,label:(key()==="r"?t("Research ","연구 "):"")+(id+1)+(top?" · "+top:"")};
+    }):seed.clusters.map(({id,xy:[x,y],radius,label})=>{
       const members=visualNodes.filter(n=>n.community===id);
-      return {id,x:x/unit,y:y/unit,radius:radius/unit,n:members.length,members};
+      return {id,x:x/unit,y:y/unit,radius:radius/unit,n:members.length,members,label};
     }).filter(g=>g.n);
     const byId=new Map(visualGroups.map(g=>[g.id,g]));
     const degrees=new Uint16Array(visualNodes.length);
@@ -227,17 +236,17 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     scene.dataset.layer = key();
     scene.classList.toggle("map-is-filtered",filtered());
     const use=visible;
-    const activeGroups=new Set(searchResults.filter(i=>!atlas.layers[key()].isolates[i]).map(i=>atlas.layers[key()].memberships[1][i]));
+    const activeGroups=new Set(searchResults.map(community).filter(g=>g>=0));
     clusterLabels=focusSet({class:"map-cluster-labels","aria-hidden":"true"});
     const captions=[];
-    (data.clusters || []).forEach(({id,label,size}) => {
-      if(!live.groups.has(id)||(filtered()&&!activeGroups.has(id)))return;
+    for(const {id,label,n:size} of live.groups.values()) {
+      if(filtered()&&!activeGroups.has(id))continue;
       const g=live.groups.get(id);
       if(size>=17&&!filtered()){
         const caption=svg("text",{x:g.x*live.unit,y:(g.y-g.radius*.4)*live.unit,class:"map-cluster-caption","text-anchor":"middle"});
         caption.textContent=label;clusterLabels.append(caption);captions.push({id,caption});
       }
-    });
+    }
     edges = focusSet({class: "map-edges", "aria-hidden": "true"});
     nodes = focusSet({class: "map-nodes", "aria-hidden": "true"});
     focusEdges = focusSet({class: "map-focus-edges", "aria-hidden": "true"});
@@ -259,17 +268,17 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     scene.replaceChildren(edges, nodes, focusEdges, focusNodes, labels, clusterLabels,hatchDefs);
     radial=null;
     if(!filtered()){
-      const anchor=searchResults.find(i=>atlas.layers[key()].isolates[i]);
+      const anchor=searchResults.find(i=>community(i)<0);
       if(anchor!==undefined){
         const [x,y]=point(anchor);
         const isolateLabel=svg("text",{x,y:y-9,class:"map-isolates-caption"});
-        isolateLabel.textContent=t("No mutual neighbors","상호 이웃 없음");
+        isolateLabel.textContent=key()==="r"?t("Isolates in the source atlas","원 아틀라스 고립 학과"):t("No mutual neighbors","상호 이웃 없음");
         clusterLabels.append(isolateLabel);
       }
     }
     controls.count.textContent = t(
-      `2025 · ${sample(searchResults.length)} departments · ${sample(activeGroups.size)} communities · ${sample(edgeCount)} visible links`,
-      `2025년 · 학과 ${sample(searchResults.length)}개 · 커뮤니티 ${sample(activeGroups.size)}개 · 표시 연결 ${sample(edgeCount)}개`
+      `2024 · γ ${key()==="r"?stable.gamma[stable.optimal].toFixed(2):"1.12"} · ${sample(searchResults.length)} departments · ${sample(activeGroups.size)} communities · ${sample(edgeCount)} visible links`,
+      `2024년 · γ ${key()==="r"?stable.gamma[stable.optimal].toFixed(2):"1.12"} · 학과 ${sample(searchResults.length)}개 · 커뮤니티 ${sample(activeGroups.size)}개 · 표시 연결 ${sample(edgeCount)}개`
     );
     renderFocus();
   }
@@ -530,9 +539,10 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   }
   async function start() {
     try {
-      [atlas, layouts, neighbors] = await Promise.all([data("atlas"), data("network-map"), data("neighbors")]);
+      [atlas, layouts, neighbors,stable] = await Promise.all([data("atlas"), data("network-map"), data("neighbors"),data("research-stability")]);
       if (atlas.nodes.length !== layouts.ids.length || atlas.nodes.length !== neighbors.ids.length ||
-          atlas.nodes.some((d,i) => layouts.ids[i] !== d[3] || neighbors.ids[i] !== d[3]) ||
+          stable.ids.length!==atlas.nodes.length||stable.memberships[stable.optimal]?.length!==atlas.nodes.length||
+          atlas.nodes.some((d,i) => layouts.ids[i] !== d[3] || neighbors.ids[i] !== d[3] || stable.ids[i]!==d[3]) ||
           ["r","e"].some(k => layouts.layers[k].xy.length !== atlas.nodes.length)) throw new Error("Network data order does not match");
       indices = new Map(atlas.nodes.map((d,i) => [d[3],i]));
       if(!layouts.search||layouts.search.length!==atlas.nodes.length)throw Error("Search index missing");
