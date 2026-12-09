@@ -1,3 +1,6 @@
+import {springLayout} from "./stemm-springs.js";
+import {enableMapFullscreen} from "./stemm-fullscreen.js";
+
 (() => {
   "use strict";
   const get = id => document.getElementById(id);
@@ -6,7 +9,7 @@
   const ko = document.documentElement.lang.startsWith("ko");
   const t = (en, kr) => ko ? kr : en;
   const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US");
-  const controls = Object.fromEntries(["layer", "zoom-in", "zoom-out", "fit", "edges", "labels", "clusters", "status", "search", "focus", "count", "education-list", "research-list", "common", "common-count", "broad", "fine", "clear", "filter-status"].map(key => [key, get("map-" + key)]));
+  const controls = Object.fromEntries(["layer", "zoom-in", "zoom-out", "zoom", "fit", "full", "shake", "size", "edges", "labels", "clusters", "status", "search", "focus", "overview", "count", "education-list", "research-list", "common", "common-count", "broad", "fine", "fine-label", "clear", "filter-status"].map(key => [key, get("map-" + key)]));
   const W = 1040, H = 520;
   const S = "http://www.w3.org/2000/svg";
   const colors = {r:["#80afd3","#679dc9","#9dc5e0","#5e8fb7","#bcdaea"],e:["#e49d9f","#d78589","#edb8b9","#be7177","#f2cccf"]};
@@ -23,14 +26,24 @@
   }
   let atlas, layouts, neighbors, indices, selected = null, frame = [0, 0, W, H], drag = null, dragged = false;
   let edges, nodes, focusEdges, focusNodes, labels, clusterLayer, searchResults = [], visible = new Set(), searchIndex = [], filterPending = 0;
+  let live = null, springs = null, geometry = null;
+  let focusView=false, radial=null;
   const present = index => atlas.nodes[index][0] + " · " + atlas.nodes[index][1];
   const key = () => controls.layer.value === "e" ? "e" : "r";
   const loc = () => layouts.layers[key()];
   const sample = number => fmt.format(number);
   const color = i => atlas.layers[key()].isolates[i] ? "#788390" : colors[key()][atlas.layers[key()].memberships[1][i] % colors[key()].length];
   const focusSet = attrs => svg("g", attrs);
+  const point = i => {
+    const n = live?.nodes[i];
+    return n ? [n.x*live.unit, n.y*live.unit] : loc().xy[i];
+  };
+  const unitHex = Array.from({length:6}, (_,i) => [Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
+  const hex = (x,y,r) => unitHex.map(([u,v])=>[x+r*u,y+r*v].map(a=>a.toFixed(2)).join(",")).join(" ");
   function view() {
     scene.setAttribute("viewBox", frame.join(" "));
+    controls.zoom.textContent = Math.round(100 * W / frame[2]) + "%";
+    placeRadial();
     controls["zoom-in"].disabled = frame[2] < W / 7.99;
     controls["zoom-out"].disabled = frame[2] > W - 0.01;
   }
@@ -43,7 +56,7 @@
     const [x, y] = frame;
     let ax = x + frame[2]/2, ay = y + frame[3]/2;
     if (selected !== null) {
-      const [px, py] = loc().xy[selected];
+      const [px, py] = point(selected);
       if (px > x && px < x + frame[2] && py > y && py < y + frame[3]) { ax = px; ay = py; }
     }
     if (w === W) { fit(); return; }
@@ -54,20 +67,38 @@
   function broadName(b) {
     return b === "sci" ? t("Natural sciences","자연과학") : b === "eng" ? t("Engineering","공학") : "";
   }
+  const scienceGroups = [
+    {id:"physical-math", label:t("Physics · Mathematics · Astronomy · Statistics","물리·수학·천문·통계"),
+      fields:["물리학","수학","천문·대기과학","통계학"]},
+    {id:"bio-chem", label:t("Biology · Chemistry","생물·화학"), fields:["생명과학","화학"]},
+  ];
+  function scienceGroup(i) {
+    const [b,f]=layouts.search[i];
+    if(b!=="sci")return "";
+    // Higher-education register combines astronomy and atmospheric science.
+    // Include the astronomy/space departments in that combined code, not weather-only ones.
+    if(f==="천문·대기과학"&&!/천문|우주과학|우주학/u.test(atlas.nodes[i][1].normalize("NFKC")))return "";
+    return scienceGroups.find(g=>g.fields.includes(f))?.id??"";
+  }
   const filtered = () => Boolean(controls.search.value.trim() || controls.broad.value || controls.fine.value);
   function fillFine(preferred = controls.fine.value) {
     const group=controls.broad.value;
-    const choices=[...new Set(layouts.search.filter(([b,f])=>f&&(!group||b===group)).map(x=>x[1]))].sort((a,b)=>a.localeCompare(b,"ko"));
-    const any=document.createElement("option");any.value="";any.textContent=t("All fine fields","소계열 전체");
-    const items=choices.map(c=>{const z=document.createElement("option");z.value=c;z.textContent=c;return z});
+    controls["fine-label"].textContent=group==="sci"?t("Subject group","분야 묶음"):t("Fine field","소계열");
+    const choices=group==="sci"?scienceGroups:
+      [...new Set(layouts.search.filter(([b,f])=>f&&(!group||b===group)).map(x=>x[1]))]
+        .sort((a,b)=>a.localeCompare(b,"ko")).map(id=>({id,label:id}));
+    if(group==="sci") preferred=scienceGroups.find(g=>g.fields.includes(preferred))?.id??preferred;
+    const any=document.createElement("option");any.value="";
+    any.textContent=group==="sci"?t("Both subject groups","두 묶음 전체"):t("All fine fields","소계열 전체");
+    const items=choices.map(({id,label})=>{const z=document.createElement("option");z.value=id;z.textContent=label;return z});
     controls.fine.replaceChildren(any,...items);
-    controls.fine.value=choices.includes(preferred)?preferred:"";
+    controls.fine.value=choices.some(c=>c.id===preferred)?preferred:"";
   }
   function writeQuery(anchor=false) {
     const u=new URL(location.href);
     for(const [param,val] of [
       ["q",controls.search.value.trim()],["broad",controls.broad.value],["fine",controls.fine.value],
-      ["layer",key()==="e"?"e":""],["dept",selected===null?"":atlas.nodes[selected][3]]
+      ["layer",key()==="e"?"e":""],["dept",selected===null?"":atlas.nodes[selected][3]],["view",focusView?"focus":""]
     ]){if(val)u.searchParams.set(param,val);else u.searchParams.delete(param)}
     if(anchor)u.hash="network-map";history.replaceState(null,"",u);
     for(const a of document.querySelectorAll(".languages a")){
@@ -85,7 +116,8 @@
     searchResults=[];
     atlas.nodes.forEach((_,i)=>{
       const f=layouts.search[i];
-      if((!broad||f[0]===broad)&&(!fine||f[1]===fine)&&tokens.every(s=>searchIndex[i].includes(s)))searchResults.push(i);
+      const group=broad==="sci"?scienceGroup(i):f[1];
+      if((!broad||f[0]===broad)&&(broad!=="sci"||group)&&(!fine||group===fine)&&tokens.every(s=>searchIndex[i].includes(s)))searchResults.push(i);
     });
     visible=new Set(searchResults);
     const shown=searchResults.slice();
@@ -107,23 +139,71 @@
     showOptions();render();writeQuery(anchor);
   }
   function nodeAt(i, r, fill, css) {
-    const [cx, cy] = loc().xy[i];
-    const el = svg("circle", {cx, cy, r, fill, "data-map-node": i, class: css});
+    const [cx, cy] = point(i);
+    const el = svg("polygon", {points:hex(cx,cy,r), fill, "data-map-node": i, "data-radius":r, class: css});
     const tip = svg("title");
     tip.textContent = present(i);
     el.append(tip);
     return el;
   }
   function path(a, b) {
-    const [p, q] = [loc().xy[a], loc().xy[b]];
+    const [p, q] = [point(a), point(b)];
     return `M${p[0]},${p[1]}L${q[0]},${q[1]}`;
   }
   function labelAt(index, text, bold) {
-    const [x, y] = loc().xy[index];
+    const [x, y] = point(index);
     const anchor = x > W*.69 ? "end" : "start";
     const el = svg("text", {x: x + (anchor === "start" ? 8 : -8), y: y - 6, "text-anchor": anchor, class: bold ? "map-label-active" : "map-label", "data-map-node": index});
     el.textContent = text;
     return el;
+  }
+  function setVisualLayout() {
+    springs?.stop();
+    const seed=loc(), layer=atlas.layers[key()], unit=.75;
+    const visualNodes=seed.xy.map(([x,y],id)=>({id,x:x/unit,y:y/unit,community:layer.isolates[id]?-1:layer.memberships[1][id]}));
+    const visualGroups=seed.clusters.map(({id,xy:[x,y],radius})=>{
+      const members=visualNodes.filter(n=>n.community===id);
+      return {id,x:x/unit,y:y/unit,radius:radius/unit,n:members.length,members};
+    }).filter(g=>g.n);
+    const byId=new Map(visualGroups.map(g=>[g.id,g]));
+    const degrees=new Uint16Array(visualNodes.length);
+    for(const [a,b] of seed.edges){degrees[a]++;degrees[b]++}
+    live={unit,nodes:visualNodes,groups:byId,degrees};
+    springs=springLayout({nodes:visualNodes,groups:visualGroups,edges:seed.edges},null,paintGeometry);
+  }
+  function clusterShape(id) {
+    const g=live.groups.get(id), x=g.x*live.unit, y=g.y*live.unit;
+    // Circumradius of the smallest flat-top hexagon at this center containing the group.
+    let radius=0;
+    for(const n of g.members){
+      const dx=Math.abs(n.x-g.x)*live.unit,dy=Math.abs(n.y-g.y)*live.unit;
+      radius=Math.max(radius,2*dy/Math.sqrt(3),dx+dy/Math.sqrt(3));
+    }
+    return {x,y,r:Math.max(12,radius+8)};
+  }
+  function placeLabel(el, index) {
+    const [x,y]=point(index),anchor=x>W*.69?"end":"start";
+    el.setAttribute("x",x+(anchor==="start"?8:-8));
+    el.setAttribute("y",y-6);el.setAttribute("text-anchor",anchor);
+  }
+  const bucket = w => w > .5 ? 2 : w > .2 ? 1 : 0;
+  function paintGeometry() {
+    if(!geometry)return;
+    const paths=["","",""];
+    for(const [a,b,w] of geometry.links)paths[bucket(w)]+=path(a,b);
+    Array.from(edges.children).forEach((el,i)=>el.setAttribute("d",paths[i]));
+    for(const el of [...nodes.children,...focusNodes.children]){
+      const [x,y]=point(Number(el.getAttribute("data-map-node")));
+      el.setAttribute("points",hex(x,y,Number(el.getAttribute("data-radius"))));
+    }
+    for(const el of focusEdges.children){
+      el.setAttribute("d",path(Number(el.getAttribute("data-a")),Number(el.getAttribute("data-b"))));
+    }
+    for(const {id,halo,caption} of geometry.halos){
+      const {x,y,r}=clusterShape(id);halo.setAttribute("points",hex(x,y,r));
+      if(caption){caption.setAttribute("x",x);caption.setAttribute("y",y-r*.47);}
+    }
+    for(const el of labels.children)placeLabel(el,Number(el.getAttribute("data-map-node")));
   }
   function render() {
     const data = loc();
@@ -131,35 +211,52 @@
     const use=visible;
     const activeGroups=new Set(searchResults.filter(i=>!atlas.layers[key()].isolates[i]).map(i=>atlas.layers[key()].memberships[1][i]));
     clusterLayer = focusSet({class:"map-clusters", "aria-hidden":"true"});
-    (data.clusters || []).forEach(({id,label, xy:[cx,cy], radius, size}) => {
-      if(filtered()&&!activeGroups.has(id))return;
-      const halo = svg("circle", {cx, cy, r: radius, class:"map-cluster"});
-      const caption = svg("title");
-      caption.textContent = label + " · " + sample(size);
-      halo.append(caption);
-      clusterLayer.append(halo);
+    const clusterLabels=focusSet({class:"map-cluster-labels"});
+    const halos=[];
+    (data.clusters || []).forEach(({id,label,size}) => {
+      if(!live.groups.has(id)||(filtered()&&!activeGroups.has(id)))return;
+      const {x,y,r}=clusterShape(id);
+      const halo = svg("polygon", {points:hex(x,y,r), fill:colors[key()][id%colors[key()].length], class:"map-cluster","data-map-cluster":id});
+      const tip = svg("title");
+      tip.textContent = label + " · " + sample(size);
+      halo.append(tip);clusterLayer.append(halo);
+      const caption=size>=17&&!filtered()?svg("text",{x,y:y-r*.47,class:"map-cluster-caption","text-anchor":"middle","data-map-cluster":id}):null;
+      if(caption){caption.textContent=label;clusterLabels.append(caption);}
+      halos.push({id,halo,caption});
     });
     edges = focusSet({class: "map-edges", "aria-hidden": "true"});
     nodes = focusSet({class: "map-nodes", "aria-hidden": "true"});
     focusEdges = focusSet({class: "map-focus-edges", "aria-hidden": "true"});
     focusNodes = focusSet({class: "map-focus-nodes", "aria-hidden": "true"});
     labels = focusSet({class: "map-labels", "aria-hidden": "true"});
-    const paths = ["", "", ""], degree = new Array(atlas.nodes.length).fill(0);
+    const paths = ["", "", ""], degree = new Array(atlas.nodes.length).fill(0), links=[];
     let edgeCount=0;
     data.edges.forEach(([a,b,w]) => {
       if(!use.has(a)||!use.has(b))return;
       edgeCount++;
-      paths[w > .5 ? 2 : w > .2 ? 1 : 0] += path(a,b);
+      links.push([a,b,w]);paths[bucket(w)] += path(a,b);
       degree[a]++;
       degree[b]++;
     });
     paths.forEach((d,i) => edges.append(svg("path", {d, class: "map-edge-" + i})));
-    const circles = searchResults.map(i => nodeAt(i, degree[i] ? 2.1 + Math.min(degree[i], 10) * .21 : 1.65, color(i), "map-node"));
-    nodes.append(...circles);
+    geometry={links,halos};
+    const degreeSize=controls.size.value==="degree";
+    nodes.append(...searchResults.map(i=>nodeAt(i,degreeSize?1.8*Math.sqrt(1+live.degrees[i]*.5):2.7,color(i),"map-node")));
     scene.replaceChildren(clusterLayer, edges, nodes, focusEdges, focusNodes, labels);
+    radial=null;
+    labels.after(clusterLabels);
+    if(!filtered()){
+      const anchor=searchResults.find(i=>atlas.layers[key()].isolates[i]);
+      if(anchor!==undefined){
+        const [x,y]=point(anchor);
+        const isolateLabel=svg("text",{x,y:y-9,class:"map-isolates-caption"});
+        isolateLabel.textContent=t("No mutual neighbors","상호 이웃 없음");
+        clusterLabels.append(isolateLabel);
+      }
+    }
     controls.count.textContent = t(
-      `${sample(searchResults.length)} departments · ${sample(edgeCount)} visible mutual top-10 links · ${sample(searchResults.filter(i=>!degree[i]).length)} with no visible link`,
-      `${sample(searchResults.length)}개 학과 · 표시된 상호 10이웃 연결 ${sample(edgeCount)}개 · 표시 연결 없음 ${sample(searchResults.filter(i=>!degree[i]).length)}개`
+      `2025 · ${sample(searchResults.length)} departments · ${sample(halos.length)} communities · ${sample(edgeCount)} visible links`,
+      `2025년 · 학과 ${sample(searchResults.length)}개 · 커뮤니티 ${sample(halos.length)}개 · 표시 연결 ${sample(edgeCount)}개`
     );
     renderFocus();
   }
@@ -192,9 +289,69 @@
       ? t("Choose a department to compare its neighborhoods.", "학과를 선택하면 두 네트워크의 이웃 학과를 비교합니다.")
       : t(`${shared.length} shared department${shared.length === 1 ? "" : "s"} · curriculum ${e.length}, research ${r.length}`, `공통 학과 ${shared.length}개 · 교육 ${e.length}개, 연구 ${r.length}개`);
   }
+  function placeRadial(){
+    if(!radial)return;
+    ["x","y","width","height"].forEach((name,i)=>radial.setAttribute(name,frame[i]));
+  }
+  function renderRadial(){
+    if(radial){radial.remove();radial=null;}
+    const shown=selected!==null&&focusView;
+    scene.classList.toggle("map-radial-active",shown);
+    controls.overview.toggleAttribute("hidden",!shown);
+    if(!shown)return;
+    const e=ranked("e").map(([i])=>i), r=ranked("r").map(([i])=>i);
+    const shared=e.filter(i=>r.includes(i)), ec=e.filter(i=>!shared.includes(i)), rc=r.filter(i=>!shared.includes(i));
+    const hub=[W/2,202], stem=svg("g",{class:"map-radial-stems"});
+    const glyphs=svg("g",{class:"map-radial-glyphs"});
+    radial=svg("svg",{viewBox:`0 0 ${W} ${H}`,class:"map-radial", "aria-hidden":"true"});
+    const title=(x,y,str,css)=>{const el=svg("text",{x,y,class:css,"text-anchor":"middle"});el.textContent=str;return el};
+    const cut=(s,k)=>Array.from(s).length>k?Array.from(s).slice(0,k-1).join("")+"…":s;
+    const school=i=>ko?atlas.nodes[i][0]:(layouts.search[i][2]||atlas.nodes[i][0]);
+    const dept=i=>ko?atlas.nodes[i][1]:(layouts.search[i][3]||atlas.nodes[i][1]);
+    function neighbor(i,[x,y],type){
+      const link=svg("line",{x1:hub[0],y1:hub[1],x2:x,y2:y,class:"map-radial-stem "+type});
+      if(controls.edges.checked)stem.append(link);
+      const badge=svg("g",{class:"map-radial-peer "+type,"data-map-node":i});
+      const tip=svg("title");tip.textContent=present(i);
+      badge.append(svg("polygon",{points:hex(x,y,13)}),tip);
+      if(controls.labels.checked){
+        badge.append(title(x,y+25,cut(dept(i),17),"map-radial-dept"));
+        badge.append(title(x,y+38,cut(school(i),20),"map-radial-school"));
+      }
+      glyphs.append(badge);
+    }
+    const sides=(items,left,type)=>{
+      for(const [k,i] of items.entries()){
+        const rows=Math.min(5,items.length);
+        const y=rows===1?190:78+(k%5)*222/(rows-1);
+        const x=(k<5?180:327)+(k%2===0?-17:17);
+        neighbor(i,[left?x:W-x,y],type);
+      }
+    };
+    sides(ec,true,"education");sides(rc,false,"research");
+    for(const [k,i] of shared.entries()){
+      const row=Math.floor(k/5),size=Math.min(5,shared.length-row*5);
+      const dx=size<=1?0:Math.min(124,540/(size-1));
+      neighbor(i,[W/2+(k%5-(size-1)/2)*dx,412+row*58],"shared");
+    }
+    const sectionNames=[
+      [239,37,t(`Curriculum · ${ec.length} only`,`교육 이웃 · ${ec.length}개`),"education"],
+      [W-239,37,t(`Research · ${rc.length} only`,`연구 이웃 · ${rc.length}개`),"research"],
+      [W/2,365,t(`Shared · ${shared.length}`,`공통 이웃 · ${shared.length}개`),"shared"]
+    ];
+    for(const [x,y,name,type] of sectionNames)glyphs.append(title(x,y,name,"map-radial-heading "+type));
+    const hubNode=svg("g",{class:"map-radial-hub","data-map-node":selected});
+    hubNode.append(svg("polygon",{points:hex(hub[0],hub[1],34)}));
+    hubNode.append(title(hub[0],hub[1]+65,cut(dept(selected),27),"map-radial-dept"));
+    hubNode.append(title(hub[0],hub[1]+83,cut(school(selected),32),"map-radial-school"));
+    radial.append(svg("rect",{width:W,height:H,class:"map-radial-veil"}),stem,glyphs,hubNode);
+    scene.append(radial);placeRadial();
+  }
   function renderFocus() {
     if (!edges) return;
     clusterLayer.toggleAttribute("hidden", !controls.clusters?.checked);
+    const clusterLabels=scene.querySelector?.(".map-cluster-labels");
+    clusterLabels?.toggleAttribute("hidden", !controls.labels.checked || !controls.clusters.checked);
     edges.toggleAttribute("hidden", !controls.edges.checked);
     focusEdges.toggleAttribute("hidden", !controls.edges.checked);
     labels.toggleAttribute("hidden", !controls.labels.checked);
@@ -212,7 +369,7 @@
       loc().edges.filter(([a,b]) => visible.has(a)&&visible.has(b)&&(a === selected || b === selected)).forEach(([a,b]) => {
         const peer = a === selected ? b : a;
         const both = rs.has(peer) && es.has(peer);painted.add(peer);
-        focusEdges.append(svg("path", {d:path(a,b), class: both ? "map-edge-shared" : ""}));
+        focusEdges.append(svg("path", {d:path(a,b), "data-a":a, "data-b":b, class: both ? "map-edge-shared" : ""}));
         focusNodes.append(nodeAt(peer, 4, both ? "#b89dcc" : color(peer), "map-peer"));
         labels.append(labelAt(peer, atlas.nodes[peer][1], false));
       });
@@ -225,6 +382,7 @@
       labels.append(labelAt(selected, present(selected), true));
     }
     renderLists();
+    renderRadial();
     if(selected!==null){
       const suffix=!visible.has(selected)?t(" (outside the map filter; lists use full data)"," (지도 필터 밖 · 이웃 목록은 전체 자료 기준)"):"";
       controls.status.textContent=t("Selected: ","선택 학과: ")+present(selected)+suffix;
@@ -233,9 +391,10 @@
   function select(index, broadcast, recenter) {
     if (!Number.isInteger(index) || !atlas.nodes[index]) return;
     selected = index;
+    if(broadcast)focusView=true;
     showOptions();
     if (recenter) {
-      const [x, y] = loc().xy[index];
+      const [x, y] = point(index);
       const [, , w, h] = frame;
       if (w < W) moveFrame(w, h, x-w/2, y-h/2);
     }
@@ -247,10 +406,14 @@
     }
   }
   function bind() {
-    controls.layer.addEventListener("change", () => { fit(); refreshFilters(); });
+    controls.layer.addEventListener("change", () => { setVisualLayout();fit();refreshFilters(); });
     controls["zoom-in"].addEventListener("click", () => zoom(.7));
     controls["zoom-out"].addEventListener("click", () => zoom(1/.7));
-    controls.fit.addEventListener("click", fit);
+    controls.fit.addEventListener("click", () => {setVisualLayout();fit();render();});
+    controls.shake.addEventListener("click", () => springs?.perturb());
+    controls.overview.addEventListener("click",()=>{focusView=false;renderFocus();writeQuery();scene.focus({preventScroll:true});});
+    controls.size.addEventListener("change", render);
+    enableMapFullscreen(get("map-board"),controls.full,t("Department network","학과 네트워크"),ko);
     controls.edges.addEventListener("change", renderFocus);
     controls.labels.addEventListener("change", renderFocus);
     controls.clusters?.addEventListener("change", renderFocus);
@@ -276,11 +439,18 @@
       if (dragged) { dragged = false; return; }
       const node = e.target.closest("[data-map-node]");
       if (node) select(Number(node.dataset.mapNode), true, false);
+      else {
+        const group=e.target.closest("[data-map-cluster]");
+        if(group){const {x,y,r}=clusterShape(Number(group.dataset.mapCluster));const w=Math.min(W,Math.max(W/8,5*r));moveFrame(w,w*H/W,x-w/2,y-w*H/W/2);}
+      }
     });
     scene.addEventListener("pointerdown", e => {
       dragged = false;
-      if (e.button !== 0 || frame[2] === W) return;
-      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, frame:frame.slice()};
+      if(e.target.closest(".map-radial"))return;
+      if (e.button !== 0 || !e.isPrimary) return;
+      const el=e.target.closest("[data-map-node]");
+      const node=el?live.nodes[Number(el.dataset.mapNode)]:null;
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, frame:frame.slice(), node, home:node?[node.x,node.y]:null};
     });
     scene.addEventListener("pointermove", e => {
       if (!drag || drag.id !== e.pointerId) return;
@@ -289,9 +459,29 @@
       if (!dragged) { scene.setPointerCapture(e.pointerId); dragged = true; }
       const rect = scene.getBoundingClientRect(), [x,y,w,h] = drag.frame;
       const scale = Math.max(w / rect.width, h / rect.height);
-      moveFrame(w, h, x-dx*scale, y-dy*scale);
+      if(drag.node)springs.hold(drag.node,drag.home[0]+dx*scale/live.unit,drag.home[1]+dy*scale/live.unit);
+      else moveFrame(w, h, x-dx*scale, y-dy*scale);
     });
-    ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach(event => scene.addEventListener(event, () => { if (event !== "pointerleave" || !dragged) drag = null; }));
+    ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach(event => scene.addEventListener(event, () => {
+      if (event !== "pointerleave" || !dragged){springs?.release();drag=null;}
+    }));
+    scene.addEventListener("wheel",e=>{
+      if(!e.ctrlKey&&document.activeElement!==scene)return;
+      e.preventDefault();zoom(Math.exp(Math.max(-240,Math.min(240,e.deltaY))*.0034));
+    },{passive:false});
+    scene.addEventListener("keydown",e=>{
+      const [x,y,w,h]=frame;
+      if(e.key==="+"||e.key==="=")zoom(.7);
+      else if(e.key==="-")zoom(1/.7);
+      else if(e.key==="Home"||e.key==="0")controls.fit.click();
+      else if(e.key==="ArrowLeft")moveFrame(w,h,x-w/12,y);
+      else if(e.key==="ArrowRight")moveFrame(w,h,x+w/12,y);
+      else if(e.key==="ArrowUp")moveFrame(w,h,x,y-h/12);
+      else if(e.key==="ArrowDown")moveFrame(w,h,x,y+h/12);
+      else if(e.key==="Escape"&&focusView)controls.overview.click();
+      else return;
+      e.preventDefault();
+    });
     window.addEventListener("stem:department", event => {
       if (event.detail && event.detail.source !== "network") select(indices.get(event.detail.id), false, true);
     });
@@ -310,8 +500,10 @@
       controls.search.value=(url.searchParams.get("q")||"").slice(0,100);
       controls.layer.value=url.searchParams.get("layer")==="e"?"e":"r";
       controls.broad.value=["eng","sci"].includes(url.searchParams.get("broad"))?url.searchParams.get("broad"):"";
+      focusView=url.searchParams.get("view")==="focus";
       fillFine(url.searchParams.get("fine")||"");
       bind();
+      setVisualLayout();
       fit();
       showOptions();
       render();

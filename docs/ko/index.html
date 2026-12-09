@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <link rel="stylesheet" href="../assets/design.css">
-<link rel="stylesheet" href="../assets/network.css">
+<link rel="stylesheet" href="../assets/network.css?v=20261209-atlas">
 <link rel="stylesheet" href="../assets/flows.css">
-<script src="../assets/network.js" defer></script>
+<script type="module" src="../assets/network.js?v=20261209-atlas"></script>
 <script src="../assets/flows.js" defer></script>
 <link rel="stylesheet" href="../assets/crossflow.css">
 <script src="../assets/crossflow.js" defer></script>
@@ -43,24 +43,38 @@
 <section class="section" id="network-map">
 <h2>연구·교육 유사 네트워크</h2>
 <p>레이어를 바꾸거나 지도에서 학과를 누르세요. 두 레이어에서 같은 학과 선택이 유지됩니다. 왼쪽은 교육 이웃, 오른쪽은 연구 이웃, 하단은 두 목록의 교집합입니다.</p>
-<div class="map-controls">
+<div class="map-atlas" id="map-board">
+<div class="map-atlas-bar">
+<p id="map-count" class="map-atlas-meta">2025년 · 공통 학과</p>
+<div class="map-view-actions map-atlas-tools" role="group" aria-label="지도 확대·축소">
+<button id="map-zoom-out" type="button" aria-label="축소" title="축소">−</button>
+<output id="map-zoom" aria-label="확대율">100%</output>
+<button id="map-zoom-in" type="button" aria-label="확대" title="확대">+</button>
+<button id="map-fit" type="button">전체 맞춤</button>
+<button id="map-full" type="button">전체화면</button>
+<button id="map-overview" type="button" hidden>전체 지도 보기</button>
+</div>
+</div>
+<div class="map-atlas-measure">
 <label for="map-layer">네트워크 레이어 <select id="map-layer"><option value="r">연구 유사</option><option value="e">교육 유사</option></select></label>
-<div class="map-view-actions" role="group" aria-label="지도 확대·축소"><button id="map-zoom-out" type="button" aria-label="축소">−</button><button id="map-zoom-in" type="button" aria-label="확대">+</button><button id="map-fit" type="button">전체 맞춤</button></div>
-<div class="map-display-options" role="group" aria-label="지도 표시">
+<label for="map-size">육각형 면적 <select id="map-size"><option value="degree">상호 이웃 수</option><option value="uniform">동일 크기</option></select></label>
+<div class="map-display-options" role="group" aria-label="표시 레이어">
+<span>표시 레이어</span>
 <label><input type="checkbox" id="map-edges" checked>연결선</label>
 <label><input type="checkbox" id="map-clusters" checked>커뮤니티</label>
 <label><input type="checkbox" id="map-labels" checked>이름</label>
 </div>
+<button id="map-shake" type="button">배치 흔들기</button>
 </div>
-<p id="map-count" class="interface-note"></p>
-<svg id="map-scene" viewBox="0 0 1040 520" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 아래 선택 상자를 사용하세요."></svg>
-<p class="interface-note map-layout-hint">지도 연결선은 상호 10이웃 기준입니다. 각 레이어를 따로 배치했으므로 점의 화면 위치 차이는 정체성 변화의 크기를 뜻하지 않습니다.</p>
+<div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 아래 선택 상자를 사용하세요."></svg></div>
+</div>
+<p class="interface-note map-layout-hint">작은 육각형은 학과, 큰 육각형은 커뮤니티입니다. 선은 상호 10이웃을 나타냅니다. 노드를 끌면 이웃도 움직이고, 큰 육각형을 누르면 그 영역을 확대합니다. 위치와 배치 변경은 분석값을 바꾸지 않습니다. 학과를 누르면 전체 표본의 TOP 10을 중심 주위에 펼칩니다. 집중 보기의 선은 순위 관계이며, 전체 지도의 상호 연결선과는 다릅니다.</p>
 <div class="map-controls map-search-row"><label for="map-search">학교·학과 검색<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="예: 경희대 수학"></label>
 <label for="map-broad">대계열<select id="map-broad" name="broad"><option value="">전체 STEM</option><option value="sci">자연과학</option><option value="eng">공학</option></select></label>
-<label for="map-fine">소계열<select id="map-fine" name="fine"></select></label>
+<label for="map-fine"><span id="map-fine-label">소계열</span><select id="map-fine" name="fine"></select></label>
 <label for="map-focus">선택 학과<select id="map-focus"></select></label>
 <button id="map-clear" class="map-clear" type="button">필터 초기화</button></div>
-<p class="interface-note" id="map-filter-help">필터는 지도에 표시되는 학과와 연결만 바꾸며, TOP 10은 전체 공통 표본 기준을 유지합니다. 학교·학과·계열·학과 ID를 검색할 수 있습니다. 선택 학과와 필터는 주소에 남습니다.</p>
+<p class="interface-note" id="map-filter-help">필터는 지도에 표시되는 학과와 연결만 바꾸며, TOP 10은 전체 공통 표본 기준을 유지합니다. 학교·학과·계열·학과 ID를 검색할 수 있습니다. 선택 학과와 필터는 주소에 남습니다. 자연과학은 이 비교에서 지정한 물리·수학·천문·통계와 생물·화학 두 묶음만 표시합니다.</p>
 <p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">네트워크를 불러오는 중…</p>
 <div class="map-comparisons">

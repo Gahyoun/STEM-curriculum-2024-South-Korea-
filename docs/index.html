@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="./assets/site.css">
 <script src="./assets/site.js" defer></script>
 <link rel="stylesheet" href="./assets/design.css">
-<link rel="stylesheet" href="./assets/network.css">
+<link rel="stylesheet" href="./assets/network.css?v=20261209-atlas">
 <link rel="stylesheet" href="./assets/flows.css">
-<script src="./assets/network.js" defer></script>
+<script type="module" src="./assets/network.js?v=20261209-atlas"></script>
 <script src="./assets/flows.js" defer></script>
 <link rel="stylesheet" href="./assets/crossflow.css">
 <script src="./assets/crossflow.js" defer></script>
@@ -44,24 +44,38 @@
 <section class="section" id="network-map">
 <h2>Research and curriculum networks</h2>
 <p>Switch layers or select a node. The same department stays selected in both layers. Its curriculum neighbors appear on the left, its research neighbors on the right, and their intersection below.</p>
-<div class="map-controls">
+<div class="map-atlas" id="map-board">
+<div class="map-atlas-bar">
+<p id="map-count" class="map-atlas-meta">2025 · matched departments</p>
+<div class="map-view-actions map-atlas-tools" role="group" aria-label="Network zoom and view">
+<button id="map-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+<output id="map-zoom" aria-label="Zoom level">100%</output>
+<button id="map-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+<button id="map-fit" type="button">Fit all</button>
+<button id="map-full" type="button">Full screen</button>
+<button id="map-overview" type="button" hidden>Back to overview</button>
+</div>
+</div>
+<div class="map-atlas-measure">
 <label for="map-layer">Network layer <select id="map-layer"><option value="r">Research similarity</option><option value="e">Curriculum similarity</option></select></label>
-<div class="map-view-actions" role="group" aria-label="Map zoom"><button id="map-zoom-out" type="button" aria-label="Zoom out">−</button><button id="map-zoom-in" type="button" aria-label="Zoom in">+</button><button id="map-fit" type="button">Fit map</button></div>
-<div class="map-display-options" role="group" aria-label="Map display">
-<label><input type="checkbox" id="map-edges" checked>Edges</label>
+<label for="map-size">Hexagon area <select id="map-size"><option value="degree">Mutual links</option><option value="uniform">Equal area</option></select></label>
+<div class="map-display-options" role="group" aria-label="Visible layers">
+<span>Visible layers</span>
+<label><input type="checkbox" id="map-edges" checked>Links</label>
 <label><input type="checkbox" id="map-clusters" checked>Communities</label>
 <label><input type="checkbox" id="map-labels" checked>Labels</label>
 </div>
+<button id="map-shake" type="button">Nudge layout</button>
 </div>
-<p id="map-count" class="interface-note"></p>
-<svg id="map-scene" viewBox="0 0 1040 520" role="img" aria-label="Department network. Use the department selector for keyboard navigation."></svg>
-<p class="interface-note map-layout-hint">The map shows mutual top-10 links. Each layer has its own layout; the position of a node is a display choice, not a measure of change.</p>
+<div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="Department network. Use the department selector for keyboard navigation."></svg></div>
+</div>
+<p class="interface-note map-layout-hint">Small hexagons are departments and large ones are communities. Links show mutual top-10 neighbors. Drag a department to move it and its neighbors, or click a community to zoom in. Layout changes do not change the analysis. Click a department to expand its top-ten lists around it. The focused links show ranks across the full cohort, not necessarily mutual links in the overview.</p>
 <div class="map-controls map-search-row"><label for="map-search">Search<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="e.g. Kyung Hee mathematics"></label>
 <label for="map-broad">Broad field<select id="map-broad" name="broad"><option value="">All STEM fields</option><option value="sci">Natural sciences</option><option value="eng">Engineering</option></select></label>
-<label for="map-fine">Fine field<select id="map-fine" name="fine"></select></label>
+<label for="map-fine"><span id="map-fine-label">Fine field</span><select id="map-fine" name="fine"></select></label>
 <label for="map-focus">Selected department<select id="map-focus"></select></label>
 <button id="map-clear" class="map-clear" type="button">Clear filters</button></div>
-<p class="interface-note" id="map-filter-help">Filters change the displayed nodes and links, not the top-ten ranks. Search terms may include campus, course of study, field or department ID. The selected department and filters can be shared in the page URL.</p>
+<p class="interface-note" id="map-filter-help">Filters change the displayed nodes and links, not the top-ten ranks. Search terms may include campus, course of study, field or department ID. The selected department and filters can be shared in the page URL. The natural-sciences filter covers only the two selected subject groups: physics/mathematics/astronomy/statistics and biology/chemistry.</p>
 <p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">Loading the network…</p>
 <div class="map-comparisons">
