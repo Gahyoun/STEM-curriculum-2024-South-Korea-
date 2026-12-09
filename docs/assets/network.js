@@ -30,7 +30,11 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   let hatchDefs=null;
   const hatchIds=new Map();
   let focusView=false, radial=null;
-  const present = index => atlas.nodes[index][0] + " · " + atlas.nodes[index][1];
+  const school=i=>{const d=atlas.nodes[i];return ko?d[0]:(d[4]||d[0])};
+  const department=i=>{const d=atlas.nodes[i];return ko?d[1]:(d[5]||d[1])};
+  const present = i => school(i) + " · " + department(i);
+  // Keep the branch of study visible on small glyphs; tooltips and lists use the full title.
+  const shortDepartment=i=>ko?department(i):department(i).replace(/^(?:(?:Department|Faculty|School|Division|College) of |Major in )/i,"");
   const key = () => controls.layer.value === "e" ? "e" : "r";
   const loc = () => layouts.layers[key()];
   const sample = number => fmt.format(number);
@@ -341,8 +345,6 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     radial=svg("svg",{viewBox:`0 0 ${W} ${H}`,class:"map-radial", "aria-hidden":"true"});
     const title=(x,y,str,css)=>{const el=svg("text",{x,y,class:css,"text-anchor":"middle"});el.textContent=str;return el};
     const cut=(s,k)=>Array.from(s).length>k?Array.from(s).slice(0,k-1).join("")+"…":s;
-    const school=i=>ko?atlas.nodes[i][0]:(layouts.search[i][2]||atlas.nodes[i][0]);
-    const dept=i=>ko?atlas.nodes[i][1]:(layouts.search[i][3]||atlas.nodes[i][1]);
     function neighbor(i,[x,y],type){
       const link=svg("line",{x1:hub[0],y1:hub[1],x2:x,y2:y,class:"map-radial-stem "+type});
       if(controls.edges.checked)stem.append(link);
@@ -350,7 +352,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       const tip=svg("title");tip.textContent=departmentTip(i);
       badge.append(svg("polygon",{points:hex(x,y,13),fill:hatchFill(i,fills[type],1.65)}),tip);
       if(controls.labels.checked){
-        badge.append(title(x,y+25,cut(dept(i),17),"map-radial-dept"));
+        badge.append(title(x,y+25,cut(shortDepartment(i),17),"map-radial-dept"));
         badge.append(title(x,y+38,cut(school(i),20),"map-radial-school"));
       }
       glyphs.append(badge);
@@ -377,9 +379,9 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     for(const [x,y,name,type] of sectionNames)glyphs.append(title(x,y,name,"map-radial-heading "+type));
     const hubNode=svg("g",{class:"map-radial-hub","data-map-node":selected});
     const hubHint=svg("title");
-    hubHint.textContent=t("Click again to go back to the overview","한 번 더 클릭하면 전체 지도로 돌아갑니다");
+    hubHint.textContent=present(selected)+" · "+t("Click again to go back to the overview","한 번 더 클릭하면 전체 지도로 돌아갑니다");
     hubNode.append(svg("polygon",{points:hex(hub[0],hub[1],34),fill:hatchFill(selected,"#a8a8a8",2.4)}),hubHint);
-    hubNode.append(title(hub[0],hub[1]+65,cut(dept(selected),27),"map-radial-dept"));
+    hubNode.append(title(hub[0],hub[1]+65,cut(shortDepartment(selected),27),"map-radial-dept"));
     hubNode.append(title(hub[0],hub[1]+83,cut(school(selected),32),"map-radial-school"));
     radial.append(svg("rect",{width:W,height:H,class:"map-radial-veil"}),stem,glyphs,hubNode);
     scene.append(radial);placeRadial();
@@ -399,7 +401,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       const names=new Set();
       const seeds=filtered()&&searchResults.length<=12?searchResults:i.length?i:searchResults.slice(0,8);
       [...new Set(seeds)].forEach(j=>{
-        const text=filtered()&&searchResults.length<=6?present(j):atlas.nodes[j][1];
+        const text=filtered()&&searchResults.length<=6?present(j):shortDepartment(j);
         if(!names.has(text)){labels.append(labelAt(j,text,false));names.add(text);}
       });
     } else {
@@ -411,12 +413,12 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
         const both = rs.has(peer) && es.has(peer);painted.add(peer);
         focusEdges.append(svg("path", {d:path(a,b), "data-a":a, "data-b":b, class: both ? "map-edge-shared" : ""}));
         focusNodes.append(nodeAt(peer, 4, both ? "#b89dcc" : color(peer), "map-peer"));
-        labels.append(labelAt(peer, atlas.nodes[peer][1], false));
+        labels.append(labelAt(peer, shortDepartment(peer), false));
       });
       // A top-10 intersection can be visible without inventing a mutual edge.
       for(const peer of rs)if(es.has(peer)&&visible.has(peer)&&!painted.has(peer)){
         focusNodes.append(nodeAt(peer,4,"#b89dcc","map-peer"));
-        labels.append(labelAt(peer,atlas.nodes[peer][1],false));
+        labels.append(labelAt(peer,shortDepartment(peer),false));
       }
       focusNodes.append(nodeAt(selected, 6, color(selected), "map-chosen"));
       labels.append(labelAt(selected, present(selected), true));

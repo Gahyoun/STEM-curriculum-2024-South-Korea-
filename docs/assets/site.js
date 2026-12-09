@@ -12,6 +12,10 @@ const deptB = find("dept-b");
 const matrixMode = find("matrix-mode");
 const matrixLegend = find("matrix-legend");
 let order, data, stable, matrices, adjacency, n;
+function departmentPairName(i){
+  const d=data.nodes[i];
+  return [ko?d[0]:(d[4]||d[0]),ko?d[1]:(d[5]||d[1])].join(" / ");
+}
 const palette = new Uint8ClampedArray(3*256);
 for (let i=0; i<256; i++) {
   const d = Math.sqrt(i/255);
@@ -77,8 +81,7 @@ function updatePair() {
   } else {
     const a=Number(deptA.value), b=Number(deptB.value);
     const r=(matrices.r[a*n+b]/65535).toFixed(3), e=(matrices.e[a*n+b]/65535).toFixed(3);
-    const name=i=>data.nodes[i][0]+" / "+data.nodes[i][1];
-    find("pair-result").textContent=name(a)+" ↔ "+name(b)+" · "+tr("Research","연구망")+" "+r+" · "+tr("Curriculum","교육과정망")+" "+e;
+    find("pair-result").textContent=departmentPairName(a)+" ↔ "+departmentPairName(b)+" · "+tr("Research","연구망")+" "+r+" · "+tr("Curriculum","교육과정망")+" "+e;
   }
   draw();
 }
@@ -117,14 +120,12 @@ async function ready() {
     }));
     for(const canvas of Object.values(canvases)) {canvas.width=n; canvas.height=n;}
     const indices=data.nodes.map((_,i)=>i).sort((a,b) => {
-      const key=i=>data.nodes[i][0]+" "+data.nodes[i][1];
-      return key(a).localeCompare(key(b),"ko") || a-b;
+      return departmentPairName(a).localeCompare(departmentPairName(b),ko?"ko":"en") || a-b;
     });
     for(const select of [deptA,deptB]) {
       const fragment=document.createDocumentFragment();
       for(const i of indices) {
-        const [school,dept]=data.nodes[i];
-        fragment.append(new Option(school+" / "+dept,String(i)));
+        fragment.append(new Option(departmentPairName(i),String(i)));
       }
       select.append(fragment);
       select.addEventListener("change",updatePair);

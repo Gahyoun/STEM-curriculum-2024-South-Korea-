@@ -176,7 +176,10 @@
     const largest=Math.max(...Object.values(flows).flatMap(f=>f.lists.map(l=>l.length)));
     const unit=(H-69-gap*(largest-1))/n;
     Object.values(flows).forEach(f=>layout(f,unit));
-    const label=i=>atlas.nodes[i][0]+" · "+atlas.nodes[i][1];
+    const label=i=>{
+      const d=atlas.nodes[i];
+      return [ko?d[0]:(d[4]||d[0]),ko?d[1]:(d[5]||d[1])].join(" · ");
+    };
     const example=atlas.nodes.findIndex(x=>x[0]==="경희대학교"&&x[1]==="응용수학과");
     const url=new URL(location.href);
     const incoming=url.searchParams.get("dept");
@@ -189,10 +192,11 @@
       earlierNames.get(id).push(name,oldId);
     }
     let selected=req>=0?req:example>=0?example:0;
-    const indices=Array.from({length:n},(_,i)=>i).sort((a,b)=>label(a).localeCompare(label(b),"ko")||a-b);
+    const indices=Array.from({length:n},(_,i)=>i).sort((a,b)=>label(a).localeCompare(label(b),ko?"ko":"en")||a-b);
     const matches=()=>{const s=normalize(search.value);return indices.filter(i=>{
       const id=atlas.nodes[i][3], school=atlas.nodes[i][0];
-      return !s||normalize(label(i)).includes(s)||id.includes(s)||
+      return !s||normalize(label(i)).includes(s)||normalize(atlas.nodes[i].slice(0,2).join(" ")).includes(s)||
+        normalize(atlas.nodes[i].slice(4,6).join(" ")).includes(s)||id.includes(s)||
         (earlierNames.get(id)??[]).some(name=>normalize(school+" · "+name).includes(s));
     })};
     function populate(){

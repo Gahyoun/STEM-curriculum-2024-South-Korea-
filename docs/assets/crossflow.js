@@ -24,6 +24,10 @@
   };
   const label = (side, id) => id === -1 ? t("Isolates", "고립 학과")
     : t(`${side === "r" ? "R" : "E"}${id+1}`,`${side === "r" ? "연구" : "교육"} ${id+1}`);
+  const nameParts=i=>{
+    const d=atlas.nodes[i];
+    return [ko?d[0]:(d[4]||d[0]),ko?d[1]:(d[5]||d[1])];
+  };
   const pct = (part,total) => (100*part/total).toFixed(1) + "%";
   const explain = (edge) => {
     const {r,e,n} = edge;
@@ -94,15 +98,16 @@
     returnFocus=trigger;
     popupTitle.textContent=heading+" · "+count(item.n);
     const sorted=[...item.members].sort((a,b)=>{
+      const left=nameParts(a),right=nameParts(b);
       for(const k of [0,1]){
-        const diff=atlas.nodes[a][k].localeCompare(atlas.nodes[b][k],"ko");
+        const diff=left[k].localeCompare(right[k],ko?"ko":"en");
         if(diff)return diff;
       }
       return a-b;
     });
     popupBody.replaceChildren(...sorted.map(i=>{
       const li=document.createElement("li"), button=document.createElement("button");
-      button.type="button";button.textContent=atlas.nodes[i].slice(0,2).join(" · ");
+      button.type="button";button.textContent=nameParts(i).join(" · ");
       button.setAttribute("aria-pressed",String(i===selected));
       button.addEventListener("click",()=>{
         window.dispatchEvent(new CustomEvent("stem:department",{detail:{id:atlas.nodes[i][3],source:"crossflow"}}));
@@ -141,7 +146,7 @@
     });
     if(pickedGroup)detail.textContent=pickedGroup.label+" · "+count(pickedGroup.n);
     else if (link && (picked || selected !== null)) {
-      const name = selected !== null && !picked ? atlas.nodes[selected].slice(0,2).join(" · ") + ": " : "";
+      const name = selected !== null && !picked ? nameParts(selected).join(" · ") + ": " : "";
       detail.textContent = name + explain(link);
     } else {
       detail.textContent = t("Select a block or band to see its departments.", "군집 블록이나 연결 띠를 선택하면 학교와 학과 명단을 볼 수 있습니다.");
