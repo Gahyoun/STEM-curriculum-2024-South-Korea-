@@ -9,12 +9,14 @@ const explorer = find("interactive");
 const canvases = {r: find("matrix-r"), e: find("matrix-e")};
 const deptA = find("dept-a");
 const deptB = find("dept-b");
-let order, data, matrices, n;
+const matrixMode = find("matrix-mode");
+const matrixLegend = find("matrix-legend");
+let order, data, matrices, adjacency, n;
 const palette = new Uint8ClampedArray(3*256);
 for (let i=0; i<256; i++) {
   const d = Math.sqrt(i/255);
   const f = d < 0.48 ? d/0.48 : (d-0.48)/0.52;
-  const colors = d < 0.48 ? [[252,254,255],[143,192,224]] : [[143,192,224],[24,60,119]];
+  const colors = d < 0.48 ? [[255,255,255],[181,181,181]] : [[181,181,181],[20,20,20]];
   for(let c=0;c<3;c++) palette[i*3+c] = Math.round(colors[0][c]*(1-f)+colors[1][c]*f);
 }
 function reorder() {
@@ -32,6 +34,9 @@ function reorder() {
 }
 function draw() {
   const selected = deptA.value && deptB.value ? [order.indexOf(Number(deptA.value)),order.indexOf(Number(deptB.value))] : null;
+  const binary=matrixMode.value==="binary";
+  matrixLegend.classList.toggle("legend-binary",binary);
+  matrixLegend.setAttribute("aria-label",binary?t0():t1());
   for (const [key, canvas] of Object.entries(canvases)) {
     const ctx = canvas.getContext("2d");
     const image = ctx.createImageData(n,n);
@@ -40,7 +45,7 @@ function draw() {
       const source = order[y]*n;
       for(let x=0; x<n; x++) {
         const index=4*(y*n+x);
-        const p=(matrix[source+order[x]]>>8)*3;
+        const p=(binary?(adjacency[key][source+order[x]]?255:0):(matrix[source+order[x]]>>8))*3;
         image.data[index]=palette[p];
         image.data[index+1]=palette[p+1];
         image.data[index+2]=palette[p+2];
@@ -50,12 +55,14 @@ function draw() {
     ctx.putImageData(image,0,0);
     if (selected) {
       const [row,col] = selected;
-      ctx.fillStyle = "#9c4300";
-      ctx.fillRect(0,row,n,1); ctx.fillRect(col,0,1,n);
-      ctx.strokeStyle="#9c4300"; ctx.lineWidth=2; ctx.strokeRect(col-4,row-4,9,9);
+      ctx.fillStyle="#737373";ctx.fillRect(0,row,n,1);ctx.fillRect(col,0,1,n);
+      ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.strokeRect(col-4,row-4,9,9);
+      ctx.strokeStyle="#171717";ctx.lineWidth=2;ctx.strokeRect(col-4,row-4,9,9);
     }
   }
 }
+const t0=()=>tr("0: no mutual top-10 link; 1: link","0: 상호 10이웃 연결 없음, 1: 연결 있음");
+const t1=()=>tr("Similarity from 0 (white) to 1 (black)","유사도 0(흰색)부터 1(검정)까지");
 function updatePair() {
   if (!deptA.value || !deptB.value) {
     find("pair-result").textContent=tr("Choose two departments to view their similarities.","두 학과를 선택하면 두 유사도를 확인할 수 있습니다.");
@@ -88,11 +95,17 @@ async function ready() {
   load.disabled = true;
   status.textContent = tr("Loading the matrices…","행렬을 불러오는 중…");
   try {
-    const [atlas,r,e]=await Promise.all([fetchData("atlas.json").then(r=>r.json()),readMatrix("r"),readMatrix("e")]);
+    const [atlas,r,e,edges]=await Promise.all([fetchData("atlas.json").then(r=>r.json()),readMatrix("r"),readMatrix("e"),fetchData("network-map.json").then(r=>r.json())]);
     data=atlas;
     n=atlas.nodes.length;
     matrices={r,e};
     if (r.length !== n*n || e.length !== n*n) throw new Error("Matrix length mismatch");
+    if(edges.ids.length!==n||edges.ids.some((id,i)=>id!==atlas.nodes[i][3]))throw new Error("Adjacency order mismatch");
+    adjacency=Object.fromEntries(["r","e"].map(k=>{
+      const a=new Uint8Array(n*n);
+      for(const [i,j] of edges.layers[k].edges){a[i*n+j]=1;a[j*n+i]=1;}
+      return [k,a];
+    }));
     for(const canvas of Object.values(canvases)) {canvas.width=n; canvas.height=n;}
     const indices=data.nodes.map((_,i)=>i).sort((a,b) => {
       const key=i=>data.nodes[i][0]+" "+data.nodes[i][1];
@@ -108,6 +121,7 @@ async function ready() {
       select.addEventListener("change",updatePair);
     }
     find("order").addEventListener("change",reorder);
+    matrixMode.addEventListener("change",draw);
     find("resolution").addEventListener("change",reorder);
     for(const canvas of Object.values(canvases)) canvas.addEventListener("click",evt=>{
       const rect=canvas.getBoundingClientRect();

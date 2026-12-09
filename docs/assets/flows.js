@@ -104,14 +104,14 @@
     svg.replaceChildren();
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     const chain=flow.values.map(v=>v[selected]), links=[], chosen=[];
-    const cs=(g)=>g.code<0?"#a1acbc":tones[k][g.code%tones[k].length];
+    const cs=(g)=>g.code<0?"#aeaeae":tones[k][g.code%tones[k].length];
     for(const [j,m] of flow.edges.entries())for(const e of m.values()){
       const a=flow.maps[j].get(e.a),b=flow.maps[j+1].get(e.b);
       const hot=e.a===chain[j]&&e.b===chain[j+1];
       const part=!hot&&j>0&&e.a===chain[j];
       const title=`${a.label} → ${b.label} · ${plural(e.n)} · ${pct(e.n/a.n)} ${tr("of source group","(출발 군집 중)")}`;
-      const p=withTitle(glyph("path",{d:path(a,b,e),fill:hot?focus[k].fill:part?focus[k].sibling:cs(a),
-        opacity:hot?".86":part?".48":".25",stroke:hot?focus[k].ink:"none","stroke-width":hot?Math.max(.65,e.h<1?1.2:.65):0,
+      const p=withTitle(glyph("path",{d:path(a,b,e),fill:hot?"#555":part?"#888":"#aaa",
+        opacity:hot?".86":part?".48":".25",stroke:hot?"#262626":"none","stroke-width":hot?Math.max(.65,e.h<1?1.2:.65):0,
         "vector-effect":"non-scaling-stroke"}),title);
       (hot?chosen:links).push(p);
     }
@@ -123,7 +123,7 @@
         const h=g.code===chain[j];
         const title=`${fmtGroup(g)}${h?' · '+name:""}`;
         svg.append(withTitle(glyph("rect",{x:g.x,y:g.y,height:Math.max(g.h,.6),width:bw,rx:1.4,
-          fill:h?focus[k].fill:cs(g),stroke:h?focus[k].ink:"#fff","stroke-width":h?2:.35,"vector-effect":"non-scaling-stroke"}),title));
+          fill:h?focus[k].fill:cs(g),stroke:h?"#262626":"#fff","stroke-width":h?2:.35,"vector-effect":"non-scaling-stroke"}),title));
         if(g.h>=13||h){
           const titleText=h?(g.code>=0&&g.top?`${g.label} · ${g.top}`:g.label):g.top||g.label;
           const short=titleText.length<=24?titleText:titleText.slice(0,23)+"…";

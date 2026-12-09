@@ -32,7 +32,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   const key = () => controls.layer.value === "e" ? "e" : "r";
   const loc = () => layouts.layers[key()];
   const sample = number => fmt.format(number);
-  const color = i => atlas.layers[key()].isolates[i] ? "#788390" : colors[key()][atlas.layers[key()].memberships[1][i] % colors[key()].length];
+  const color = i => atlas.layers[key()].isolates[i] ? "#838383" : colors[key()][atlas.layers[key()].memberships[1][i] % colors[key()].length];
   const focusSet = attrs => svg("g", attrs);
   const point = i => {
     const n = live?.nodes[i];
@@ -483,7 +483,10 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       e.preventDefault();
     });
     window.addEventListener("stem:department", event => {
-      if (event.detail && event.detail.source !== "network") select(indices.get(event.detail.id), false, true);
+      if (event.detail && event.detail.source !== "network") {
+        select(indices.get(event.detail.id), false, true);
+        if(event.detail.source==="crossflow")writeQuery();
+      }
     });
   }
   async function start() {

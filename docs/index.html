@@ -6,15 +6,15 @@
 <meta name="description" content="Curricula and research reveal different networks, even when the departments are held fixed.">
 <title>Two views of STEM departments | STEM structure atlas</title>
 <link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="ko" href="./ko/">
-<link rel="stylesheet" href="./assets/site.css">
-<script src="./assets/site.js" defer></script>
-<link rel="stylesheet" href="./assets/design.css">
-<link rel="stylesheet" href="./assets/network.css?v=20261209-atlas">
-<link rel="stylesheet" href="./assets/flows.css">
-<script type="module" src="./assets/network.js?v=20261209-atlas"></script>
-<script src="./assets/flows.js" defer></script>
-<link rel="stylesheet" href="./assets/crossflow.css">
-<script src="./assets/crossflow.js" defer></script>
+<link rel="stylesheet" href="./assets/site.css?v=20261209-mono">
+<script src="./assets/site.js?v=20261209-mono" defer></script>
+<link rel="stylesheet" href="./assets/design.css?v=20261209-mono">
+<link rel="stylesheet" href="./assets/network.css?v=20261209-mono">
+<link rel="stylesheet" href="./assets/flows.css?v=20261209-mono">
+<script type="module" src="./assets/network.js?v=20261209-mono"></script>
+<script src="./assets/flows.js?v=20261209-mono" defer></script>
+<link rel="stylesheet" href="./assets/crossflow.css?v=20261209-mono">
+<script src="./assets/crossflow.js?v=20261209-mono" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
@@ -106,11 +106,17 @@
 
 <section class="section" id="crossflow">
 <h2>Where research groups align with curriculum groups</h2>
-<p>Compare research on the left with curriculum on the right at the same resolution. Ribbon width counts departments shared by the two visible groups. The purple ribbon contains the selected department.</p>
+<p>Compare research communities on the left with curriculum communities on the right at the same resolution. Click a block to see all its departments, or click a band to see the departments shared by its two communities.</p>
 <div class="cross-controls"><label for="cross-gamma">Common resolution<select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label></div>
 <p id="cross-status" role="status" aria-live="polite">Loading the comparison…</p>
+<div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="Cross-network alluvial diagram, scroll horizontally on a narrow screen">
 <svg id="cross-svg" role="group" aria-label="Research groups on the left, curriculum groups on the right"></svg></div>
+<aside id="cross-members" class="cross-popup" role="region" aria-labelledby="cross-members-title" hidden>
+<div class="cross-popup-head"><h3 id="cross-members-title" tabindex="-1"></h3><button id="cross-members-close" type="button">Close</button></div>
+<ul id="cross-members-list"></ul>
+</aside>
+</div>
 <div id="cross-detail" aria-live="polite"></div>
 <p class="interface-note">Both diagrams use the same full cohort. Map filters only affect map visibility. Isolated departments are grouped for display only.</p>
 </section>
@@ -141,12 +147,13 @@
 <div class="controls">
 <label>Order both matrices by<select id="order"><option value="r">Research community</option><option value="e">Curriculum community</option><option value="id">Department ID</option></select></label>
 <label>Resolution<select id="resolution"><option value="0">γ 0.56</option><option value="1">γ 1.12</option><option value="2">γ 1.77</option></select></label>
+<label>Display<select id="matrix-mode"><option value="continuous">Continuous similarity · monochrome</option><option value="binary">Mutual top-10 links · 0/1</option></select></label>
 </div>
 <div class="columns matrix-grid">
 <figure><figcaption>Research similarity</figcaption><canvas id="matrix-r" aria-label="Research similarity">Research similarity</canvas></figure>
 <figure><figcaption>Curriculum similarity</figcaption><canvas id="matrix-e" aria-label="Curriculum similarity">Curriculum similarity</canvas></figure>
 </div>
-<div class="legend" aria-label="Similarity scale: 0 – 1"><span>0</span><i aria-hidden="true"></i><span>1</span></div>
+<div class="legend" id="matrix-legend" role="img" aria-label="Similarity scale: 0 – 1"><span>0</span><i aria-hidden="true"></i><span>1</span></div>
 <div class="controls pair">
 <label>First department<select id="dept-a"><option value="">Select a department</option></select></label>
 <label>Second department<select id="dept-b"><option value="">Select a department</option></select></label>

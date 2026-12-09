@@ -3,7 +3,9 @@
   const find = id => document.getElementById(id);
   const root = find("crossflow"), gamma = find("cross-gamma"), scene = find("cross-svg");
   const status = find("cross-status"), detail = find("cross-detail");
-  if (!root || !gamma || !scene || !status || !detail) return;
+  const popup=find("cross-members"), popupTitle=find("cross-members-title");
+  const popupBody=find("cross-members-list"), popupClose=find("cross-members-close");
+  if (!root || !gamma || !scene || !status || !detail || !popup) return;
   const ko = document.documentElement.lang.startsWith("ko");
   const t = (en,kr) => ko ? kr : en;
   const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US");
@@ -12,7 +14,7 @@
   const dim = {w:1040,h:564,top:43,usable:492,bar:15,left:236,right:789};
   const cols = [0.56,1.12,1.77];
   const iKey = (a,b) => a + "/" + b;
-  let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, highlight;
+  let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, pickedGroup, highlight, returnFocus;
   const svg = (tag, attrs={}, text="") => {
     const el = document.createElementNS(ns,tag);
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
@@ -36,11 +38,13 @@
       member.push(id);
       for (const [side, id] of [["r",r],["e",e]]) {
         const map = groups[side];
-        if (!map.has(id)) map.set(id, {id, n:0, label:label(side,id)});
+        if (!map.has(id)) map.set(id, {id,side,n:0,members:[],label:label(side,id)});
         map.get(id).n++;
+        map.get(id).members.push(i);
       }
-      if (!edges.has(id)) edges.set(id,{id,r:groups.r.get(r),e:groups.e.get(e),n:0});
+      if (!edges.has(id)) edges.set(id,{id,r:groups.r.get(r),e:groups.e.get(e),n:0,members:[]});
       edges.get(id).n++;
+      edges.get(id).members.push(i);
     }
     const order = (a,b) => Number(a.id===-1)-Number(b.id===-1) || b.n-a.n || a.id-b.id;
     const r = [...groups.r.values()].sort(order), e = [...groups.e.values()].sort(order);
@@ -78,38 +82,75 @@
     const x = dim.left+dim.bar, X=dim.right, m=(x+X)/2;
     return `M ${x} ${a} C ${m} ${a} ${m} ${b} ${X} ${b} L ${X} ${b+h} C ${m} ${b+h} ${m} ${a+h} ${x} ${a+h} Z`;
   }
+  function closePopup(restore=false) {
+    popup.hidden=true;
+    if(restore)returnFocus?.focus({preventScroll:true});
+    returnFocus=null;
+  }
+  function openPopup(item,heading,trigger,near) {
+    returnFocus=trigger;
+    popupTitle.textContent=heading+" · "+count(item.n);
+    const sorted=[...item.members].sort((a,b)=>{
+      for(const k of [0,1]){
+        const diff=atlas.nodes[a][k].localeCompare(atlas.nodes[b][k],"ko");
+        if(diff)return diff;
+      }
+      return a-b;
+    });
+    popupBody.replaceChildren(...sorted.map(i=>{
+      const li=document.createElement("li"), button=document.createElement("button");
+      button.type="button";button.textContent=atlas.nodes[i].slice(0,2).join(" · ");
+      button.setAttribute("aria-pressed",String(i===selected));
+      button.addEventListener("click",()=>{
+        window.dispatchEvent(new CustomEvent("stem:department",{detail:{id:atlas.nodes[i][3],source:"crossflow"}}));
+        for(const el of popupBody.querySelectorAll("button"))el.setAttribute("aria-pressed",String(el===button));
+      });
+      li.append(button);return li;
+    }));
+    popup.classList.toggle("cross-popup-start",near==="start");
+    popup.hidden=false;
+    popupBody.scrollTop=0;
+    popupTitle.focus({preventScroll:true});
+  }
+  function pickEdge(edge,node){
+    pickedGroup=null;active(edge,true);openPopup(edge,edge.r.label+" → "+edge.e.label,node,"end");
+  }
+  function pickGroup(group,node){
+    picked=null;pickedGroup=group;active();
+    openPopup(group,group.label,node,group.side==="e"?"start":"end");
+  }
   function active(edge, announce = false) {
     const exists = edge && graph.links.includes(edge);
     if (announce) picked = exists ? edge.id : null;
-    const current = picked || (selected !== null ? graph.member[selected] : null);
+    const current = picked || (!pickedGroup&&selected !== null ? graph.member[selected] : null);
     const link = graph.links.find(d => d.id===current);
     graph.links.forEach(l => {
       l.element.classList.toggle("cross-active", l === link);
+      l.element.classList.toggle("cross-incident", !!pickedGroup&&l[pickedGroup.side]===pickedGroup);
       l.element.setAttribute("aria-pressed", l === link && !!picked ? "true" : "false");
       l.element.setAttribute("tabindex", l === (link || graph.links[0]) ? "0" : "-1");
     });
     highlight.setAttribute("d", link ? link.element.getAttribute("d") : "");
     for (const side of ["r","e"]) graph[side].forEach(g => {
-      g.block.classList.toggle("cross-block-active", !!link && link[side] === g);
-      if (g.caption) g.caption.classList.toggle("cross-caption-active", !!link && link[side] === g);
+      const highlighted=g===pickedGroup||!!link&&link[side]===g;
+      g.block.classList.toggle("cross-block-active",highlighted);
+      g.block.setAttribute("aria-pressed",String(g===pickedGroup));
+      if (g.caption) g.caption.classList.toggle("cross-caption-active",highlighted);
     });
-    if (link && (picked || selected !== null)) {
+    if(pickedGroup)detail.textContent=pickedGroup.label+" · "+count(pickedGroup.n);
+    else if (link && (picked || selected !== null)) {
       const name = selected !== null && !picked ? atlas.nodes[selected].slice(0,2).join(" · ") + ": " : "";
       detail.textContent = name + explain(link);
     } else {
-      detail.textContent = t("Select a department in either explorer, or choose a band to inspect its overlap.", "탐색기에서 학과를 선택하거나 이 그림에서 띠를 선택하면 겹치는 규모를 볼 수 있습니다.");
+      detail.textContent = t("Select a block or band to see its departments.", "군집 블록이나 연결 띠를 선택하면 학교와 학과 명단을 볼 수 있습니다.");
     }
   }
   function render() {
     const g = Math.max(0,Math.min(cols.length-1,Number(gamma.value)||0));
     graph = makeGraph(g);
-    picked = null;
+    picked = null;pickedGroup=null;closePopup();
     scene.setAttribute("viewBox", `0 0 ${dim.w} ${dim.h}`);
     const title = svg("title",{},t("Research and curriculum communities on the same department sample","동일 학과 표본에서 연구 군집과 교육 군집"));
-    const defs = svg("defs");
-    const gradient = svg("linearGradient",{id:"cross-layer-gradient",gradientUnits:"userSpaceOnUse",x1:dim.left,x2:dim.right});
-    gradient.append(svg("stop",{offset:"0%","stop-color":"#a8c9e8"}),svg("stop",{offset:"100%","stop-color":"#eab3bf"}));
-    defs.append(gradient);
     const ribbons = svg("g",{"class":"cross-ribbons"});
     const bars = svg("g",{"class":"cross-bars"});
     highlight = svg("path",{d:"",class:"cross-highlight","aria-hidden":"true"});
@@ -119,16 +160,16 @@
       const p = svg("path",{d:path(pos.r,pos.e,l.n*graph.unit),"class":`cross-band${isolate?" cross-isolate":""}`,role:"button","aria-label":explain(l)});
       p.append(svg("title",{},explain(l)));
       l.element = p;
-      p.addEventListener("click", () => active(l,true));
+      p.addEventListener("click", () => pickEdge(l,p));
       p.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); active(l,true); return; }
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pickEdge(l,p); return; }
         const ix = graph.links.indexOf(l), total = graph.links.length;
         const next = event.key === "Home" ? 0 : event.key === "End" ? total-1
           : ["ArrowRight","ArrowDown"].includes(event.key) ? (ix+1)%total
           : ["ArrowLeft","ArrowUp"].includes(event.key) ? (ix+total-1)%total : null;
         if (next !== null) {
           event.preventDefault();
-          active(graph.links[next],true);
+          pickedGroup=null;active(graph.links[next],true);
           graph.links[next].element.focus();
         }
       });
@@ -143,16 +184,21 @@
       bars.lastChild.append(heading);
       for (const node of graph[side]) {
         const classes = node.id===-1 ? "cross-bar cross-isolate" : "cross-bar cross-"+side;
-        node.block = svg("rect",{x,y:node.y,height:node.h,width:dim.bar,rx:0.8,class:classes});
+        node.block = svg("rect",{x,y:node.y,height:node.h,width:dim.bar,rx:0.8,class:classes,role:"button",tabindex:0,"aria-label":node.label+" · "+count(node.n)});
         node.block.append(svg("title",{},node.label + " · " + count(node.n)));
+        node.block.addEventListener("click",()=>pickGroup(node,node.block));
+        node.block.addEventListener("keydown",event=>{
+          if(event.key==="Enter"||event.key===" "){event.preventDefault();pickGroup(node,node.block);}
+        });
         bars.append(node.block);
         if (node.h >= 12 || node.id === -1) {
           node.caption = svg("text",{x:tx,y:node.y+node.h/2+4,"text-anchor":anchor,class:"cross-caption"},node.label+" · "+fmt.format(node.n));
+          node.caption.addEventListener("click",()=>pickGroup(node,node.block));
           bars.append(node.caption);
         }
       }
     }
-    scene.replaceChildren(title,defs,ribbons,highlight,bars);
+    scene.replaceChildren(title,ribbons,highlight,bars);
     status.textContent = t(`γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)} nonempty overlaps`,
       `γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)}개 군집 간 연결`);
     active();
@@ -162,7 +208,8 @@
     pending = event.detail.id;
     if (!atlas || !index.has(pending)) return;
     selected = index.get(pending);
-    picked = null;
+    picked = null;pickedGroup=null;
+    if(event.detail.source!=="crossflow")closePopup();
     active();
   });
   (async () => {
@@ -174,6 +221,10 @@
       index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));
       selected = index.get(pending) ?? null;
       gamma.addEventListener("change",render);
+      popupClose.addEventListener("click",()=>closePopup(true));
+      root.addEventListener("keydown",event=>{
+        if(event.key==="Escape"&&!popup.hidden){event.preventDefault();closePopup(true);}
+      });
       render();
     } catch (error) {
       console.warn("Cross-layer chart could not load",error);
