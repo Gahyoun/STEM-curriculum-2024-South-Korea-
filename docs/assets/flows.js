@@ -185,7 +185,7 @@
     function reflect(update){
       const id=atlas.nodes[selected][3], u=new URL(location.href);
       if(update){u.searchParams.set("dept",id);u.hash="flows";history.replaceState(null,"",u)}
-      for(const [a,href] of langLinks){const alt=new URL(href,location.href);alt.searchParams.set("dept",id);alt.hash=u.hash||"flows";a.href=alt.href}
+      for(const [a,href] of langLinks){const alt=new URL(href,location.href);alt.search=u.search;alt.searchParams.set("dept",id);alt.hash=u.hash||"flows";a.href=alt.href}
     }
     function paint(update=false){
       status.textContent=tr(`Following ${label(selected)} in both networks.`,`선택 학과: ${label(selected)}. 두 망에서 같은 학과를 따라갑니다.`);

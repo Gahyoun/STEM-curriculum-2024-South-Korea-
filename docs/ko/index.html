@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../assets/flows.css">
 <script src="../assets/network.js" defer></script>
 <script src="../assets/flows.js" defer></script>
+<link rel="stylesheet" href="../assets/crossflow.css">
+<script src="../assets/crossflow.js" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -53,8 +55,13 @@
 <p id="map-count" class="interface-note"></p>
 <svg id="map-scene" viewBox="0 0 1040 520" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 아래 선택 상자를 사용하세요."></svg>
 <p class="interface-note map-layout-hint">지도 연결선은 상호 10이웃 기준입니다. 각 레이어를 따로 배치했으므로 점의 화면 위치 차이는 정체성 변화의 크기를 뜻하지 않습니다.</p>
-<div class="map-controls map-search-row"><label for="map-search">학교·학과 검색<input type="search" id="map-search" autocomplete="off"></label>
-<label for="map-focus">선택 학과<select id="map-focus"></select></label></div>
+<div class="map-controls map-search-row"><label for="map-search">학교·학과 검색<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="예: 경희대 수학"></label>
+<label for="map-broad">대계열<select id="map-broad" name="broad"><option value="">전체 STEM</option><option value="sci">자연과학</option><option value="eng">공학</option></select></label>
+<label for="map-fine">소계열<select id="map-fine" name="fine"></select></label>
+<label for="map-focus">선택 학과<select id="map-focus"></select></label>
+<button id="map-clear" class="map-clear" type="button">필터 초기화</button></div>
+<p class="interface-note" id="map-filter-help">필터는 지도에 표시되는 학과와 연결만 바꾸며, TOP 10은 전체 공통 표본 기준을 유지합니다. 학교·학과·계열·학과 ID를 검색할 수 있습니다. 선택 학과와 필터는 주소에 남습니다.</p>
+<p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">네트워크를 불러오는 중…</p>
 <div class="map-comparisons">
 <section class="map-list-panel education-panel"><h3>교육 유사 · TOP 10</h3><ol id="map-education-list"></ol></section>
@@ -80,6 +87,17 @@
 <div class="flow-text"><h3>연구망 소속과 분기</h3><div id="flow-details-r"></div>
 <h3>교육과정망 소속과 분기</h3><div id="flow-details-e"></div></div>
 <p class="flow-note">시작 열은 전체 표본의 기준점이며 γ=0에서 적합한 군집이 아닙니다. 고립 학과는 표시할 때만 회색으로 모았습니다. 해상도별 분할은 독립적으로 계산했으므로 다른 갈래와 합류할 수 있고, 시간에 따른 변화를 뜻하지 않습니다.</p>
+</section>
+
+<section class="section" id="crossflow">
+<h2>같은 학과들이 어느 교육 군집으로 이어지나요?</h2>
+<p>같은 해상도에서 왼쪽 연구 군집과 오른쪽 교육 군집을 비교합니다. 띠의 폭은 두 군집에 공통으로 속한 학과 수입니다. 보라색 띠에 선택 학과가 포함됩니다.</p>
+<div class="cross-controls"><label for="cross-gamma">공통 해상도<select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label></div>
+<p id="cross-status" role="status" aria-live="polite">군집 연결을 불러오는 중…</p>
+<div class="cross-scroll" tabindex="0" role="region" aria-label="연구-교육 군집 연결도, 좁은 화면에서는 가로로 스크롤">
+<svg id="cross-svg" role="group" aria-label="왼쪽 연구 군집, 오른쪽 교육 군집의 연결"></svg></div>
+<div id="cross-detail" aria-live="polite"></div>
+<p class="interface-note">흐름도는 지도 필터와 무관하게 같은 전체 학과 표본을 사용합니다. 고립 학과는 표시할 때만 회색으로 모았습니다.</p>
 </section>
 <section id="study" class="section"><h2>원 연구와 후속 분석</h2><div class="columns">
 <article class="panel"><p class="eyebrow">2025년 논문 · 2024년 교육과정 자료</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">학제 간 교육과정 시너지 정량화</a></h3><p>원 논문은 2024년 국내 학부 STEM 교육과정을 바탕으로 학제 간 관계를 지도화하고 교육과정 시너지 지표를 제안합니다. 원자료와 노트북은 프로젝트 저장소에서 볼 수 있습니다.</p></article>

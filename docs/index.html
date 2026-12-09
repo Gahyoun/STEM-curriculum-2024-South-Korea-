@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="./assets/flows.css">
 <script src="./assets/network.js" defer></script>
 <script src="./assets/flows.js" defer></script>
+<link rel="stylesheet" href="./assets/crossflow.css">
+<script src="./assets/crossflow.js" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
@@ -54,8 +56,13 @@
 <p id="map-count" class="interface-note"></p>
 <svg id="map-scene" viewBox="0 0 1040 520" role="img" aria-label="Department network. Use the department selector for keyboard navigation."></svg>
 <p class="interface-note map-layout-hint">The map shows mutual top-10 links. Each layer has its own layout; the position of a node is a display choice, not a measure of change.</p>
-<div class="map-controls map-search-row"><label for="map-search">Search<input type="search" id="map-search" autocomplete="off"></label>
-<label for="map-focus">Selected department<select id="map-focus"></select></label></div>
+<div class="map-controls map-search-row"><label for="map-search">Search<input type="search" id="map-search" name="q" maxlength="100" aria-describedby="map-filter-help" autocomplete="off" placeholder="e.g. Kyung Hee mathematics"></label>
+<label for="map-broad">Broad field<select id="map-broad" name="broad"><option value="">All STEM fields</option><option value="sci">Natural sciences</option><option value="eng">Engineering</option></select></label>
+<label for="map-fine">Fine field<select id="map-fine" name="fine"></select></label>
+<label for="map-focus">Selected department<select id="map-focus"></select></label>
+<button id="map-clear" class="map-clear" type="button">Clear filters</button></div>
+<p class="interface-note" id="map-filter-help">Filters change the displayed nodes and links, not the top-ten ranks. Search terms may include campus, course of study, field or department ID. The selected department and filters can be shared in the page URL.</p>
+<p class="interface-note" id="map-filter-status" role="status" aria-live="polite"></p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">Loading the network…</p>
 <div class="map-comparisons">
 <section class="map-list-panel education-panel"><h3>Curriculum · top 10</h3><ol id="map-education-list"></ol></section>
@@ -81,6 +88,17 @@
 <div class="flow-text"><h3>Research branch details</h3><div id="flow-details-r"></div>
 <h3>Curriculum branch details</h3><div id="flow-details-e"></div></div>
 <p class="flow-note">The start column is a cohort anchor, not a community fitted at γ=0. Grey isolates are grouped only for display. Independently fitted partitions can exchange members, so the ribbons do not impose a hierarchy or indicate temporal change.</p>
+</section>
+
+<section class="section" id="crossflow">
+<h2>Where research groups align with curriculum groups</h2>
+<p>Compare research on the left with curriculum on the right at the same resolution. Ribbon width counts departments shared by the two visible groups. The purple ribbon contains the selected department.</p>
+<div class="cross-controls"><label for="cross-gamma">Common resolution<select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label></div>
+<p id="cross-status" role="status" aria-live="polite">Loading the comparison…</p>
+<div class="cross-scroll" tabindex="0" role="region" aria-label="Cross-network alluvial diagram, scroll horizontally on a narrow screen">
+<svg id="cross-svg" role="group" aria-label="Research groups on the left, curriculum groups on the right"></svg></div>
+<div id="cross-detail" aria-live="polite"></div>
+<p class="interface-note">Both diagrams use the same full cohort. Map filters only affect map visibility. Isolated departments are grouped for display only.</p>
 </section>
 <section id="study" class="section"><h2>Original study and follow-up</h2><div class="columns">
 <article class="panel"><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></article>

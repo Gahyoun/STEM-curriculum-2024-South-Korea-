@@ -1,0 +1,66 @@
+#crossflow {
+  --cross-ink: #344054;
+  --cross-r: #9cbee1;
+  --cross-e: #e6aab9;
+  --cross-neutral: #bfc6d0;
+  --cross-violet: #bf9dd6;
+  --cross-violet-dark: #694380;
+}
+#cross-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1040/564;
+  background: #fcfcfd;
+  border: 1px solid #e1e5eb;
+  border-radius: 12px;
+}
+#cross-svg .cross-heading {
+  fill: #202734;
+  font: 700 17px system-ui,sans-serif;
+}
+#cross-svg .cross-caption {
+  fill: var(--cross-ink);
+  font: 550 12px system-ui,sans-serif;
+}
+#cross-svg .cross-band {
+  fill: url(#cross-layer-gradient);
+  opacity: .48;
+  stroke: transparent;
+  stroke-width: .7px;
+  cursor: pointer;
+  transition: opacity 120ms;
+}
+#cross-svg .cross-band.cross-isolate {
+  fill: var(--cross-neutral);
+  opacity: .42;
+}
+#cross-svg .cross-band:is(:hover,:focus-visible) {
+  opacity: .84;
+  stroke: #52617a;
+  outline: none;
+}
+#cross-svg .cross-band.cross-active,
+#cross-svg .cross-highlight {
+  fill: var(--cross-violet);
+  stroke: var(--cross-violet-dark);
+  opacity: .95;
+}
+#cross-svg .cross-highlight { pointer-events: none; stroke-width: 1px; }
+#cross-svg .cross-r { fill: var(--cross-r); }
+#cross-svg .cross-e { fill: var(--cross-e); }
+#cross-svg .cross-bar.cross-isolate { fill: var(--cross-neutral); }
+#cross-svg .cross-block-active { stroke: var(--cross-violet-dark); stroke-width: 2px; }
+#cross-svg .cross-caption-active { fill: var(--cross-violet-dark); font-weight: 750; }
+#cross-status,#cross-detail { color: var(--cross-ink); }
+#cross-detail {
+  border-inline-start: 3px solid var(--cross-violet);
+  padding-inline-start: .8rem;
+}
+@media (max-width: 660px) {
+  #cross-svg .cross-heading { font-size: 23px; }
+  #cross-svg .cross-caption { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cross-svg .cross-band { transition: none; }
+}

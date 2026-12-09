@@ -1,0 +1,183 @@
+(() => {
+  "use strict";
+  const find = id => document.getElementById(id);
+  const root = find("crossflow"), gamma = find("cross-gamma"), scene = find("cross-svg");
+  const status = find("cross-status"), detail = find("cross-detail");
+  if (!root || !gamma || !scene || !status || !detail) return;
+  const ko = document.documentElement.lang.startsWith("ko");
+  const t = (en,kr) => ko ? kr : en;
+  const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US");
+  const count = n => t(`${fmt.format(n)} ${n === 1 ? "department" : "departments"}`,`${fmt.format(n)}개 학과`);
+  const ns = "http://www.w3.org/2000/svg";
+  const dim = {w:1040,h:564,top:43,usable:492,bar:15,left:236,right:789};
+  const cols = [0.56,1.12,1.77];
+  const iKey = (a,b) => a + "/" + b;
+  let atlas, selected = null, pending = new URL(location.href).searchParams.get("dept"), index, graph, picked, highlight;
+  const svg = (tag, attrs={}, text="") => {
+    const el = document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (text) el.textContent = text;
+    return el;
+  };
+  const label = (side, id) => id === -1 ? t("Isolates", "고립 학과")
+    : t(`${side === "r" ? "R" : "E"}${id+1}`,`${side === "r" ? "연구" : "교육"} ${id+1}`);
+  const pct = (part,total) => (100*part/total).toFixed(1) + "%";
+  const explain = (edge) => {
+    const {r,e,n} = edge;
+    return t(`${r.label} → ${e.label}: ${count(n)} (${pct(n,r.n)} of the research group; ${pct(n,e.n)} of the curriculum group).`,
+      `${r.label} → ${e.label}: ${count(n)} (연구 쪽 집단의 ${pct(n,r.n)}, 교육 쪽 집단의 ${pct(n,e.n)}).`);
+  };
+  function makeGraph(g) {
+    const groups = {r:new Map(),e:new Map()}, edges = new Map(), member = [];
+    for (let i=0; i<atlas.nodes.length; i++) {
+      const r = atlas.layers.r.isolates[i] ? -1 : atlas.layers.r.memberships[g][i];
+      const e = atlas.layers.e.isolates[i] ? -1 : atlas.layers.e.memberships[g][i];
+      const id = iKey(r,e);
+      member.push(id);
+      for (const [side, id] of [["r",r],["e",e]]) {
+        const map = groups[side];
+        if (!map.has(id)) map.set(id, {id, n:0, label:label(side,id)});
+        map.get(id).n++;
+      }
+      if (!edges.has(id)) edges.set(id,{id,r:groups.r.get(r),e:groups.e.get(e),n:0});
+      edges.get(id).n++;
+    }
+    const order = (a,b) => Number(a.id===-1)-Number(b.id===-1) || b.n-a.n || a.id-b.id;
+    const r = [...groups.r.values()].sort(order), e = [...groups.e.values()].sort(order);
+    const links = [...edges.values()];
+    function barycentric(side,other) {
+      const weighted = new Map(), ranks=new Map(other.map((g,i)=>[g,i]));
+      const otherSide = side === "r" ? "e" : "r";
+      for (const edge of links) weighted.set(edge[side], (weighted.get(edge[side])||0) + edge.n*ranks.get(edge[otherSide]));
+      return (a,b) => Number(a.id===-1)-Number(b.id===-1) || weighted.get(a)/a.n-weighted.get(b)/b.n || order(a,b);
+    }
+    e.sort(barycentric("e",r));
+    r.sort(barycentric("r",e));
+    e.sort(barycentric("e",r));
+    const max = Math.max(r.length,e.length);
+    const gap = Math.min(4,120/Math.max(1,max-1));
+    const unit = (dim.usable - gap*(max-1))/member.length;
+    for(const pane of [r,e]) {
+      let y = dim.top + (max - pane.length)*gap/2;
+      pane.forEach((g,j) => {g.y=y; g.rank=j; g.h=g.n*unit; y+=g.h+gap;});
+    }
+    const pos = new Map();
+    for(const [side,other,groups] of [["r","e",r],["e","r",e]]) {
+      for(const group of groups) {
+        let y = group.y;
+        links.filter(l => l[side]===group).sort((a,b)=>a[other].rank-b[other].rank).forEach(l => {
+          if (!pos.has(l.id)) pos.set(l.id,{});
+          pos.get(l.id)[side]=y;
+          y+=l.n*unit;
+        });
+      }
+    }
+    return {r,e,links:links.sort((a,b)=>a.r.rank-b.r.rank||a.e.rank-b.e.rank),pos,member,unit};
+  }
+  function path(a,b,h) {
+    const x = dim.left+dim.bar, X=dim.right, m=(x+X)/2;
+    return `M ${x} ${a} C ${m} ${a} ${m} ${b} ${X} ${b} L ${X} ${b+h} C ${m} ${b+h} ${m} ${a+h} ${x} ${a+h} Z`;
+  }
+  function active(edge, announce = false) {
+    const exists = edge && graph.links.includes(edge);
+    if (announce) picked = exists ? edge.id : null;
+    const current = picked || (selected !== null ? graph.member[selected] : null);
+    const link = graph.links.find(d => d.id===current);
+    graph.links.forEach(l => {
+      l.element.classList.toggle("cross-active", l === link);
+      l.element.setAttribute("aria-pressed", l === link && !!picked ? "true" : "false");
+      l.element.setAttribute("tabindex", l === (link || graph.links[0]) ? "0" : "-1");
+    });
+    highlight.setAttribute("d", link ? link.element.getAttribute("d") : "");
+    for (const side of ["r","e"]) graph[side].forEach(g => {
+      g.block.classList.toggle("cross-block-active", !!link && link[side] === g);
+      if (g.caption) g.caption.classList.toggle("cross-caption-active", !!link && link[side] === g);
+    });
+    if (link && (picked || selected !== null)) {
+      const name = selected !== null && !picked ? atlas.nodes[selected].slice(0,2).join(" · ") + ": " : "";
+      detail.textContent = name + explain(link);
+    } else {
+      detail.textContent = t("Select a department in either explorer, or choose a band to inspect its overlap.", "탐색기에서 학과를 선택하거나 이 그림에서 띠를 선택하면 겹치는 규모를 볼 수 있습니다.");
+    }
+  }
+  function render() {
+    const g = Math.max(0,Math.min(cols.length-1,Number(gamma.value)||0));
+    graph = makeGraph(g);
+    picked = null;
+    scene.setAttribute("viewBox", `0 0 ${dim.w} ${dim.h}`);
+    const title = svg("title",{},t("Research and curriculum communities on the same department sample","동일 학과 표본에서 연구 군집과 교육 군집"));
+    const defs = svg("defs");
+    const gradient = svg("linearGradient",{id:"cross-layer-gradient",gradientUnits:"userSpaceOnUse",x1:dim.left,x2:dim.right});
+    gradient.append(svg("stop",{offset:"0%","stop-color":"#a8c9e8"}),svg("stop",{offset:"100%","stop-color":"#eab3bf"}));
+    defs.append(gradient);
+    const ribbons = svg("g",{"class":"cross-ribbons"});
+    const bars = svg("g",{"class":"cross-bars"});
+    highlight = svg("path",{d:"",class:"cross-highlight","aria-hidden":"true"});
+    for (const l of graph.links) {
+      const pos=graph.pos.get(l.id);
+      const isolate = l.r.id===-1 || l.e.id===-1;
+      const p = svg("path",{d:path(pos.r,pos.e,l.n*graph.unit),"class":`cross-band${isolate?" cross-isolate":""}`,role:"button","aria-label":explain(l)});
+      p.append(svg("title",{},explain(l)));
+      l.element = p;
+      p.addEventListener("click", () => active(l,true));
+      p.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); active(l,true); return; }
+        const ix = graph.links.indexOf(l), total = graph.links.length;
+        const next = event.key === "Home" ? 0 : event.key === "End" ? total-1
+          : ["ArrowRight","ArrowDown"].includes(event.key) ? (ix+1)%total
+          : ["ArrowLeft","ArrowUp"].includes(event.key) ? (ix+total-1)%total : null;
+        if (next !== null) {
+          event.preventDefault();
+          active(graph.links[next],true);
+          graph.links[next].element.focus();
+        }
+      });
+      ribbons.append(p);
+    }
+    for (const [side,x,anchor,headline] of [["r",dim.left,"end",t("Research","연구")],["e",dim.right,"start",t("Curriculum","교육")]]) {
+      const tx = side==="r" ? x-10 : x+dim.bar+10;
+      bars.append(svg("text",{x:tx,y:24,"text-anchor":anchor,class:"cross-heading"},headline));
+      const total = graph[side].length;
+      const separate = graph[side].some(g=>g.id===-1);
+      const heading = svg("title",{},t(`${total-Number(separate)} communities`,`군집 ${total-Number(separate)}개`));
+      bars.lastChild.append(heading);
+      for (const node of graph[side]) {
+        const classes = node.id===-1 ? "cross-bar cross-isolate" : "cross-bar cross-"+side;
+        node.block = svg("rect",{x,y:node.y,height:node.h,width:dim.bar,rx:0.8,class:classes});
+        node.block.append(svg("title",{},node.label + " · " + count(node.n)));
+        bars.append(node.block);
+        if (node.h >= 12 || node.id === -1) {
+          node.caption = svg("text",{x:tx,y:node.y+node.h/2+4,"text-anchor":anchor,class:"cross-caption"},node.label+" · "+fmt.format(node.n));
+          bars.append(node.caption);
+        }
+      }
+    }
+    scene.replaceChildren(title,defs,ribbons,highlight,bars);
+    status.textContent = t(`γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)} nonempty overlaps`,
+      `γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)}개 군집 간 연결`);
+    active();
+  }
+  window.addEventListener("stem:department",event=>{
+    if (!event.detail?.id) return;
+    pending = event.detail.id;
+    if (!atlas || !index.has(pending)) return;
+    selected = index.get(pending);
+    picked = null;
+    active();
+  });
+  (async () => {
+    try {
+      const res = await fetch(document.body.dataset.prefix + "data/atlas.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      atlas = await res.json();
+      if (!atlas.nodes.length || !["r","e"].every(k => atlas.layers[k].memberships.length===cols.length && atlas.layers[k].memberships.every(a=>a.length===atlas.nodes.length))) throw new Error("Invalid cross-layer cohort");
+      index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));
+      selected = index.get(pending) ?? null;
+      gamma.addEventListener("change",render);
+      render();
+    } catch (error) {
+      console.warn("Cross-layer chart could not load",error);
+      status.textContent = t("The cross-layer chart could not load. The other results on this page are still available.", "연구–교육 흐름도를 불러오지 못했습니다. 이 페이지의 다른 분석 결과는 볼 수 있습니다.");
+    }
+  })();
+})();

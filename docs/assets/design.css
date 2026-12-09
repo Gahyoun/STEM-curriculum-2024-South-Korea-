@@ -48,3 +48,5 @@ body{background:#fff}
 #network-map .map-neighbor{min-height:36px}
 .map-list-panel ol,.map-list-panel ul{margin:0;padding-inline-start:1.55rem}
 .map-search-row label{display:grid;gap:4px;max-width:100%}
+.map-clear{min-height:44px;padding:7px 12px;font:inherit;cursor:pointer;background:#fff;color:#174769;border:1px solid #879cb2;border-radius:8px}
+#map-filter-status{font-variant-numeric:tabular-nums}
