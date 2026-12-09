@@ -82,3 +82,8 @@
 #cross-members-list button:is(:hover,[aria-pressed=true]){background:#eee}
 @media(max-width:860px){.cross-plot{grid-template-columns:minmax(0,1fr)}#cross-members-list{max-height:14rem}}
 @media(max-width:660px){#cross-svg{min-width:560px}}
+
+.cross-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem 1rem}
+.cross-controls label[hidden]{display:none!important}
+.cross-controls .cross-gamma-lock{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.cross-controls select{min-width:8.4rem}

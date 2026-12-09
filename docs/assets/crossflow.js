@@ -2,6 +2,8 @@
   "use strict";
   const find = id => document.getElementById(id);
   const root = find("crossflow"), gamma = find("cross-gamma"), scene = find("cross-svg");
+  const gammaE=find("cross-gamma-e"), gammaLock=find("cross-gamma-lock");
+  const gammaLabel=find("cross-gamma-label"), gammaEWrap=find("cross-gamma-e-wrap");
   const status = find("cross-status"), detail = find("cross-detail");
   const popup=find("cross-members"), popupTitle=find("cross-members-title");
   const popupBody=find("cross-members-list"), popupClose=find("cross-members-close"), popupEmpty=find("cross-members-empty");
@@ -29,11 +31,11 @@
     return t(`${r.label} → ${e.label}: ${count(n)} (${pct(n,r.n)} of the research group; ${pct(n,e.n)} of the curriculum group).`,
       `${r.label} → ${e.label}: ${count(n)} (연구 쪽 집단의 ${pct(n,r.n)}, 교육 쪽 집단의 ${pct(n,e.n)}).`);
   };
-  function makeGraph(g) {
+  function makeGraph(gR,gE) {
     const groups = {r:new Map(),e:new Map()}, edges = new Map(), member = [];
     for (let i=0; i<atlas.nodes.length; i++) {
-      const r = atlas.layers.r.isolates[i] ? -1 : atlas.layers.r.memberships[g][i];
-      const e = atlas.layers.e.isolates[i] ? -1 : atlas.layers.e.memberships[g][i];
+      const r = atlas.layers.r.isolates[i] ? -1 : atlas.layers.r.memberships[gR][i];
+      const e = atlas.layers.e.isolates[i] ? -1 : atlas.layers.e.memberships[gE][i];
       const id = iKey(r,e);
       member.push(id);
       for (const [side, id] of [["r",r],["e",e]]) {
@@ -147,8 +149,13 @@
     }
   }
   function render() {
-    const g = Math.max(0,Math.min(cols.length-1,Number(gamma.value)||0));
-    graph = makeGraph(g);
+    const ix=el=>Math.max(0,Math.min(cols.length-1,Number(el.value)||0));
+    const gR=ix(gamma),gE=gammaLock.checked?gR:ix(gammaE);
+    gammaLabel.textContent=gammaLock.checked?t("Shared resolution","공통 해상도"):t("Research γ","연구 γ");
+    gammaEWrap.hidden=gammaLock.checked;
+    gammaE.disabled=gammaLock.checked;
+    if(gammaLock.checked)gammaE.value=gamma.value;
+    graph = makeGraph(gR,gE);
     picked = null;pickedGroup=null;closePopup();
     scene.setAttribute("viewBox", `0 0 ${dim.w} ${dim.h}`);
     const title = svg("title",{},t("Research and curriculum communities on the same department sample","동일 학과 표본에서 연구 군집과 교육 군집"));
@@ -200,8 +207,11 @@
       }
     }
     scene.replaceChildren(title,ribbons,highlight,bars);
-    status.textContent = t(`γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)} nonempty overlaps`,
-      `γ = ${cols[g].toFixed(2)} · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)}개 군집 간 연결`);
+    const rs=cols[gR].toFixed(2),es=cols[gE].toFixed(2);
+    const desc=gammaLock.checked?"γ = "+rs:t(`Research γ = ${rs} · Curriculum γ = ${es}`,`연구 γ = ${rs} · 교육 γ = ${es}`);
+    const groups=k=>graph[k].filter(g=>g.id!==-1).length;
+    status.textContent = desc+" · "+t(`${groups("r")} research / ${groups("e")} curriculum groups · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)} nonempty overlaps`,
+      `연구 ${groups("r")}개 / 교육 ${groups("e")}개 군집 · ${count(atlas.nodes.length)} · ${fmt.format(graph.links.length)}개 군집 간 연결`);
     active();
   }
   window.addEventListener("stem:department",event=>{
@@ -222,6 +232,8 @@
       index = new Map(atlas.nodes.map((row,i)=>[row[3],i]));
       selected = index.get(pending) ?? null;
       gamma.addEventListener("change",render);
+      gammaE.addEventListener("change",render);
+      gammaLock.addEventListener("change",render);
       popupClose.addEventListener("click",()=>closePopup(true));
       root.addEventListener("keydown",event=>{
         if(event.key==="Escape"&&!popupBody.hidden){event.preventDefault();closePopup(true);}

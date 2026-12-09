@@ -14,18 +14,17 @@
 .flow-node.is-focus{font-weight:750;fill:#292929;stroke-width:3.5px}
 .flow-text{margin-top:12px}
 .flow-text h3{margin-top:14px}
-.flow-stage-grid,.flow-step-grid{display:grid;gap:10px;margin-block:8px 12px}
-.flow-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.flow-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flow-stage,.flow-step{border:1px solid var(--line);padding:10px 13px;border-radius:7px;overflow-wrap:anywhere;background:#ffffff}
-.flow-stage span,.flow-stage small{display:block;color:var(--muted)}
+.flow-stage-list,.flow-step-list{margin-block:.4rem .9rem;padding-inline-start:1.45rem}
+.flow-stage,.flow-step{margin-block:.44rem;overflow-wrap:anywhere}
+.flow-stage span,.flow-stage small{display:inline;color:var(--muted)}
+.flow-stage span::before,.flow-stage small::before{content:" · "}
 .flow-step p{margin:5px 0}
 .flow-step summary{font-weight:680;color:var(--blue);cursor:pointer}
 .flow-step ul{padding-inline-start:1.3rem}
 .flow-legend{display:flex;gap:8px;align-items:center}
 .flow-legend-chip{width:22px;height:12px;background:#9ec7f1;border:2px solid #393939;border-radius:2px;flex:none}
 #neighbors{scroll-margin-top:15px}
-@media(max-width:575px){.flow-controls,.flow-stage-grid,.flow-step-grid{grid-template-columns:1fr}}
+@media(max-width:575px){.flow-controls{grid-template-columns:1fr}}
 @media(forced-colors:active){.flow-status,.flow-legend-chip{border:2px solid CanvasText}.flow-pane{border-color:CanvasText}}
 
 .flow-legend-chip.is-e{background:#f1aebb;border-color:#393939}

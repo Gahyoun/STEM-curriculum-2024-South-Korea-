@@ -49,9 +49,8 @@
 #map-scene .map-radial .shared { --node-outline: #75469e; --peer: #e6d4f3; }
 #map-scene .map-radial-stem { stroke: #393939; stroke-width: 1.6; stroke-opacity: .52; }
 #map-scene .map-radial-peer, #map-scene .map-radial-hub { pointer-events: all; }
-#map-scene .map-radial-peer polygon { fill: var(--peer); stroke: none; }
-#map-scene .map-radial-peer:hover polygon { fill: var(--node-outline); }
-#map-scene .map-radial-hub polygon { fill: #a8a8a8; stroke: none; }
+#map-scene .map-radial-peer polygon, #map-scene .map-radial-hub polygon { stroke: none; }
+#map-scene .map-radial-peer:hover polygon { filter: brightness(.88); }
 #map-scene .map-radial-heading, #map-scene .map-radial-dept, #map-scene .map-radial-school {
   fill: #2d2d2d;
   stroke: #fcfcfc;
@@ -160,3 +159,4 @@ html.atlas-has-window-map { overflow: hidden; }
 #network-map .map-filter-options label { display:inline-flex; align-items:center; gap:.35rem; margin:0; font-size:.91rem; }
 #network-map .map-filter-options #map-filter-status { margin:0; }
 #network-map .map-list-empty { list-style:none; color:var(--muted); }
+#network-map .map-search-row { align-items: flex-end; }

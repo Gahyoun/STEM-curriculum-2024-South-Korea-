@@ -8,13 +8,13 @@
 <link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="ko" href="./">
 <link rel="stylesheet" href="../assets/site.css?v=20261209-topfilters">
 <script src="../assets/site.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="../assets/design.css?v=20261209-topfilters">
-<link rel="stylesheet" href="../assets/network.css?v=20261209-topfilters">
-<link rel="stylesheet" href="../assets/flows.css?v=20261209-mono">
-<script type="module" src="../assets/network.js?v=20261209-topfilters"></script>
-<script src="../assets/flows.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="../assets/crossflow.css?v=20261209-topfilters">
-<script src="../assets/crossflow.js?v=20261209-topfilters" defer></script>
+<link rel="stylesheet" href="../assets/design.css?v=20261209-groups">
+<link rel="stylesheet" href="../assets/network.css?v=20261209-groups">
+<link rel="stylesheet" href="../assets/flows.css?v=20261209-groups">
+<script type="module" src="../assets/network.js?v=20261209-groups"></script>
+<script src="../assets/flows.js?v=20261209-groups" defer></script>
+<link rel="stylesheet" href="../assets/crossflow.css?v=20261209-groups">
+<script src="../assets/crossflow.js?v=20261209-groups" defer></script>
 </head>
 <body data-prefix="../">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -69,7 +69,8 @@
 </div>
 <div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="학과 네트워크. 키보드로 학과를 고르려면 위 선택 상자를 사용하세요."></svg></div>
 </div>
-<p class="interface-note map-layout-hint">육각형은 학과이고, 선은 상호 10이웃을 나타냅니다. 처음부터 스프링으로 이완한 배치로 표시되며, 노드를 끌면 이웃도 움직입니다. 집중 보기의 선은 선택 학과의 TOP 10 순위 관계이며, 전체 지도의 상호 연결선과는 다릅니다.</p>
+<p class="interface-note map-layout-hint">육각형은 학과이고, 선은 상호 10이웃을 나타냅니다. 처음부터 스프링으로 이완한 배치로 표시되며, 노드를 끌면 이웃도 움직입니다. 집중 보기의 선은 선택 학과의 TOP 10 순위 관계이며, 전체 지도의 상호 연결선과는 다릅니다. Esc를 누르거나 가운데 학과를 다시 클릭하면 전체 지도로 돌아갑니다.</p>
+<p class="interface-note map-hatch-guide">흰 무늬 한 줄은 자연과학, 두 줄은 공학입니다. 같은 계열 안에서 방향과 간격이 커뮤니티를 구분합니다.</p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">네트워크를 불러오는 중…</p>
 <p id="map-peer-status" class="interface-note" role="status" aria-live="polite"></p>
 <div class="map-comparisons">
@@ -100,8 +101,12 @@
 
 <section class="section" id="crossflow">
 <h2>같은 학과들이 어느 교육 군집으로 이어지나요?</h2>
-<p>같은 해상도에서 왼쪽 연구 군집과 오른쪽 교육 군집을 비교합니다. 블록을 누르면 전체 소속 학과가, 띠를 누르면 두 군집의 공통 학과가 표시됩니다.</p>
-<div class="cross-controls"><label for="cross-gamma">공통 해상도<select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label></div>
+<p>왼쪽 연구 군집과 오른쪽 교육 군집을 비교합니다. 계산된 세 해상도에서 같은 γ를 쓰거나 망마다 다르게 고를 수 있습니다. 블록을 누르면 전체 소속 학과가, 띠를 누르면 두 군집의 공통 학과가 표시됩니다.</p>
+<div class="cross-controls">
+<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock" checked>같은 γ 사용</label>
+<label for="cross-gamma"><span id="cross-gamma-label">공통 해상도</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label for="cross-gamma-e" id="cross-gamma-e-wrap" hidden>교육 γ<select id="cross-gamma-e" disabled><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+</div>
 <p id="cross-status" role="status" aria-live="polite">군집 연결을 불러오는 중…</p>
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="연구-교육 군집 연결도, 좁은 화면에서는 가로로 스크롤">
@@ -115,10 +120,10 @@
 <div id="cross-detail" aria-live="polite"></div>
 <p class="interface-note">흐름도는 지도 필터와 무관하게 같은 전체 학과 표본을 사용합니다. 고립 학과는 표시할 때만 회색으로 모았습니다.</p>
 </section>
-<section id="study" class="section"><h2>원 연구와 후속 분석</h2><div class="columns">
-<article class="panel"><p class="eyebrow">2025년 논문 · 2024년 교육과정 자료</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">학제 간 교육과정 시너지 정량화</a></h3><p>원 논문은 2024년 국내 학부 STEM 교육과정을 바탕으로 학제 간 관계를 지도화하고 교육과정 시너지 지표를 제안합니다. 원자료와 노트북은 프로젝트 저장소에서 볼 수 있습니다.</p></article>
-<article class="panel"><p class="eyebrow">2025년 자료 · 동일 학과 비교</p><h3>같은 학과 집단, 두 네트워크</h3><p>후속 분석은 2025년 연구 활동을 2025학년도 신입생 대상 공시 교육과정과 비교합니다. 학과를 먼저 일치시킨 뒤, 각 유사도 행렬과 군집을 별도로 계산합니다.</p></article>
-</div></section>
+<section id="study" class="section"><h2>원 연구와 후속 분석</h2><ul class="study-list">
+<li><p class="eyebrow">2025년 논문 · 2024년 교육과정 자료</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">학제 간 교육과정 시너지 정량화</a></h3><p>원 논문은 2024년 국내 학부 STEM 교육과정을 바탕으로 학제 간 관계를 지도화하고 교육과정 시너지 지표를 제안합니다. 원자료와 노트북은 프로젝트 저장소에서 볼 수 있습니다.</p></li>
+<li><p class="eyebrow">2025년 자료 · 동일 학과 비교</p><h3>같은 학과 집단, 두 네트워크</h3><p>후속 분석은 2025년 연구 활동을 2025학년도 신입생 대상 공시 교육과정과 비교합니다. 학과를 먼저 일치시킨 뒤, 각 유사도 행렬과 군집을 별도로 계산합니다.</p></li>
+</ul></section>
 <section id="results" class="section">
 <h2>연구 군집에서 더 많은 학과 쌍이 갈라졌습니다</h2>
 <p>두 망에 모두 연결된 705개 학과에서 해상도 γ를 0.56에서 1.77로 올리면, 처음 같은 군집이었던 학과 쌍 중 연구망은 49.7%, 교육과정망은 37.9%가 갈라졌습니다.</p>

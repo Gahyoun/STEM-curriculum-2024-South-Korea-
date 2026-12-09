@@ -8,13 +8,13 @@
 <link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="ko" href="./ko/">
 <link rel="stylesheet" href="./assets/site.css?v=20261209-topfilters">
 <script src="./assets/site.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="./assets/design.css?v=20261209-topfilters">
-<link rel="stylesheet" href="./assets/network.css?v=20261209-topfilters">
-<link rel="stylesheet" href="./assets/flows.css?v=20261209-mono">
-<script type="module" src="./assets/network.js?v=20261209-topfilters"></script>
-<script src="./assets/flows.js?v=20261209-mono" defer></script>
-<link rel="stylesheet" href="./assets/crossflow.css?v=20261209-topfilters">
-<script src="./assets/crossflow.js?v=20261209-topfilters" defer></script>
+<link rel="stylesheet" href="./assets/design.css?v=20261209-groups">
+<link rel="stylesheet" href="./assets/network.css?v=20261209-groups">
+<link rel="stylesheet" href="./assets/flows.css?v=20261209-groups">
+<script type="module" src="./assets/network.js?v=20261209-groups"></script>
+<script src="./assets/flows.js?v=20261209-groups" defer></script>
+<link rel="stylesheet" href="./assets/crossflow.css?v=20261209-groups">
+<script src="./assets/crossflow.js?v=20261209-groups" defer></script>
 </head>
 <body data-prefix="./">
 <a href="#main" class="skip">Skip to content</a>
@@ -70,7 +70,8 @@
 </div>
 <div class="sg-plot map-atlas-plot"><svg id="map-scene" viewBox="0 0 1040 520" tabindex="0" role="img" aria-label="Department network. Use the department selector above for keyboard navigation."></svg></div>
 </div>
-<p class="interface-note map-layout-hint">Hexagons are departments; lines are mutual top-ten links. The map opens in a relaxed spring layout. Dragging a department moves its neighbors. The focused view shows the selected department’s top-ten relationships, not necessarily mutual links.</p>
+<p class="interface-note map-layout-hint">Hexagons are departments; lines are mutual top-ten links. The map opens in a relaxed spring layout. Dragging a department moves its neighbors. The focused view shows the selected department’s top-ten relationships, not necessarily mutual links. Press Esc or click the center department again to return to the overview.</p>
+<p class="interface-note map-hatch-guide">One white line per repeat marks natural sciences; two mark engineering. Angle and spacing distinguish communities within each field.</p>
 <p id="map-status" class="map-status" role="status" aria-live="polite">Loading the network…</p>
 <p id="map-peer-status" class="interface-note" role="status" aria-live="polite"></p>
 <div class="map-comparisons">
@@ -101,8 +102,12 @@
 
 <section class="section" id="crossflow">
 <h2>Where research groups align with curriculum groups</h2>
-<p>Compare research communities on the left with curriculum communities on the right at the same resolution. Click a block to see all its departments, or click a band to see the departments shared by its two communities.</p>
-<div class="cross-controls"><label for="cross-gamma">Common resolution<select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label></div>
+<p>Compare research communities on the left with curriculum communities on the right. Use a shared γ or choose from the three computed values for each network. Click a block for its departments or a band for the departments it connects.</p>
+<div class="cross-controls">
+<label class="cross-gamma-lock"><input type="checkbox" id="cross-gamma-lock" checked>Use the same γ</label>
+<label for="cross-gamma"><span id="cross-gamma-label">Shared resolution</span><select id="cross-gamma"><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+<label for="cross-gamma-e" id="cross-gamma-e-wrap" hidden>Curriculum γ<select id="cross-gamma-e" disabled><option value="0">γ = 0.56</option><option value="1" selected>γ = 1.12</option><option value="2">γ = 1.77</option></select></label>
+</div>
 <p id="cross-status" role="status" aria-live="polite">Loading the comparison…</p>
 <div class="cross-plot">
 <div class="cross-scroll" tabindex="0" role="region" aria-label="Cross-network alluvial diagram, scroll horizontally on a narrow screen">
@@ -116,10 +121,10 @@
 <div id="cross-detail" aria-live="polite"></div>
 <p class="interface-note">Both diagrams use the same full cohort. Map filters only affect map visibility. Isolated departments are grouped for display only.</p>
 </section>
-<section id="study" class="section"><h2>Original study and follow-up</h2><div class="columns">
-<article class="panel"><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></article>
-<article class="panel"><p class="eyebrow">2025 DATA · MATCHED DEPARTMENT COMPARISON</p><h3>One cohort, two measured networks</h3><p>This follow-up compares 2025 research activity with the published curriculum plans for 2025 entrants. It matches departments first, then estimates the two similarity matrices and partitions separately.</p></article>
-</div></section>
+<section id="study" class="section"><h2>Original study and follow-up</h2><ul class="study-list">
+<li><p class="eyebrow">2025 PAPER · 2024 CURRICULUM DATA</p><h3><a href="https://doi.org/10.1140/epjds/s13688-025-00566-6">Quantifying interdisciplinary synergy</a></h3><p>The published study uses 2024 Korean undergraduate STEM curricula to map interdisciplinary relationships and develop a curriculum synergy score. Its source workbooks and notebooks are available in the project repository.</p></li>
+<li><p class="eyebrow">2025 DATA · MATCHED DEPARTMENT COMPARISON</p><h3>One cohort, two measured networks</h3><p>This follow-up compares 2025 research activity with the published curriculum plans for 2025 entrants. It matches departments first, then estimates the two similarity matrices and partitions separately.</p></li>
+</ul></section>
 <section id="results" class="section">
 <h2>Research groups split more often</h2>
 <p>Among the same 705 departments connected in both networks, increasing γ from 0.56 to 1.77 separated 49.7% of pairs initially grouped together in the research network and 37.9% in the curriculum network.</p>

@@ -27,6 +27,8 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   let atlas, layouts, neighbors, indices, selected = null, frame = [0, 0, W, H], drag = null, dragged = false;
   let edges, nodes, focusEdges, focusNodes, labels, clusterLabels, searchResults = [], visible = new Set(), searchIndex = [], filterPending = 0;
   let live = null, springs = null, geometry = null;
+  let hatchDefs=null;
+  const hatchIds=new Map();
   let focusView=false, radial=null;
   const present = index => atlas.nodes[index][0] + " · " + atlas.nodes[index][1];
   const key = () => controls.layer.value === "e" ? "e" : "r";
@@ -139,11 +141,32 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   function refreshFilters(anchor=false) {
     showOptions();render();writeQuery(anchor);
   }
+  function hatchFill(i,fill,scale=1) {
+    const group=atlas.layers[key()].isolates[i]?-1:atlas.layers[key()].memberships[1][i];
+    const broad=layouts.search[i][0];
+    const cache=[broad,group,fill,scale].join(":");
+    if(hatchIds.has(cache))return hatchIds.get(cache);
+    const id="map-hatch-"+hatchIds.size;
+    const angle=group<0?45:30*(group%6);
+    const pitch=(group<0?3.3:2.5+.47*(Math.floor(group/6)%6))*scale;
+    const p=svg("pattern",{id,patternUnits:"userSpaceOnUse",width:pitch,height:pitch,patternTransform:"rotate("+angle+")","data-field":broad,"data-community":group});
+    p.append(svg("rect",{x:0,y:0,width:pitch+.04,height:pitch+.04,fill}));
+    for(const offset of broad==="eng"?[.29,.65]:[.50]){
+      p.append(svg("line",{x1:0,x2:pitch,y1:pitch*offset,y2:pitch*offset,stroke:"#fff","stroke-width":.62*scale,"stroke-opacity":.90}));
+    }
+    hatchDefs.append(p);
+    const url="url(#"+id+")";hatchIds.set(cache,url);return url;
+  }
+  function departmentTip(i) {
+    const [b,f]=layouts.search[i], group=atlas.layers[key()].memberships[1][i];
+    const affiliation=atlas.layers[key()].isolates[i]?t("Isolate","고립 학과"):t("Community "+(group+1),"커뮤니티 "+(group+1));
+    return [present(i),[broadName(b),f].filter(Boolean).join(" / "),affiliation].filter(Boolean).join(" · ");
+  }
   function nodeAt(i, r, fill, css) {
     const [cx, cy] = point(i);
-    const el = svg("polygon", {points:hex(cx,cy,r), fill, "data-map-node": i, "data-radius":r, class: css});
+    const el = svg("polygon", {points:hex(cx,cy,r), fill:hatchFill(i,fill), "data-map-node": i, "data-radius":r, class: css});
     const tip = svg("title");
-    tip.textContent = present(i);
+    tip.textContent = departmentTip(i);
     el.append(tip);
     return el;
   }
@@ -200,6 +223,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
   }
   function render() {
     const data = loc();
+    hatchDefs=svg("defs");hatchIds.clear();
     scene.dataset.layer = key();
     scene.classList.toggle("map-is-filtered",filtered());
     const use=visible;
@@ -232,7 +256,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     geometry={links,captions};
     const degreeSize=controls.size.value==="degree";
     nodes.append(...searchResults.map(i=>nodeAt(i,(degreeSize?1.8*Math.sqrt(1+live.degrees[i]*.5):2.7)*(filtered()?1.18:1),color(i),"map-node")));
-    scene.replaceChildren(edges, nodes, focusEdges, focusNodes, labels, clusterLabels);
+    scene.replaceChildren(edges, nodes, focusEdges, focusNodes, labels, clusterLabels,hatchDefs);
     radial=null;
     if(!filtered()){
       const anchor=searchResults.find(i=>atlas.layers[key()].isolates[i]);
@@ -303,6 +327,7 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     const e=peerRows("e").map(([i])=>i), r=peerRows("r").map(([i])=>i);
     const shared=e.filter(i=>r.includes(i)), ec=e.filter(i=>!shared.includes(i)), rc=r.filter(i=>!shared.includes(i));
     const hub=[W/2,202], stem=svg("g",{class:"map-radial-stems"});
+    const fills={education:"#e5a5b4",research:"#9fc1e7",shared:"#cbb2e5"};
     const glyphs=svg("g",{class:"map-radial-glyphs"});
     radial=svg("svg",{viewBox:`0 0 ${W} ${H}`,class:"map-radial", "aria-hidden":"true"});
     const title=(x,y,str,css)=>{const el=svg("text",{x,y,class:css,"text-anchor":"middle"});el.textContent=str;return el};
@@ -313,8 +338,8 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       const link=svg("line",{x1:hub[0],y1:hub[1],x2:x,y2:y,class:"map-radial-stem "+type});
       if(controls.edges.checked)stem.append(link);
       const badge=svg("g",{class:"map-radial-peer "+type,"data-map-node":i});
-      const tip=svg("title");tip.textContent=present(i);
-      badge.append(svg("polygon",{points:hex(x,y,13)}),tip);
+      const tip=svg("title");tip.textContent=departmentTip(i);
+      badge.append(svg("polygon",{points:hex(x,y,13),fill:hatchFill(i,fills[type],1.65)}),tip);
       if(controls.labels.checked){
         badge.append(title(x,y+25,cut(dept(i),17),"map-radial-dept"));
         badge.append(title(x,y+38,cut(school(i),20),"map-radial-school"));
@@ -342,7 +367,9 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     ];
     for(const [x,y,name,type] of sectionNames)glyphs.append(title(x,y,name,"map-radial-heading "+type));
     const hubNode=svg("g",{class:"map-radial-hub","data-map-node":selected});
-    hubNode.append(svg("polygon",{points:hex(hub[0],hub[1],34)}));
+    const hubHint=svg("title");
+    hubHint.textContent=t("Click again to go back to the overview","한 번 더 클릭하면 전체 지도로 돌아갑니다");
+    hubNode.append(svg("polygon",{points:hex(hub[0],hub[1],34),fill:hatchFill(selected,"#a8a8a8",2.4)}),hubHint);
     hubNode.append(title(hub[0],hub[1]+65,cut(dept(selected),27),"map-radial-dept"));
     hubNode.append(title(hub[0],hub[1]+83,cut(school(selected),32),"map-radial-school"));
     radial.append(svg("rect",{width:W,height:H,class:"map-radial-veil"}),stem,glyphs,hubNode);
@@ -409,13 +436,22 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       window.dispatchEvent(new CustomEvent("stem:department", {detail:{id,source:"network"}}));
     }
   }
+  function exitFocus(refocus=false) {
+    if(!focusView)return;
+    focusView=false;fit();renderFocus();writeQuery();
+    if(refocus)scene.focus({preventScroll:true});
+  }
   function bind() {
     controls.layer.addEventListener("change", () => { setVisualLayout();fit();refreshFilters(); });
     controls["zoom-in"].addEventListener("click", () => zoom(.7));
     controls["zoom-out"].addEventListener("click", () => zoom(1/.7));
     controls.fit.addEventListener("click", () => {setVisualLayout();fit();render();});
     controls.shake.addEventListener("click", () => springs?.perturb());
-    controls.overview.addEventListener("click",()=>{focusView=false;renderFocus();writeQuery();scene.focus({preventScroll:true});});
+    controls.overview.addEventListener("click",()=>exitFocus(true));
+    document.addEventListener("keydown",e=>{
+      if(e.defaultPrevented||e.isComposing||e.key!=="Escape"||!focusView)return;
+      e.preventDefault();exitFocus(e.target===controls.overview);
+    });
     controls.size.addEventListener("change", render);
     controls["peer-filter"].addEventListener("change",()=>{renderFocus();writeQuery();});
     enableMapFullscreen(get("map-board"),controls.full,t("Department network","학과 네트워크"),ko);
@@ -443,7 +479,10 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
     scene.addEventListener("click", e => {
       if (dragged) { dragged = false; return; }
       const node = e.target.closest("[data-map-node]");
-      if (node) select(Number(node.dataset.mapNode), true, false);
+      if(!node)return;
+      const clicked=Number(node.dataset.mapNode);
+      if(focusView&&clicked===selected)exitFocus();
+      else select(clicked,true,false);
     });
     scene.addEventListener("pointerdown", e => {
       dragged = false;
@@ -479,7 +518,6 @@ import {enableMapFullscreen} from "./stemm-fullscreen.js";
       else if(e.key==="ArrowRight")moveFrame(w,h,x+w/12,y);
       else if(e.key==="ArrowUp")moveFrame(w,h,x,y-h/12);
       else if(e.key==="ArrowDown")moveFrame(w,h,x,y+h/12);
-      else if(e.key==="Escape"&&focusView)controls.overview.click();
       else return;
       e.preventDefault();
     });

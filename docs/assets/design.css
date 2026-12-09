@@ -50,3 +50,8 @@ body{background:#ffffff}
 .map-search-row label{display:grid;gap:4px;max-width:100%}
 .map-clear{min-height:44px;padding:7px 12px;font:inherit;cursor:pointer;background:#ffffff;color:#3f3f3f;border:1px solid #999999;border-radius:8px}
 #map-filter-status{font-variant-numeric:tabular-nums}
+
+#study .study-list{margin-block:.45rem .7rem;padding-inline-start:1.45rem}
+#study .study-list>li+li{margin-top:1.1rem}
+#study .study-list h3{margin:.24rem 0}
+#study .study-list p{margin:.25rem 0}

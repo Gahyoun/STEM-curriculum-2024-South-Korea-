@@ -136,19 +136,19 @@
   }
   function summary(flow,i,k){
     const chain=flow.values.map(v=>v[i]);
-    const cards=el("div",undefined,"flow-stage-grid");
+    const stages=el("ul",undefined,"flow-stage-list");
     for(let j=1;j<4;j++){
-      const g=flow.maps[j].get(chain[j]), c=el("div",undefined,"flow-stage");
+      const g=flow.maps[j].get(chain[j]), c=el("li",undefined,"flow-stage");
       c.append(el("strong",`γ = ${columns[j]} · ${g.label}`),el("span",plural(g.n)));
       if(g.top)c.append(el("small",`${tr("Leading official field","가장 많은 공시 소계열")}: ${g.top} (${g.topN}/${g.n})`));
-      cards.append(c);
+      stages.append(c);
     }
-    const trList=el("div",undefined,"flow-step-grid");
+    const trList=el("ul",undefined,"flow-step-list");
     for(let j=1;j<3;j++){
       const a=flow.maps[j].get(chain[j]), b=flow.maps[j+1].get(chain[j+1]), seg=flow.edges[j];
       const c=seg.get(a.code+":"+b.code).n;
       const branches=[...seg.values()].filter(e=>e.a===a.code).sort((x,y)=>y.n-x.n||x.b-y.b);
-      const section=el("div",undefined,"flow-step");
+      const section=el("li",undefined,"flow-step");
       section.append(el("strong",`γ ${columns[j]} → ${columns[j+1]}`),
          el("p",tr(`${a.label} → ${b.label}: ${c}/${a.n} (${pct(c/a.n)}) follow the selected path.`,
                      `${a.label} → ${b.label}: 출발 군집 ${a.n}개 중 ${c}개(${pct(c/a.n)})가 선택 학과와 같은 갈래로 갔습니다.`)));
@@ -162,7 +162,7 @@
       }
       detail.append(toggle,list);section.append(detail);trList.append(section);
     }
-    q("flow-details-"+k).replaceChildren(cards,trList);
+    q("flow-details-"+k).replaceChildren(stages,trList);
   }
   fetch(prefix+"data/atlas.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(atlas=>{
     const n=atlas.nodes.length, flows={r:groups(atlas,"r"),e:groups(atlas,"e")};
